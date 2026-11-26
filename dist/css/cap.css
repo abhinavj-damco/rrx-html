@@ -2405,3 +2405,25 @@ a.cap-check {
 .cap-field__label:not(:empty):not(:has(> *))::after {
   margin-left: 0;
 }
+
+/* Fit the modifications menu to its available height, including browser zoom. */
+.cap-rail > ul {
+  display: flex;
+  flex-direction: column;
+  flex: 0 1 auto;
+  min-height: 0;
+}
+.cap-rail > ul > li {
+  display: flex;
+  flex: 0 1 38px;
+  min-height: 24px;
+}
+.cap-rail > ul > li > .cap-rail__item {
+  height: auto;
+  min-height: 24px;
+  flex: 1 1 auto;
+}
+.cap-rail__head { flex-shrink: 0; }
+@media (max-height: 600px) {
+  .cap-rail > ul > li { flex-basis: 30px; }
+}
