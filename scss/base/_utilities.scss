@@ -1,0 +1,8 @@
+@use '../abstracts' as *;
+
+.#{$prefix}-sr-only { @include sr-only; }
+
+// Small layout helpers used by the pages; components don't depend on them.
+.#{$prefix}-stack { display: flex; flex-direction: column; gap: space(3); }
+.#{$prefix}-row { display: flex; flex-wrap: wrap; align-items: center; gap: space(3); }
+.#{$prefix}-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: space(2); align-items: start; }

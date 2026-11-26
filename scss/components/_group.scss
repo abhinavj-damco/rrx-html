@@ -1,0 +1,73 @@
+@use '../abstracts' as *;
+
+// Group panel — the VB6 group frames. Use <fieldset> so the title is the group's name.
+// <fieldset class="cap-group">
+//   <legend class="cap-group__title">Normal Operating Conditions</legend>
+//   <div class="cap-group__body">…fields…</div>
+// </fieldset>
+// Panel variant (dialogs): .cap-group--panel (Lexend blue title).
+// Switchable group: put a checkbox in the legend. Unticked = the group greys out and its
+// fields can't be clicked or typed into with the mouse; ticking it switches them on — no
+// script. In the app, also toggle `disabled` on the fieldset (the legend checkbox stays
+// usable) so the fields leave the tab order and aren't submitted.
+
+.cap-group {
+  position: relative;
+  display: block;
+  min-width: 0;
+  padding: 10px space(3) space(3);
+  border: 1px solid color('line');
+  border-radius: radius('md');
+  background: color('surface');
+
+  &__title {
+    float: left;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: space(2);
+    width: 100%;
+    min-height: 22px;
+    margin-bottom: space(2);
+    padding: 0;
+    font-family: font('sans');
+    font-size: calc(14px - var(--cap-font-step, 0px));
+    line-height: 20px;
+    font-weight: 700;
+    color: color('ink');
+
+    label { display: inline-flex; align-items: center; gap: space(2); cursor: pointer; }
+  }
+
+  &__body { clear: both; display: flex; flex-direction: column; gap: 6px; }
+
+  &--panel .cap-group__title { @include type('subsection-title'); color: color('brand'); }
+  // Sub-group inside a panel group (Spacer › On Flange OD, Balance Band): plain black label.
+  &--panel &--sub > .cap-group__title, &--sub > .cap-group__title { @include type('body'); font-weight: 400; color: color('ink'); }
+
+  // Off: unticked switch in the legend, or fieldset[disabled].
+  &:has(> .cap-group__title input[type='checkbox']:not(:checked)),
+  &:disabled {
+    background: color('surface-page');
+    .cap-group__body .cap-field__label,
+    .cap-group__body dt { color: color('ink-disabled'); }
+  }
+  // CSS-only switch-off: look and behave like disabled fields.
+  &:has(> .cap-group__title input[type='checkbox']:not(:checked)) .cap-group__body {
+    pointer-events: none;
+    user-select: none;
+    .cap-control { border-color: color('line'); background: color('surface-page'); }
+    .cap-control__input,
+    .cap-control__unit,
+    .cap-check,
+    .cap-col-head,
+    dd { color: color('ink-disabled'); }
+    .cap-control__input::placeholder { color: color('ink-disabled'); }
+    .cap-btn { border-color: color('line'); background: color('surface'); color: color('ink-disabled'); }
+    .cap-check__input, .cap-radio__input { border-color: color('line'); }
+  }
+
+  // A hint shown only while the group's switch is off.
+  .cap-group__off-hint { display: none; }
+  &:has(> .cap-group__title input[type='checkbox']:not(:checked)) .cap-group__off-hint { display: block; }
+}

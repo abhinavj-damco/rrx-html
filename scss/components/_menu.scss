@@ -1,0 +1,56 @@
+@use '../abstracts' as *;
+
+// Menu — small list of commands under a button (Save ▾ → Save, Save as).
+// <div class="cap-menu-anchor">
+//   <button class="cap-btn" aria-haspopup="menu" aria-expanded="true" aria-controls="save-menu">Save ▾</button>
+//   <ul class="cap-menu" id="save-menu" role="menu">
+//     <li role="none"><button class="cap-menu__item" role="menuitem">Save</button></li>
+//   </ul>
+// </div>
+.cap-menu-anchor { position: relative; display: inline-flex; }
+
+.cap-menu {
+  position: absolute;
+  left: 0;
+  bottom: calc(100% + 4px);   // opens upwards from a footer button
+  z-index: 20;
+  min-width: 140px;
+  margin: 0;
+  padding: space(2);
+  list-style: none;
+  border: 1px solid color('line');
+  border-radius: radius('md');
+  background: color('surface');
+  box-shadow: shadow('dialog');
+
+  &--down { top: calc(100% + 4px); bottom: auto; }
+
+  &__item {
+    display: block;
+    width: 100%;
+    padding: 6px space(2);
+    border: 0;
+    border-radius: radius('md');
+    background: none;
+    @include type('body');
+    color: color('brand');
+    text-align: left;
+    cursor: pointer;
+    &:hover, &:focus-visible, &[aria-current='true'] { background: color('brand'); color: color('ink-on-brand'); outline: none; }
+  }
+}
+
+// Dropdown without script: <details class="cap-menu-anchor cap-dropdown"><summary class="cap-btn">Save ▾</summary>
+// <ul class="cap-menu">…</ul></details>. The menu shows while <details> is open; the chevron flips.
+.cap-dropdown {
+  > summary {
+    list-style: none;
+    cursor: pointer;
+    user-select: none;
+    &::-webkit-details-marker { display: none; }
+    &:focus-visible { @include focus-ring; }
+    svg { transition: transform 0.15s; }
+  }
+  &:not([open]) > .cap-menu { display: none; }
+  &[open] > summary svg { transform: rotate(180deg); }
+}

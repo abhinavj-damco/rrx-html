@@ -1,0 +1,102 @@
+// ---------------------------------------------------------------------------
+// CAP design tokens — source of truth for the CSS.
+// Values come from the Figma "CAP Tokens" collection (RRX Mockup › Main Flow).
+// Each map entry becomes a CSS custom property in base/_root.scss:
+//   $colors: (brand: #02306B)  →  --cap-color-brand: #02306B
+// Change a value here, run `npm run build`, and every component follows.
+// ---------------------------------------------------------------------------
+
+$prefix: 'cap' !default;
+
+$colors: (
+  // Brand
+  'brand': #02306B,            // rrx-blue: header, primary buttons, titles (12.8:1 on white)
+  'brand-hover': #1E4E8C,      // hover / pressed fills, wizard + dialog title bars
+  'brand-tint': #EAF0F8,       // selected rows, active rail item
+  'brand-green': #62AE2C,      // accent only (2.8:1) — never text
+  'brand-gray': #5D6B7E,       // units, hints, captions, table headers (5.4:1)
+
+  // Surfaces
+  'surface': #FFFFFF,          // panels, forms, tables
+  'surface-page': #F4F6F9,     // app background, disabled fields
+  'surface-sunken': #EEF2F6,   // calculated / read-only values
+  'surface-muted': #F8FAFC,    // dialog body
+
+  // Lines
+  'line': #C1C8D1,             // dividers, panel borders (decorative)
+  'line-strong': #7A8698,      // control borders (3.7:1)
+
+  // Text
+  'ink': #1B2433,              // values, body, titles (15.6:1)
+  'ink-label': #59595A,        // field labels (7.0:1)
+  'ink-disabled': #9AA4B2,     // disabled text
+  'ink-on-brand': #FFFFFF,     // text on brand fills
+
+  // Focus
+  'focus': #2A5EA8,
+
+  // Status
+  'danger': #B42318,
+  'danger-soft': #FDECEA,
+  'warning': #8A5300,
+  'warning-soft': #FFF4DB,
+  'success': #2E6B12,
+  'success-soft': #EAF5E1,
+);
+
+$fonts: (
+  'display': ('Lexend', Arial, Helvetica, sans-serif),
+  'sans': (Arial, 'Helvetica Neue', Helvetica, sans-serif),
+);
+
+// Figma text styles: (size, line-height, weight, family)
+$type: (
+  'page-title':       (24px, 32px, 600, 'display'),
+  'section-title':    (18px, 24px, 600, 'display'),
+  'subsection-title': (14px, 20px, 600, 'display'),
+  'label-title':      (13px, 18px, 600, 'display'),
+  'body':             (14px, 20px, 400, 'sans'),
+  'label':            (13px, 18px, 400, 'sans'),
+  'value':            (13px, 18px, 400, 'sans'),
+  'value-strong':     (16px, 24px, 700, 'sans'),
+  'table-header':     (12px, 16px, 700, 'sans'),
+  'caption':          (12px, 16px, 400, 'sans'),
+  'button':           (14px, 20px, 700, 'sans'),
+  'button-sm':        (12px, 16px, 400, 'sans'),
+);
+
+$space: (
+  '1': 4px,
+  '2': 8px,
+  '3': 12px,
+  '4': 16px,
+  '6': 24px,
+  '8': 32px,
+);
+
+$radius: (
+  'sm': 2px,   // checkboxes
+  'md': 4px,   // inputs, buttons, panels, tables, dialogs
+  'lg': 8px,   // wizard card, empty-state card
+  'full': 999px,
+);
+
+$shadows: (
+  'header': 0 4px 8px rgba(17, 40, 74, 0.2),
+  'footer': 0 -1px 4px rgba(0, 0, 0, 0.15),
+  'dialog': 0 12px 32px rgba(17, 40, 74, 0.24),
+);
+
+$sizes: (
+  'control': 28px,      // inline input / select height (input area 26px inside the 1px border)
+  'control-lg': 28px,   // stacked input height — same as inline (input area 26px)
+  'button': 32px,
+  'button-sm': 30px,
+  'button-lg': 40px,
+  'header': 50px,
+  'toolbar': 36px,
+  'footer': 30px,
+  'project-panel': 250px,
+  'rail': 140px,
+  'wizard-min': 582px,  // wizard card min height = Operating Conditions card, so steps don't change size
+);

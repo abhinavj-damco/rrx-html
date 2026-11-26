@@ -1,0 +1,19 @@
+@use '../abstracts' as *;
+
+// Empty state card — "No active design" on the dashboard.
+.cap-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: space(3);
+  width: min(568px, 100%);
+  padding: space(8);
+  border: 1px solid color('line');
+  border-radius: radius('lg');
+  background: color('surface');
+  text-align: center;
+
+  &__title { font-family: font('display'); font-size: calc(18px - var(--cap-font-step, 0px)); line-height: 24px; font-weight: 600; color: color('ink'); }
+  &__text { @include type('body'); color: color('brand-gray'); }
+  &__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: space(3); margin-top: space(2); }
+}

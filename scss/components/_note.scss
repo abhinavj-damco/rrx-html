@@ -1,0 +1,20 @@
+@use '../abstracts' as *;
+
+// Note bar — a highlighted fact at the bottom of a step (e.g. the customer bore in use).
+// <p class="cap-note">Customer bore: <strong>DR003-345-001 (Shaft ≤ 7) Rev. 08</strong></p>
+.cap-note {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: space(2);
+  margin: 0;
+  padding: space(2) space(3);
+  border-radius: radius('md');
+  background: color('brand-tint');
+  @include type('label');
+  color: color('ink');
+  strong { font-family: font('display'); font-weight: 600; color: color('brand'); }
+
+  &--warning { background: color('warning-soft'); color: color('warning'); }
+  &--danger { background: color('danger-soft'); color: color('danger'); }
+}

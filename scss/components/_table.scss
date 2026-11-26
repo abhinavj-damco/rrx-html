@@ -1,0 +1,91 @@
+@use '../abstracts' as *;
+
+// Data table — dense engineering table.
+// <div class="cap-table-wrap"><table class="cap-table">
+//   <caption class="cap-table__caption">Bolt details</caption>
+//   <thead><tr><th scope="col">Part</th><th scope="col" class="cap-num">Grip</th></tr></thead>
+//   <tbody><tr aria-selected="true">…</tr><tr class="is-danger">…</tr></tbody>
+// </table></div>
+// Numbers: add .cap-num to the th/td (right-aligned). Centre: .cap-center.
+
+.cap-table-wrap {
+  position: relative;   // keeps the visually hidden caption inside the scroll area
+  overflow-x: auto;
+  border: 1px solid color('line');
+  border-radius: radius('md');
+  background: color('surface');
+}
+
+.cap-table {
+  width: 100%;
+  @include type('value');
+  font-variant-numeric: tabular-nums;
+
+  &__caption {
+    padding: space(2) space(3);
+    text-align: left;
+    @include type('subsection-title');
+    color: color('brand');
+    &--hidden { @include sr-only; }
+  }
+
+  thead th {
+    height: 26px;
+    padding: 0 space(3);
+    background: color('surface-sunken');
+    @include type('table-header');
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    color: color('brand-gray');
+    text-align: left;
+  }
+
+  tbody tr { height: 26px; border-top: 1px solid color('line'); }
+  tbody tr:nth-child(even) { background: color('surface-page'); }
+  td, tbody th { padding: 0 space(3); text-align: left; }
+  tbody th { @include type('label'); color: color('ink-label'); }
+
+  .cap-num { text-align: right; }
+  .cap-center { text-align: center; }
+
+  // Selectable rows: devs toggle aria-selected and tabindex.
+  &--selectable tbody tr { cursor: pointer; }
+  &--selectable tbody tr:hover { background: rgba(234, 240, 248, 0.7); }
+  tbody tr[aria-selected='true'] {
+    background: color('brand-tint');
+    box-shadow: inset 3px 0 0 color('brand');
+    color: color('brand');
+    font-weight: 700;
+    th { color: inherit; font-weight: inherit; }
+  }
+  tbody tr:focus-visible { @include focus-ring(true); }
+
+  // Flag a problem row (Required over Capacity).
+  tbody tr.is-danger { background: color('danger-soft'); color: color('danger'); th { color: color('danger'); } }
+}
+
+// Two-row headers: a band row naming the column group (Driving / Driven) above the column names.
+// <tr class="cap-table__band"><th colspan="2" scope="colgroup">Driving</th>…</tr>
+.cap-table thead tr.cap-table__band th {
+  height: 26px;
+  background: color('brand-hover');
+  color: color('ink-on-brand');
+  @include type('subsection-title');
+  text-transform: none;
+  letter-spacing: 0;
+  text-align: center;
+}
+.cap-table thead tr.cap-table__band th.cap-table__blank {
+  background: color('surface-sunken');
+  color: color('brand-gray');
+  @include type('table-header');
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+// Vertical rule before a column group.
+.cap-table .cap-table__divider { border-left: 1px solid color('line'); }
+
+// Summary rows under the table (Min. DBSE Check, LCS Ratio).
+.cap-table tfoot tr { height: 26px; border-top: 1px solid color('line-strong'); background: color('surface-sunken'); }
+.cap-table tfoot th, .cap-table tfoot td { padding: 0 space(3); @include type('label'); font-weight: 700; color: color('ink'); }

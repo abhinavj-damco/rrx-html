@@ -1,0 +1,75 @@
+@use '../abstracts' as *;
+
+// Read-only values — calculated, looked up, never edited. Figma: Read Only.
+// <dl class="cap-readonly-list" style="--cap-label-width:170px">
+//   <div class="cap-readonly"><dt>Sleeve Weight (lb)</dt><dd>3.0</dd></div>
+//   <div class="cap-readonly"><dt>LCS/RPM Ratio</dt><dd class="cap-readonly--danger">0.0</dd></div>
+// </dl>
+.cap-readonly-list {
+  --cap-label-width: 180px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+}
+
+.cap-readonly {
+  display: grid;
+  grid-template-columns: var(--cap-label-width) minmax(0, 1fr);
+  column-gap: space(3);
+  align-items: center;
+
+  > dt { @include type('label'); color: color('ink-label'); text-align: right; }
+  > dd {
+    display: flex;
+    align-items: center;
+    gap: space(2);
+    margin: 0;
+    @include type('value');
+    font-weight: 700;
+    color: color('ink');
+    font-variant-numeric: tabular-nums;
+    &:empty::before { content: '—'; color: color('brand-gray'); font-weight: 400; }
+  }
+
+  &--divider { padding-bottom: space(1); border-bottom: 1px solid color('line'); }
+
+  // Boxed value: a calculated read-only value shown in a bordered box, like a field
+  // (Spacer › Max / Min Stiffness). <div class="cap-readonly cap-readonly--boxed">
+  &--boxed > dd {
+    justify-content: flex-end;
+    height: size('control');
+    padding: 0 space(2);
+    border: 1px solid color('line');
+    border-radius: radius('md');
+    background: color('surface-sunken');
+  }
+  &--stacked { display: flex; flex-direction: column; gap: 2px; > dt { text-align: left; } }
+}
+
+.cap-readonly--danger { color: color('danger') !important; }
+.cap-readonly--success { color: color('success') !important; }
+.cap-readonly--brand { color: color('brand') !important; }
+
+// Rows variant: label left, value right, divider under each row (Customer Defined Bores).
+.cap-readonly-list--rows {
+  gap: 0;
+  .cap-readonly {
+    display: flex;
+    justify-content: space-between;
+    gap: space(3);
+    padding: 6px 0;
+    border-bottom: 1px solid color('line');
+    > dt { text-align: left; }
+  }
+}
+
+// Not applicable to the current bore: values shown greyed out.
+.cap-readonly-list--muted {
+  .cap-readonly > dt, .cap-readonly > dd { color: color('ink-disabled'); }
+}
+
+// Heading above a read-only list.
+.cap-readonly-title { margin-bottom: space(1); @include type('subsection-title'); color: color('ink'); }
+.cap-readonly-title--muted { color: color('ink-disabled'); }
+.cap-readonly-title--brand { color: color('brand'); }

@@ -1,0 +1,27 @@
+@use '../abstracts' as *;
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  @include type('body');
+  color: color('ink');
+  background: color('surface-page');
+  -webkit-font-smoothing: antialiased;
+  font-variant-numeric: tabular-nums; // numbers line up everywhere
+}
+
+h1, h2, h3, h4, p, dl, dd, figure { margin: 0; }
+img, svg { display: block; max-width: 100%; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
+legend { padding: 0; }
+table { border-collapse: collapse; }
+a { color: color('brand'); }
+:focus-visible { @include focus-ring; }

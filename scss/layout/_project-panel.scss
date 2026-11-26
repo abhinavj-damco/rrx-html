@@ -1,0 +1,72 @@
+@use '../abstracts' as *;
+
+// Project Information panel (left). Collapse / expand without script: the toggle is a
+// label wrapping a visually hidden checkbox (.cap-project__state, checked = expanded);
+// the title is a second label for it. Start collapsed by leaving out `checked`.
+// With script, .cap-project--collapsed gives the same collapsed look.
+// <aside class="cap-project" aria-label="Project Information">
+//   <div class="cap-project__head"><h2 class="cap-project__title">Project Information</h2>
+//     <label class="cap-project__toggle"><input class="cap-project__state" type="checkbox" id="pt" checked aria-label="Show Project Information">…</label></div>
+//   <section class="cap-project__section"><h3 class="cap-project__section-title">Customer</h3>
+//     <dl><div class="cap-project__row"><dt>Customer Name</dt><dd>ABC000000</dd></div></dl></section>
+// </aside>
+.cap-project {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  width: size('project-panel');
+  overflow-y: auto;
+  padding: 20px space(3) space(4);
+  border-right: 1px solid color('line');
+  background: color('surface');
+
+  &__head { display: flex; align-items: center; justify-content: space-between; margin-bottom: space(3); }
+  &__title { @include type('subsection-title'); color: color('brand'); }
+  &__toggle {
+    position: relative;
+    display: inline-flex;
+    padding: 2px;
+    border: 0;
+    border-radius: radius('sm');
+    background: none;
+    color: color('brand');
+    cursor: pointer;
+    svg { width: 16px; height: 16px; }
+    &:hover { background: color('surface-sunken'); }
+    &:has(:focus-visible) { @include focus-ring; }
+  }
+  &__state { @include sr-only; }
+  &__title label { cursor: pointer; }
+
+  &__section { margin-bottom: space(2); }
+  &__section-title { margin-bottom: space(1); font-family: font('display'); font-size: calc(15px - var(--cap-font-step, 0px)); line-height: 24px; font-weight: 400; color: color('ink'); }
+  dl { margin: 0; }
+  &__row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: space(3);
+    padding: space(1) 0;
+    border-bottom: 1px solid color('line');
+    dt { @include type('caption'); color: color('ink-label'); }
+    dd { margin: 0; @include type('caption'); font-weight: 700; color: color('ink-label'); text-align: right; }
+    dd:empty::before { content: '—'; font-weight: 400; color: color('brand-gray'); }
+  }
+
+  // Blue variation
+  &--brand {
+    .cap-project__section-title, .cap-project__row dd { color: color('brand'); }
+  }
+
+  // Collapsed: 40px strip with a vertical title
+  &--collapsed,
+  &:has(.cap-project__state:not(:checked)) {
+    width: 40px;
+    align-items: center;
+    padding: space(4) 0;
+    .cap-project__head { flex-direction: column; gap: space(3); }
+    .cap-project__head .cap-project__toggle { order: -1; }
+    .cap-project__title { writing-mode: vertical-rl; transform: rotate(180deg); }
+    .cap-project__section { display: none; }
+  }
+}

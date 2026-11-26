@@ -1,0 +1,74 @@
+@use '../abstracts' as *;
+
+// Global header — Figma: Global Page Header.
+// <header class="cap-header">
+//   <a class="cap-header__brand" href="/"><img class="cap-header__logo" src="regal-rexnord-white.svg" alt="Regal Rexnord"></a>
+//   <span class="cap-header__divider"></span><span class="cap-header__product">HP - Wizard</span>
+//   <nav class="cap-header__nav" aria-label="Main"><ul>…<li><a class="cap-header__link" aria-current="page">Dashboard</a></li></ul></nav>
+//   <button class="cap-header__user">…</button>
+// </header>
+.cap-header {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  align-items: stretch;
+  gap: space(3);
+  height: size('header');
+  padding: 0 space(4);
+  background: color('brand');
+  color: color('ink-on-brand');
+  box-shadow: shadow('header');
+
+  &__brand { display: flex; align-items: center; gap: space(4); color: inherit; text-decoration: none; }
+  &__logo { height: 22px; width: auto; }
+  // Placeholder until the official logo file is supplied — never redraw the logo.
+  &__wordmark { font-size: calc(18px - var(--cap-font-step, 0px)); font-weight: 700; font-style: italic; letter-spacing: -0.01em; }
+  &__divider { align-self: center; width: 1px; height: 32px; background: rgba(255, 255, 255, 0.4); }
+  &__product { align-self: center; @include type('subsection-title'); }
+
+  &__nav {
+    display: flex;
+    margin-left: space(4);
+    ul { @include reset-list; display: flex; gap: space(1); }
+    li { display: flex; }
+  }
+  &__link {
+    display: flex;
+    align-items: center;
+    padding: 0 space(2);
+    border: 0;
+    background: none;
+    @include type('body');
+    color: color('ink-on-brand');
+    text-decoration: none;
+    &:hover, &[aria-current='page'] { background: color('brand-hover'); }
+    &:focus-visible { @include focus-ring(true); outline-color: #fff; }
+  }
+
+  &__end { display: flex; align-items: center; gap: space(4); margin-left: auto; }
+  &__user {
+    display: flex;
+    align-items: center;
+    gap: space(2);
+    padding: space(1) space(2);
+    border: 0;
+    border-radius: radius('md');
+    background: none;
+    color: inherit;
+    text-align: left;
+    &:hover { background: color('brand-hover'); }
+    &:focus-visible { outline-color: #fff; }
+  }
+  &__user-name { display: block; font-size: calc(14px - var(--cap-font-step, 0px)); line-height: 20px; font-weight: 700; }
+  &__user-role { display: block; @include type('caption'); opacity: 0.85; }
+}
+
+// Utilities dropdown in the main nav (<details>, no script).
+.cap-header__menu {
+  position: relative;
+  display: flex;
+  > summary { height: 100%; gap: space(1); cursor: pointer; }
+  > .cap-menu { display: block; left: 0; top: 100%; min-width: 240px; margin-top: 0; }
+  > .cap-menu li { display: block; }
+  .cap-menu__item { text-decoration: none; white-space: nowrap; }
+}

@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Spacer Information · HP Wizard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600&amp;display=swap">
+  <link rel="stylesheet" href="dist/css/cap.css">
+  <style>html, body { height: 100%; } .dash-scroll { height: 100%; overflow: auto; } .dash-scroll > .cap-app { min-width: 1180px; }</style>
+</head>
+<body>
+<div class="dash-scroll">
+<div class="cap-app">
+<header class="cap-header">
+  <a class="cap-header__brand" href="#">
+    <!-- Replace with the official white Regal Rexnord logo: <img class="cap-header__logo" src="…" alt="Regal Rexnord"> -->
+    <span class="cap-header__wordmark">Regal Rexnord</span>
+  </a>
+  <span class="cap-header__divider" aria-hidden="true"></span>
+  <span class="cap-header__product">HP - Wizard</span>
+  <nav class="cap-header__nav" aria-label="Main">
+    <ul><li><a class="cap-header__link" href="dashboard.html" aria-current="page">Dashboard</a></li><li><details class="cap-header__menu cap-dropdown"><summary class="cap-header__link">Utilities <svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 7.5l5 5 5-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><ul class="cap-menu cap-menu--down" aria-label="Utilities"><li><a class="cap-menu__item" href="util-bolt-stress.html">Bolt Stress Calculations</a></li><li><a class="cap-menu__item" href="util-tube-stress.html">Tube Stress Calculations</a></li><li><a class="cap-menu__item" href="util-hub-stress.html">Hub Stress Calculations</a></li><li><a class="cap-menu__item" href="util-axial-stiffness.html">Axial Stiffness Calculations</a></li></ul></details></li><li><a class="cap-header__link" href="#">Supervisor</a></li><li><a class="cap-header__link" href="#">Help Desk</a></li></ul>
+  </nav>
+  <div class="cap-header__end">
+    <button class="cap-header__user" type="button" aria-haspopup="menu">
+      <span><span class="cap-header__user-name">Bharathi Pamarthi</span><span class="cap-header__user-role">Admin</span></span>
+      <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 7.5l5 5 5-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+  </div>
+</header>
+<div class="cap-toolbar" role="toolbar" aria-label="File actions">
+  <a class="cap-btn cap-btn--tertiary" href="start-wizard.html">New</a>
+  <button class="cap-btn cap-btn--tertiary" type="button">Open</button>
+  <button class="cap-btn cap-btn--tertiary" type="button">Save</button>
+  <button class="cap-btn cap-btn--tertiary" type="button">Save As</button>
+  <span class="cap-toolbar__sep" role="separator" aria-orientation="vertical"></span>
+  <button class="cap-btn cap-btn--tertiary" type="button">AutoCAD Link</button>
+  <a class="cap-btn cap-btn--tertiary" href="summary-report.html">Summary</a>
+  <button class="cap-btn cap-btn--tertiary" type="button">Coupling Builder</button>
+  <button class="cap-btn cap-btn--tertiary" type="button">API 671 Datasheet</button>
+</div>
+<div class="cap-app__body">
+<aside class="cap-project" aria-label="Project Information">
+  <div class="cap-project__head">
+    <h2 class="cap-project__title"><label for="project-toggle">Project Information</label></h2>
+    <label class="cap-project__toggle" title="Show or hide Project Information"><input class="cap-project__state" type="checkbox" id="project-toggle" aria-label="Show Project Information"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="3" y="3" width="14" height="14" rx="2" stroke="currentColor" stroke-width="1.4"/><path d="M8 3v14" stroke="currentColor" stroke-width="1.4"/></svg></label>
+  </div>
+  <section class="cap-project__section">
+    <h3 class="cap-project__section-title">Customer</h3>
+    <dl>
+      <div class="cap-project__row"><dt>Customer Name</dt><dd>ABC000000</dd></div>
+    </dl>
+  </section>
+  <section class="cap-project__section">
+    <h3 class="cap-project__section-title">Project</h3>
+    <dl>
+      <div class="cap-project__row"><dt>Project Name</dt><dd>HP - Project</dd></div>
+      <div class="cap-project__row"><dt>Customer Order No.</dt><dd>#0011</dd></div>
+      <div class="cap-project__row"><dt>Reference Number</dt><dd>#9087654231</dd></div>
+      <div class="cap-project__row"><dt>CP Number</dt><dd>#9087654231</dd></div>
+      <div class="cap-project__row"><dt>Quote Number</dt><dd>#9087654231</dd></div>
+      <div class="cap-project__row"><dt>Order Quantity</dt><dd>56</dd></div>
+    </dl>
+  </section>
+  <section class="cap-project__section">
+    <h3 class="cap-project__section-title">Equipment</h3>
+    <dl>
+      <div class="cap-project__row"><dt>Driving Equipment</dt><dd>AB56</dd></div>
+      <div class="cap-project__row"><dt>Driven Equipment</dt><dd>CD56</dd></div>
+      <div class="cap-project__row"><dt>Assembly Dwg. No.</dt><dd>EF56</dd></div>
+    </dl>
+  </section>
+</aside>
+<main class="cap-app__main">
+<section class="cap-wizard cap-wizard--fit" style="max-width:900px" aria-labelledby="panel-title">
+  <header class="cap-wizard__header">
+    <h1 class="cap-wizard__title" id="panel-title">Spacer Information</h1>
+  </header>
+  <div class="cap-wizard__body">
+<div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:start">
+<fieldset class="cap-group cap-group--panel">
+  <legend class="cap-group__title">Spacer geometry</legend>
+  <div class="cap-group__body">
+<div class="cap-field" style="--cap-label-width:150px">
+  <label class="cap-field__label" for="sp-tube-od">Tube OD (in)</label>
+  <div class="cap-field__control">
+    <div class="cap-control cap-w-field"><input class="cap-control__input" id="sp-tube-od" inputmode="decimal" placeholder="Enter value"></div>
+  </div>
+</div>
+<div class="cap-field" style="--cap-label-width:150px">
+  <label class="cap-field__label" for="sp-tube-id">Tube ID (in)</label>
+  <div class="cap-field__control">
+    <div class="cap-control cap-w-field"><input class="cap-control__input" id="sp-tube-id" inputmode="decimal" placeholder="Enter value"></div>
+  </div>
+</div>
+<div class="cap-field" style="--cap-label-width:150px">
+  <label class="cap-field__label" for="sp-drv-rad">Driving Flange Rad (in)</label>
+  <div class="cap-field__control">
+    <div class="cap-control cap-w-field"><input class="cap-control__input" id="sp-drv-rad" inputmode="decimal" placeholder="Enter value"></div>
+  </div>
+</div>
+<div class="cap-field" style="--cap-label-width:150px">
+  <label class="cap-field__label" for="sp-dvn-rad">Driven Flange Rad (in)</label>
+  <div class="cap-field__control">
+    <div class="cap-control cap-w-field"><input class="cap-control__input" id="sp-dvn-rad" inputmode="decimal" placeholder="Enter value"></div>
+  </div>
+</div>
+    <label class="cap-check" style="margin-left:158px"><input class="cap-check__input" type="checkbox" id="sp-datum" checked> Datum Band</label>
+<fieldset class="cap-group cap-group--sub">
+  <legend class="cap-group__title"><label><input class="cap-check__input" type="checkbox" id="sp-on-od"> On Flange OD</label></legend>
+  <div class="cap-group__body">
+<div class="cap-field" style="--cap-label-width:124px">
+  <label class="cap-field__label" for="sp-loc">Location (in)</label>
+  <div class="cap-field__control">
+    <div class="cap-control cap-w-field"><input class="cap-control__input" id="sp-loc" inputmode="decimal" placeholder="Enter value"></div>
+  </div>
+</div>
+<div class="cap-field" style="--cap-label-width:124px">
+  <label class="cap-field__label" for="sp-width">Width (in)</label>
+  <div class="cap-field__control">
+    <div class="cap-control cap-w-field"><input class="cap-control__input" id="sp-width" inputmode="decimal" placeholder="Enter value"></div>
+  </div>
+</div>
+  </div>
+</fieldset>
+<fieldset class="cap-group cap-group--sub">
+  <legend class="cap-group__title"><label><input class="cap-check__input" type="checkbox" id="sp-balance"> Balance Band</label></legend>
+  <div class="cap-group__body">
+<div class="cap-field" style="--cap-label-width:124px">
+  <label class="cap-field__label" for="sp-bb-dia">Diameter (in)</label>
+  <div class="cap-field__control">
+    <div class="cap-control cap-w-field"><input class="cap-control__input" id="sp-bb-dia" inputmode="decimal" placeholder="Enter value"></div>
+  </div>
+</div>
+<div class="cap-field" style="--cap-label-width:124px">
+  <label class="cap-field__label" for="sp-bb-width">Width (in)</label>
+  <div class="cap-field__control">
+    <div class="cap-control cap-w-field"><input class="cap-control__input" id="sp-bb-width" inputmode="decimal" placeholder="Enter value"></div>
+  </div>
+</div>
+  </div>
+</fieldset>
+    <div class="cap-row" style="gap:8px;flex-wrap:nowrap">
+      <button class="cap-btn cap-btn--secondary" type="button">Select material</button>
+      <div class="cap-control" style="flex:1"><input class="cap-control__input" id="sp-material" aria-label="Material" value="ES-101-MS-4340"></div>
+    </div>
+  </div>
+</fieldset>
+<div class="cap-stack" style="gap:10px">
+<section class="cap-group" aria-labelledby="sp-calc-title">
+  <h2 class="cap-group__title" id="sp-calc-title" style="float:none">Calculated values</h2>
+  <dl class="cap-readonly-list" style="--cap-label-width:270px">
+    <div class="cap-readonly"><dt>Spacer Flange to Flange (in)</dt><dd>20.186</dd></div>
+    <div class="cap-readonly"><dt>Flange OD, Driving (in)</dt><dd>4.330</dd></div>
+    <div class="cap-readonly"><dt>Flange Width, Driving (in)</dt><dd>0.290</dd></div>
+    <div class="cap-readonly"><dt>Flange OD, Driven (in)</dt><dd>4.330</dd></div>
+    <div class="cap-readonly"><dt>Flange Width, Driven (in)</dt><dd>0.290</dd></div>
+    <div class="cap-readonly"><dt>Buckling Stress (psi)</dt><dd>167000</dd></div>
+    <div class="cap-readonly"><dt>Shear Stress at Max. Momentary Torque (psi)</dt><dd>34000</dd></div>
+    <div class="cap-readonly"><dt>Normal Shear Fatigue SF</dt><dd>7.4</dd></div>
+    <div class="cap-readonly"><dt>Spacer Weight (lb)</dt><dd>8.0</dd></div>
+    <div class="cap-readonly"><dt>Balance Band Weight (lb)</dt><dd>0.7</dd></div>
+    <div class="cap-readonly"><dt>Spacer Wr² (lb-in²)</dt><dd>17.6</dd></div>
+    <div class="cap-readonly"><dt>Spacer C of G (in)</dt><dd>10.09</dd></div>
+  </dl>
+  <p class="cap-text-caption cap-muted" style="margin-top:8px">C of G is measured from the driving flange face.</p>
+</section>
+<label class="cap-check"><input class="cap-check__input" type="checkbox" id="sp-field-holes"> Field Balance Holes</label>
+</div>
+</div>
+<fieldset class="cap-group cap-group--sub" style="margin-top:8px">
+  <legend class="cap-group__title"><label><input class="cap-check__input" type="checkbox" id="sp-tuning"> Spacer Tuning</label></legend>
+  <div class="cap-group__body" style="gap:8px">
+    <div style="display:grid;grid-template-columns:auto 140px auto auto;justify-content:start;gap:8px;align-items:center">
+      <label class="cap-field__label" for="sp-stiffness" style="justify-content:flex-start">Desired Coupling Stiffness (×10⁶ in-lb/rad)</label>
+      <div class="cap-control"><input class="cap-control__input" id="sp-stiffness" inputmode="decimal" value="0.0"></div>
+      <button class="cap-btn cap-btn--secondary" type="button">Tune spacer</button>
+      <button class="cap-btn cap-btn--secondary" type="button">Accept</button>
+    </div>
+    <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:start">
+      <div class="cap-stack" style="gap:8px">
+        <dl class="cap-readonly-list cap-subpanel cap-subpanel--plain" style="--cap-label-width:190px;margin:0">
+          <div class="cap-readonly"><dt>Max Stiffness</dt><dd style="justify-content:flex-end"></dd></div>
+          <div class="cap-readonly"><dt>Min Stiffness</dt><dd style="justify-content:flex-end"></dd></div>
+        </dl>
+        <dl class="cap-readonly-list cap-subpanel cap-subpanel--plain" style="--cap-label-width:190px;margin:0">
+          <div class="cap-readonly"><dt>Current Coupling Stiffness</dt><dd style="justify-content:flex-end"></dd></div>
+          <div class="cap-readonly"><dt>Current Spacer Stiffness</dt><dd style="justify-content:flex-end"></dd></div>
+        </dl>
+      </div>
+      <div class="cap-stack" style="gap:6px">
+<div class="cap-field" style="--cap-label-width:240px"><label class="cap-field__label" for="sp-t-od">Tuned OD (in)</label><div class="cap-field__control"><div class="cap-control"><input class="cap-control__input" id="sp-t-od" inputmode="decimal" value="0.000"></div></div></div>
+<div class="cap-field" style="--cap-label-width:240px"><label class="cap-field__label" for="sp-t-id">Tuned ID (in)</label><div class="cap-field__control"><div class="cap-control"><input class="cap-control__input" id="sp-t-id" inputmode="decimal" value="0.000"></div></div></div>
+<div class="cap-field" style="--cap-label-width:240px"><label class="cap-field__label" for="sp-t-shear">Tuned Shear Stress @ Momentary (psi)</label><div class="cap-field__control"><div class="cap-control"><input class="cap-control__input" id="sp-t-shear" inputmode="decimal" value="0"></div></div></div>
+<div class="cap-field" style="--cap-label-width:240px"><label class="cap-field__label" for="sp-t-buckling">Tuned Buckling Ratio</label><div class="cap-field__control"><div class="cap-control"><input class="cap-control__input" id="sp-t-buckling" inputmode="decimal" value="0"></div></div></div>
+<div class="cap-field" style="--cap-label-width:240px"><label class="cap-field__label" for="sp-t-lcs">LCS/Speed</label><div class="cap-field__control"><div class="cap-control"><input class="cap-control__input" id="sp-t-lcs" inputmode="decimal" value="0.0"></div></div></div>
+      </div>
+    </div>
+  </div>
+</fieldset>
+  </div>
+  <footer class="cap-wizard__footer">
+    <div class="cap-wizard__footer-end">
+      <a class="cap-btn" href="design-ready.html">Close</a>
+    </div>
+  </footer>
+</section>
+</main>
+<nav class="cap-rail" aria-label="Modifications">
+  <ul>
+    <li><a class="cap-rail__item" href="design-ready.html">Project</a></li>
+    <li><button class="cap-rail__item" type="button">Size</button></li>
+    <li><button class="cap-rail__item" type="button">DBSE</button></li>
+    <li><button class="cap-rail__item" type="button">Bore</button></li>
+    <li><a class="cap-rail__item" href="mod-hub-rigid-driving.html">Hub / Rigid</a></li>
+    <li><a class="cap-rail__item" href="mod-adapter-driving.html">Adapter</a></li>
+    <li><button class="cap-rail__item" type="button" disabled title="Not used on this coupling">Sleeve</button></li>
+    <li><a class="cap-rail__item" href="mod-spacer.html" aria-current="page">Spacer</a></li>
+    <li><a class="cap-rail__item" href="mod-disc-pack.html">Disc Pack</a></li>
+    <li><a class="cap-rail__item" href="mod-flange-driving.html">Conn. Flange</a></li>
+    <li><button class="cap-rail__item" type="button">Shroud</button></li>
+    <li><a class="cap-rail__item" href="mod-hardware-driving.html">Hardware</a></li>
+    <li><a class="cap-rail__item" href="mod-ga-notes.html">GA Notes</a></li>
+    <li><a class="cap-rail__item" href="mod-bom.html">BOM</a></li>
+  </ul>
+</nav>
+</div>
+<footer class="cap-footer">
+  <span>Copyright © 2026 Regal Rexnord Corporation, All Rights Reserved.</span>
+  <ul><li><a href="#">Privacy</a></li><li><a href="#">Terms of Use</a></li></ul>
+</footer>
+</div>
+</div>
+</body>
+</html>

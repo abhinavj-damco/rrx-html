@@ -1,0 +1,15 @@
+@use '../abstracts' as *;
+
+// App shell: header, toolbar, [project panel | workspace | rail], footer.
+// <div class="cap-app"> header · toolbar · <div class="cap-app__body"> aside · main.cap-app__main · nav </div> · footer </div>
+.cap-app {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  background: color('surface-page');
+
+  &__body { display: flex; flex: 1; min-height: 0; }
+  &__main { display: flex; flex-direction: column; flex: 1; min-width: 0; min-height: 0; overflow: auto; padding: space(2); }
+  &__center { display: flex; align-items: center; justify-content: center; min-height: 100%; }
+}

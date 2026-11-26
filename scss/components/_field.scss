@@ -1,0 +1,58 @@
+@use '../abstracts' as *;
+
+// Field — label + control + hint + error. Figma: Form Component.
+// <div class="cap-field" style="--cap-label-width:170px">
+//   <label class="cap-field__label" for="hp">Operating HP (hp)</label>
+//   <div class="cap-field__control">…control…<p class="cap-field__hint" id="hp-hint">…</p></div>
+// </div>
+// Link the hint/error with aria-describedby; set aria-invalid="true" on the input for errors.
+
+.cap-field {
+  --cap-label-width: 160px;
+  display: grid;
+  grid-template-columns: var(--cap-label-width) minmax(0, 1fr);
+  column-gap: space(2);
+  row-gap: space(1);
+  align-items: start;
+
+  &__label {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: space(1);
+    min-height: size('control');
+    @include type('label');
+    color: color('ink-label');
+    text-align: right;
+  }
+
+  &__req { color: color('danger'); font-weight: 700; }
+
+  &__control { display: flex; flex-direction: column; gap: space(1); min-width: 0; }
+
+  // Control with something beside it (a Hold radio, a unit note): .cap-field__control--row
+  &__control--row { flex-direction: row; align-items: center; gap: space(2); }
+
+  &__hint { @include type('caption'); color: color('brand-gray'); }
+
+  &__error {
+    display: flex;
+    align-items: flex-start;
+    gap: space(1);
+    @include type('caption');
+    color: color('danger');
+    svg { width: 14px; height: 14px; margin-top: 1px; flex-shrink: 0; }
+  }
+
+  // Label above the control (narrow panels).
+  &--stacked {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    .cap-field__label { justify-content: flex-start; min-height: 0; text-align: left; }
+  }
+
+  // Disabled field: label greys out too.
+  &:has(.cap-control__input:disabled) .cap-field__label,
+  &--disabled .cap-field__label { color: color('ink-disabled'); }
+}

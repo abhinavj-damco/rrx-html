@@ -1,0 +1,109 @@
+@use 'sass:string';
+@use '../abstracts' as *;
+
+// Control box for text inputs and selects. Figma: "Input Text Field".
+// <div class="cap-control">
+//   <input class="cap-control__input" id="od" value="2.910" inputmode="decimal">
+//   <span class="cap-control__unit" aria-hidden="true">in</span>
+// </div>
+// States: default · .cap-control--calculated · .cap-control--readonly (+ readonly attr)
+//         · disabled attr · aria-invalid="true" · focus
+
+$chevron: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="none"><path d="M5 7.5l5 5 5-5" stroke="COLOR" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+@function chevron($c) {
+  @return svg-url(str-replace($chevron, 'COLOR', hex($c)));
+}
+@function str-replace($s, $find, $rep) {
+  $i: string.index($s, $find);
+  @if $i { @return string.slice($s, 1, $i - 1) + $rep + str-replace(string.slice($s, $i + string.length($find)), $find, $rep); }
+  @return $s;
+}
+
+.cap-control {
+  display: flex;
+  align-items: stretch;
+  min-width: 0;
+  height: size('control');
+  overflow: hidden;
+  border: 1px solid color('line-strong');
+  border-radius: radius('md');
+  background: color('surface');
+  color: color('ink');
+  transition: border-color 0.12s, box-shadow 0.12s;
+
+  &__input {
+    flex: 1;
+    min-width: 0;
+    padding: 0 space(2);
+    border: 0;
+    background: transparent;
+    @include type('value');
+    color: inherit;
+    outline: none;
+    &::placeholder { color: color('brand-gray'); }
+    &[inputmode='decimal'], &[inputmode='numeric'], &[type='number'], &.cap-num { text-align: right; font-variant-numeric: tabular-nums; }
+    &[type='number'] { appearance: textfield; -moz-appearance: textfield; }
+    &::-webkit-inner-spin-button, &::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+  }
+
+  &__unit {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    padding: 0 space(2);
+    border-left: 1px solid color('line');
+    background: color('surface-page');
+    @include type('label');
+    color: color('ink-label');
+  }
+
+  &:focus-within {
+    border-color: color('focus');
+    box-shadow: 0 0 0 2px rgba(42, 94, 168, 0.3);
+  }
+
+  // CAP filled it in; the user may still overwrite it.
+  &--calculated { background: color('surface-sunken'); }
+
+  // Never edited: no border.
+  &--readonly { background: color('surface-sunken'); border-color: transparent; }
+
+  &--lg { height: size('control-lg'); }
+
+  // Error
+  &:has([aria-invalid='true']) {
+    border-color: color('danger');
+    &:focus-within { box-shadow: 0 0 0 2px rgba(180, 35, 24, 0.25); }
+  }
+
+  // Disabled (also inside <fieldset disabled>)
+  &:has(.cap-control__input:disabled) {
+    border-color: color('line');
+    background: color('surface-page');
+    color: color('ink-disabled');
+    .cap-control__unit { background: transparent; color: color('ink-disabled'); }
+  }
+
+  // Select: native <select class="cap-control__input"> inside .cap-control--select
+  &--select {
+    position: relative;
+    .cap-control__input {
+      appearance: none;
+      -webkit-appearance: none;
+      padding: 0 36px 0 space(3);
+      cursor: pointer;
+      background: chevron(raw('brand')) no-repeat right 8px center / 20px 20px;
+    }
+    .cap-control__input:disabled { cursor: not-allowed; background-image: chevron(raw('ink-disabled')); }
+  }
+}
+
+// Fixed widths for numeric boxes so columns line up.
+.cap-w-xs { width: 68px; }
+.cap-w-sm { width: 132px; }
+.cap-w-md { width: 180px; }
+.cap-w-lg { width: 240px; }
+.cap-w-tol { width: 90px; }     // tolerance boxes on the Bore steps
+.cap-w-short { width: 100px; }  // short numeric fields (Bore dimensions)
+.cap-w-field { width: 162px; }  // standard wizard field (Figma vertical input)

@@ -1,0 +1,92 @@
+@use '../abstracts' as *;
+
+// Button — Figma: Primary Button / 36px, Secondary Button, Tertiary Button, Small Button, Excel Button.
+// <button class="cap-btn">Next</button>
+// <button class="cap-btn cap-btn--secondary">Cancel</button>
+// Disabled: the `disabled` attribute (or aria-disabled="true" on links).
+
+.cap-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: space(2);
+  flex-shrink: 0;
+  height: size('button');
+  padding: 0 space(4);
+  border: 1px solid color('brand');
+  border-radius: radius('md');
+  background: color('brand');
+  color: color('ink-on-brand');
+  @include type('button');
+  white-space: nowrap;
+  text-decoration: none;
+  transition: background-color 0.12s, color 0.12s, border-color 0.12s;
+
+  &:hover:not(:disabled, [aria-disabled='true']) { background: color('brand-hover'); border-color: color('brand-hover'); }
+
+  &:disabled,
+  &[aria-disabled='true'] {
+    background: color('surface-sunken');
+    border-color: color('line');
+    color: color('ink-disabled');
+    cursor: not-allowed;
+  }
+
+  svg { width: 18px; height: 18px; flex-shrink: 0; }
+
+  // Outline — every action beside the primary one.
+  &--secondary {
+    background: color('surface');
+    color: color('brand');
+    &:hover:not(:disabled, [aria-disabled='true']) { background: color('brand'); color: color('ink-on-brand'); border-color: color('brand'); }
+    &:disabled, &[aria-disabled='true'] { background: color('surface'); }
+  }
+
+  // Text-only — toolbars, Help.
+  &--tertiary {
+    background: transparent;
+    border-color: transparent;
+    color: color('brand');
+    padding: 0 space(3);
+    @include type('button-sm');
+    &:hover:not(:disabled, [aria-disabled='true']) { background: color('brand'); border-color: color('brand'); color: color('ink-on-brand'); }
+    &:disabled, &[aria-disabled='true'] { background: transparent; border-color: transparent; }
+  }
+
+  // Export to Excel only.
+  &--excel {
+    background: color('success');
+    border-color: color('success');
+    &:hover:not(:disabled, [aria-disabled='true']) { background: color('success'); border-color: color('success'); filter: brightness(1.12); }
+    &:disabled, &[aria-disabled='true'] { filter: none; }
+  }
+
+  &--sm { height: size('button-sm'); padding: 0 space(2); gap: space(1); @include type('button-sm'); }
+  &--lg { height: size('button-lg'); padding: 0 20px; }
+  &--block { width: 100%; }
+  // Numbered square button that opens an item (GA note 1–14).
+  &--index { min-width: 32px; width: 32px; height: 24px; padding: 0; justify-content: center; @include type('button-sm'); }
+}
+
+// Square icon button (dialog close ×). Always give it aria-label.
+.cap-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 1px solid color('line-strong');
+  border-radius: radius('md');
+  background: transparent;
+  color: color('ink');
+  &:hover:not(:disabled, [aria-disabled='true']) { background: color('surface-sunken'); }
+  svg { width: 16px; height: 16px; }
+
+  &--on-brand {
+    border-color: rgba(255, 255, 255, 0.6);
+    color: color('ink-on-brand');
+    &:hover:not(:disabled, [aria-disabled='true']) { background: rgba(255, 255, 255, 0.15); }
+    &:focus-visible { outline-color: color('ink-on-brand'); }
+  }
+}

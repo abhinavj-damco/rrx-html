@@ -1,0 +1,45 @@
+@use '../abstracts' as *;
+
+// Diagram — a drawing with input boxes placed on it (Shaft Separation) or a
+// cross-section next to a form (Hub/Rigid Details).
+// <div class="cap-diagram" style="width:904px;height:392px">
+//   <svg class="cap-diagram__art" …></svg>
+//   <div class="cap-diagram__field" style="left:402px;top:42px">…control…</div>
+// </div>
+.cap-diagram {
+  position: relative;
+  flex-shrink: 0;
+  border-radius: radius('lg');
+  background: color('surface-muted');
+
+  &__art { position: absolute; inset: 0; width: 100%; height: 100%; }
+  &__field { position: absolute; width: 100px; }
+
+  &--framed {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid color('line');
+    border-radius: radius('md');
+    background: color('surface-page');
+  }
+}
+
+// Fluid diagram: scales with its container and keeps the drawing's proportions.
+// Field positions and widths are given in % of the drawing (x/904, y/392 …).
+// <div class="cap-diagram cap-diagram--fluid" style="--cap-diagram-ratio:904/392">
+.cap-diagram--fluid {
+  width: 100%;
+  height: auto;
+  aspect-ratio: var(--cap-diagram-ratio);
+  flex-shrink: 1;
+  .cap-diagram__field { min-width: 72px; }
+}
+
+// Scroll wrapper so a fixed-size diagram never widens the page.
+.cap-diagram-scroll { overflow-x: auto; }
+
+// Short windows: a smaller fluid drawing so the whole step fits without scrolling.
+@media (max-height: 600px) {
+  .cap-diagram--fluid { max-width: 700px !important; }
+}

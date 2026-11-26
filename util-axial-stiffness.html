@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Axial Stiffness Calculations · Utilities</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600&amp;display=swap">
+  <link rel="stylesheet" href="dist/css/cap.css">
+  <style>html, body { height: 100%; } .dash-scroll { height: 100%; overflow: auto; } .dash-scroll > .cap-app { min-width: 1180px; }</style>
+</head>
+<body>
+<div class="dash-scroll">
+<div class="cap-app">
+<header class="cap-header">
+  <a class="cap-header__brand" href="#">
+    <!-- Replace with the official white Regal Rexnord logo: <img class="cap-header__logo" src="…" alt="Regal Rexnord"> -->
+    <span class="cap-header__wordmark">Regal Rexnord</span>
+  </a>
+  <span class="cap-header__divider" aria-hidden="true"></span>
+  <span class="cap-header__product">HP - Wizard</span>
+  <nav class="cap-header__nav" aria-label="Main">
+    <ul><li><a class="cap-header__link" href="dashboard.html">Dashboard</a></li><li><details class="cap-header__menu cap-dropdown"><summary class="cap-header__link" aria-current="page">Utilities <svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 7.5l5 5 5-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><ul class="cap-menu cap-menu--down" aria-label="Utilities"><li><a class="cap-menu__item" href="util-bolt-stress.html">Bolt Stress Calculations</a></li><li><a class="cap-menu__item" href="util-tube-stress.html">Tube Stress Calculations</a></li><li><a class="cap-menu__item" href="util-hub-stress.html">Hub Stress Calculations</a></li><li><a class="cap-menu__item" href="util-axial-stiffness.html" aria-current="true">Axial Stiffness Calculations</a></li></ul></details></li><li><a class="cap-header__link" href="#">Supervisor</a></li><li><a class="cap-header__link" href="#">Help Desk</a></li></ul>
+  </nav>
+  <div class="cap-header__end">
+    <button class="cap-header__user" type="button" aria-haspopup="menu">
+      <span><span class="cap-header__user-name">Bharathi Pamarthi</span><span class="cap-header__user-role">Admin</span></span>
+      <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 7.5l5 5 5-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+  </div>
+</header>
+<div class="cap-toolbar" role="toolbar" aria-label="File actions">
+  <a class="cap-btn cap-btn--tertiary" href="start-wizard.html">New</a>
+  <button class="cap-btn cap-btn--tertiary" type="button">Open</button>
+  <button class="cap-btn cap-btn--tertiary" type="button">Save</button>
+  <button class="cap-btn cap-btn--tertiary" type="button">Save As</button>
+  <span class="cap-toolbar__sep" role="separator" aria-orientation="vertical"></span>
+  <button class="cap-btn cap-btn--tertiary" type="button">AutoCAD Link</button>
+  <a class="cap-btn cap-btn--tertiary" href="summary-report.html">Summary</a>
+  <button class="cap-btn cap-btn--tertiary" type="button">Coupling Builder</button>
+  <button class="cap-btn cap-btn--tertiary" type="button">API 671 Datasheet</button>
+</div>
+<div class="cap-app__body">
+<aside class="cap-project" aria-label="Project Information">
+  <div class="cap-project__head">
+    <h2 class="cap-project__title"><label for="project-toggle">Project Information</label></h2>
+    <label class="cap-project__toggle" title="Show or hide Project Information"><input class="cap-project__state" type="checkbox" id="project-toggle" aria-label="Show Project Information"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="3" y="3" width="14" height="14" rx="2" stroke="currentColor" stroke-width="1.4"/><path d="M8 3v14" stroke="currentColor" stroke-width="1.4"/></svg></label>
+  </div>
+  <section class="cap-project__section">
+    <h3 class="cap-project__section-title">Customer</h3>
+    <dl>
+      <div class="cap-project__row"><dt>Customer Name</dt><dd>ABC000000</dd></div>
+    </dl>
+  </section>
+  <section class="cap-project__section">
+    <h3 class="cap-project__section-title">Project</h3>
+    <dl>
+      <div class="cap-project__row"><dt>Project Name</dt><dd>HP - Project</dd></div>
+      <div class="cap-project__row"><dt>Customer Order No.</dt><dd>#0011</dd></div>
+      <div class="cap-project__row"><dt>Reference Number</dt><dd>#9087654231</dd></div>
+      <div class="cap-project__row"><dt>CP Number</dt><dd>#9087654231</dd></div>
+      <div class="cap-project__row"><dt>Quote Number</dt><dd>#9087654231</dd></div>
+      <div class="cap-project__row"><dt>Order Quantity</dt><dd>56</dd></div>
+    </dl>
+  </section>
+  <section class="cap-project__section">
+    <h3 class="cap-project__section-title">Equipment</h3>
+    <dl>
+      <div class="cap-project__row"><dt>Driving Equipment</dt><dd>AB56</dd></div>
+      <div class="cap-project__row"><dt>Driven Equipment</dt><dd>CD56</dd></div>
+      <div class="cap-project__row"><dt>Assembly Dwg. No.</dt><dd>EF56</dd></div>
+    </dl>
+  </section>
+</aside>
+<main class="cap-app__main">
+<section class="cap-wizard cap-wizard--fit" style="max-width:900px" aria-labelledby="panel-title">
+  <header class="cap-wizard__header">
+    <h1 class="cap-wizard__title" id="panel-title">Axial Stiffness Calculations</h1>
+  </header>
+  <div class="cap-wizard__body">
+<div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:start">
+<div class="cap-stack" style="gap:8px">
+<section class="cap-dialog__panel cap-stack" style="gap:8px" aria-labelledby="as-project">
+  <h2 class="cap-readonly-title cap-readonly-title--brand" id="as-project">Project</h2>
+<div class="cap-field" style="--cap-label-width:100px">
+  <label class="cap-field__label" for="as-ga">GA #</label>
+  <div class="cap-field__control">
+    <div class="cap-control "><input class="cap-control__input" id="as-ga"></div>
+  </div>
+</div>
+<div class="cap-field" style="--cap-label-width:100px;align-items:start"><label class="cap-field__label" for="as-comment" style="align-self:start;padding-top:6px">Comments</label><div class="cap-field__control"><div class="cap-control" style="height:auto"><textarea class="cap-control__input" id="as-comment" rows="4" placeholder="Up to 4 lines" style="padding:6px 8px;resize:vertical;font:inherit"></textarea></div></div></div>
+</section>
+<section class="cap-dialog__panel cap-stack" style="gap:8px" aria-labelledby="as-coupling">
+  <h2 class="cap-readonly-title cap-readonly-title--brand" id="as-coupling">Coupling</h2>
+<div class="cap-field" style="--cap-label-width:150px"><span class="cap-field__label">Coupling Design</span><div class="cap-field__control"><fieldset class="cap-row" style="gap:16px;margin:0;border:0;padding:0;flex-wrap:nowrap"><legend class="cap-sr-only">Coupling design</legend><label class="cap-check"><input class="cap-radio__input" type="radio" name="as-design" value="0" checked> Standard</label><label class="cap-check"><input class="cap-radio__input" type="radio" name="as-design" value="1"> Special</label></fieldset></div></div>
+<div class="cap-field" style="--cap-label-width:150px" aria-hidden="true"><span></span><div class="cap-field__control" style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><span class="cap-col-head">Driving</span><span class="cap-col-head">Driven</span></div></div>
+<div class="cap-field" style="--cap-label-width:150px"><span class="cap-field__label">Product Line</span><div class="cap-field__control" style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><div class="cap-control cap-control--select"><select class="cap-control__input" id="as-line-dr" aria-label="Product Line, driving"><option value="" selected disabled>Select</option><option>Kop-Flex</option><option>Ameridrives</option></select></div><div class="cap-control cap-control--select"><select class="cap-control__input" id="as-line-dn" aria-label="Product Line, driven"><option value="" selected disabled>Select</option><option>Kop-Flex</option><option>Ameridrives</option></select></div></div></div>
+<div class="cap-field" style="--cap-label-width:150px"><span class="cap-field__label">Coupling Type</span><div class="cap-field__control" style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><div class="cap-control cap-control--select"><select class="cap-control__input" id="as-type-dr" aria-label="Coupling Type, driving"><option value="" selected disabled>Select</option><option>RMS</option><option>RZ</option><option>MS</option><option>MP</option></select></div><div class="cap-control cap-control--select"><select class="cap-control__input" id="as-type-dn" aria-label="Coupling Type, driven"><option value="" selected disabled>Select</option><option>RMS</option><option>RZ</option><option>MS</option><option>MP</option></select></div></div></div>
+<div class="cap-field" style="--cap-label-width:150px"><span class="cap-field__label">Coupling Size</span><div class="cap-field__control" style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><div class="cap-control cap-control--select"><select class="cap-control__input" id="as-size-dr" aria-label="Coupling Size, driving"><option value="" selected disabled>Select</option><option>153</option><option>154</option><option>355</option><option>3004</option></select></div><div class="cap-control cap-control--select"><select class="cap-control__input" id="as-size-dn" aria-label="Coupling Size, driven"><option value="" selected disabled>Select</option><option>153</option><option>154</option><option>355</option><option>3004</option></select></div></div></div>
+<div class="cap-field" style="--cap-label-width:150px">
+  <label class="cap-field__label" for="as-cap">Max. Cont. Axial Cap. of Coupling (in)</label>
+  <div class="cap-field__control">
+    <div class="cap-control "><input class="cap-control__input" id="as-cap" inputmode="decimal" disabled></div>
+  </div>
+</div>
+<div class="cap-field" style="--cap-label-width:150px"><span class="cap-field__label">Max. Cont. Axial Cap., per End (in)</span><div class="cap-field__control" style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><div class="cap-control"><input class="cap-control__input" aria-label="Max. Cont. Axial Cap., per End (in), driving" disabled></div><div class="cap-control"><input class="cap-control__input" aria-label="Max. Cont. Axial Cap., per End (in), driven" disabled></div></div></div>
+</section>
+<section class="cap-dialog__panel cap-stack" style="gap:8px" aria-labelledby="as-params">
+  <h2 class="cap-readonly-title cap-readonly-title--brand" id="as-params">Parameters</h2>
+<div class="cap-field" style="--cap-label-width:150px">
+  <label class="cap-field__label" for="as-weight">Floating Weight (lb)</label>
+  <div class="cap-field__control">
+    <div class="cap-control "><input class="cap-control__input" id="as-weight" value="0.0" inputmode="decimal"></div>
+  </div>
+</div>
+<div class="cap-field" style="--cap-label-width:150px">
+  <label class="cap-field__label" for="as-interval">Interval (in)</label>
+  <div class="cap-field__control">
+    <div class="cap-control "><input class="cap-control__input" id="as-interval" value="0.005" inputmode="decimal"></div>
+  </div>
+</div>
+</section>
+<div class="cap-row" style="justify-content:flex-end;gap:8px"><button class="cap-btn cap-btn--secondary" type="button">Load Coupling</button><button class="cap-btn" type="button">Calculate</button></div>
+</div>
+<div class="cap-stack" style="gap:8px">
+<section class="cap-dialog__panel cap-stack" style="gap:8px" aria-labelledby="as-stiff">
+  <h2 class="cap-readonly-title cap-readonly-title--brand" id="as-stiff">Stiffness results</h2>
+  <div class="cap-table-wrap">
+    <table class="cap-table">
+      <caption class="cap-table__caption cap-table__caption--hidden">Force, stiffness and axial natural frequency at each deflection step</caption>
+      <thead><tr><th scope="col" class="cap-num">Deflection (in)</th><th scope="col" class="cap-num">Force (lb)</th><th scope="col" class="cap-num">Stiffness (lb/in)</th><th scope="col" class="cap-num">ANF (cpm)</th></tr></thead>
+      <tbody>
+        <tr><td class="cap-num">—</td><td class="cap-num">—</td><td class="cap-num">—</td><td class="cap-num">—</td></tr>
+        <tr><td class="cap-num">—</td><td class="cap-num">—</td><td class="cap-num">—</td><td class="cap-num">—</td></tr>
+        <tr><td class="cap-num">—</td><td class="cap-num">—</td><td class="cap-num">—</td><td class="cap-num">—</td></tr>
+        <tr><td class="cap-num">—</td><td class="cap-num">—</td><td class="cap-num">—</td><td class="cap-num">—</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="cap-text-caption cap-muted">Fills after Calculate: one row per interval step.</p>
+</section>
+<section class="cap-dialog__panel cap-stack" style="gap:8px" aria-labelledby="as-axial">
+  <h2 class="cap-readonly-title cap-readonly-title--brand" id="as-axial">Axial displacement</h2>
+  <div class="cap-table-wrap">
+    <table class="cap-table">
+      <caption class="cap-table__caption cap-table__caption--hidden">Force and axial natural frequency at 100, 50, 10 and 0 percent of continuous axial capacity</caption>
+      <thead><tr><th scope="col" class="cap-num">± Axial Displ. (in)</th><th scope="col" class="cap-num">% of Cont.</th><th scope="col" class="cap-num">Force (lb)</th><th scope="col" class="cap-num">ANF (cpm)</th></tr></thead>
+      <tbody>
+        <tr><td class="cap-num">—</td><th scope="row" class="cap-num">100</th><td class="cap-num">—</td><td class="cap-num">—</td></tr>
+        <tr><td class="cap-num">—</td><th scope="row" class="cap-num">50</th><td class="cap-num">—</td><td class="cap-num">—</td></tr>
+        <tr><td class="cap-num">—</td><th scope="row" class="cap-num">10</th><td class="cap-num">—</td><td class="cap-num">—</td></tr>
+        <tr><td class="cap-num">—</td><th scope="row" class="cap-num">0</th><td class="cap-num">—</td><td class="cap-num">—</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+</div>
+</div>
+  </div>
+  <footer class="cap-wizard__footer">
+    <details class="cap-menu-anchor cap-dropdown">
+      <summary class="cap-btn">Save <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 7.5l5 5 5-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+      <ul class="cap-menu" aria-label="Save options">
+        <li><button class="cap-menu__item" type="button">Save</button></li>
+        <li><button class="cap-menu__item" type="button">Save As</button></li>
+      </ul>
+    </details>
+    <div class="cap-wizard__footer-end">
+      <a class="cap-btn" href="dashboard.html" style="min-width:90px">Close</a>
+    </div>
+  </footer>
+</section>
+</main>
+<nav class="cap-rail" aria-label="Modifications">
+  <ul>
+    <li><a class="cap-rail__item" href="design-ready.html">Project</a></li>
+    <li><button class="cap-rail__item" type="button">Size</button></li>
+    <li><button class="cap-rail__item" type="button">DBSE</button></li>
+    <li><button class="cap-rail__item" type="button">Bore</button></li>
+    <li><a class="cap-rail__item" href="mod-hub-rigid-driving.html">Hub / Rigid</a></li>
+    <li><a class="cap-rail__item" href="mod-adapter-driving.html">Adapter</a></li>
+    <li><button class="cap-rail__item" type="button" disabled title="Not used on this coupling">Sleeve</button></li>
+    <li><a class="cap-rail__item" href="mod-spacer.html">Spacer</a></li>
+    <li><a class="cap-rail__item" href="mod-disc-pack.html">Disc Pack</a></li>
+    <li><a class="cap-rail__item" href="mod-flange-driving.html">Conn. Flange</a></li>
+    <li><button class="cap-rail__item" type="button">Shroud</button></li>
+    <li><a class="cap-rail__item" href="mod-hardware-driving.html">Hardware</a></li>
+    <li><a class="cap-rail__item" href="mod-ga-notes.html">GA Notes</a></li>
+    <li><a class="cap-rail__item" href="mod-bom.html">BOM</a></li>
+  </ul>
+</nav>
+</div>
+<footer class="cap-footer">
+  <span>Copyright © 2026 Regal Rexnord Corporation, All Rights Reserved.</span>
+  <ul><li><a href="#">Privacy</a></li><li><a href="#">Terms of Use</a></li></ul>
+</footer>
+</div>
+</div>
+</body>
+</html>

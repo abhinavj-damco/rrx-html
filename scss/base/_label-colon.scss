@@ -1,0 +1,21 @@
+@use '../abstracts' as *;
+
+// Colon after every field / value label (VB6 convention: "Operating HP (hp):").
+// Added with CSS so the label text (and what screen readers read) stays clean.
+// Not added to checkbox/radio labels, column heads, titles or table headers.
+.cap-field__label,
+.cap-readonly > dt,
+.cap-project__row > dt,
+.cap-grid-form__label {
+  &:not(:empty)::after { content: ':'; }
+}
+// Field labels are flex boxes with a gap: pull the colon back against the text.
+.cap-field__label:not(:empty)::after { margin-left: calc(-1 * #{space(1)}); flex-shrink: 0; }
+// Labels that hold only visually-hidden text, or a nested <label> (the colon goes on that one).
+.cap-field__label:not(:empty):has(> .cap-sr-only:only-child)::after,
+.cap-field__label:not(:empty):has(> label)::after { content: none; }
+.cap-field__label > label:not(:empty)::after { content: ':'; }
+// Plain-text field labels become a single text box so the colon always stays on the
+// last line of the label instead of wrapping on its own.
+.cap-field__label:not(:has(> *)) { display: block; align-self: center; min-height: 0; }
+.cap-field__label:not(:empty):not(:has(> *))::after { margin-left: 0; }

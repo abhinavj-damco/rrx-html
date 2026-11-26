@@ -1,0 +1,27 @@
+@use '../abstracts' as *;
+
+// Grid form — a label column plus 2–3 aligned value columns (Max / Min, O'Ring #1 / #2).
+// <div class="cap-grid-form" style="--cap-label-width:190px; --cap-cols:2">
+//   <span></span><span class="cap-col-head">Max.</span><span class="cap-col-head">Min.</span>
+//   <label class="cap-grid-form__label" for="tol-max">Tolerance (mm)</label>
+//   <div class="cap-control">…</div><div class="cap-control">…</div>
+// </div>
+.cap-grid-form {
+  --cap-label-width: 160px;
+  --cap-cols: 2;
+  display: grid;
+  grid-template-columns: var(--cap-label-width) repeat(var(--cap-cols), minmax(0, 1fr));
+  gap: space(2) space(3);
+  align-items: center;
+
+  &__label {
+    @include type('label');
+    color: color('ink-label');
+    text-align: right;
+    &--disabled { color: color('ink-disabled'); }
+  }
+  &__value { @include type('value'); font-weight: 700; color: color('ink'); font-variant-numeric: tabular-nums; }
+  &__note { @include type('caption'); color: color('brand-gray'); }
+  &__span { grid-column: 2 / -1; }
+  .cap-col-head { text-align: center; }
+}

@@ -1,0 +1,36 @@
+// CAP design system — Regal Rexnord · Kop-Flex HP coupling app.
+// Build: `npm run build` → dist/css/cap.css and dist/css/cap.min.css
+
+@use 'base/root';
+@use 'base/reset';
+@use 'base/typography';
+@use 'base/utilities';
+
+@use 'components/button';
+@use 'components/tabs';
+@use 'components/field';
+@use 'components/control';
+@use 'components/choice';
+@use 'components/tolerance';
+@use 'components/readonly';
+@use 'components/badge';
+@use 'components/group';
+@use 'components/table';
+@use 'components/dialog';
+@use 'components/empty-state';
+@use 'components/note';
+@use 'components/section-head';
+@use 'components/subpanel';
+@use 'components/grid-form';
+@use 'components/menu';
+@use 'components/diagram';
+@use 'components/choice-card';
+
+@use 'layout/header';
+@use 'layout/toolbar';
+@use 'layout/project-panel';
+@use 'layout/rail';
+@use 'layout/footer';
+@use 'layout/shell';
+@use 'layout/wizard';
+@use 'base/label-colon';   // last, so it can adjust component label layout

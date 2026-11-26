@@ -1,0 +1,11 @@
+@use 'sass:map';
+@use '../abstracts' as *;
+
+// One class per Figma text style: .cap-text-label, .cap-text-page-title …
+@each $name, $style in $type {
+  .#{$prefix}-text-#{$name} { @include type($name); }
+}
+.#{$prefix}-text-table-header { letter-spacing: 0.02em; text-transform: uppercase; }
+
+.#{$prefix}-muted { color: color('brand-gray'); }
+.#{$prefix}-num { font-variant-numeric: tabular-nums; text-align: right; }

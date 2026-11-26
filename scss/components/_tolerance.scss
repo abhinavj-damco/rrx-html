@@ -1,0 +1,16 @@
+@use '../abstracts' as *;
+
+// Nominal value with + / − tolerance (Flange Connections).
+// <div class="cap-tolerance">
+//   <div class="cap-control cap-w-sm">…value + unit…</div>
+//   <span class="cap-tolerance__sign" aria-hidden="true">+</span>
+//   <div class="cap-control cap-w-xs"><input class="cap-control__input" aria-label="Plus tolerance" …></div>
+//   <span class="cap-tolerance__sign" aria-hidden="true">−</span>
+//   <div class="cap-control cap-w-xs"><input class="cap-control__input" aria-label="Minus tolerance" …></div>
+// </div>
+.cap-tolerance {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  &__sign { @include type('label'); color: color('ink-label'); }
+}

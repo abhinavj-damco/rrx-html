@@ -1,0 +1,20 @@
+@use '../abstracts' as *;
+
+// Status badge — Figma: Status. Always put the meaning in words.
+// <span class="cap-badge cap-badge--success">✓ Min. DBSE OK</span>
+.cap-badge {
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+  padding: 0 10px;
+  border: 1px solid color('line-strong');
+  border-radius: radius('full');
+  background: color('surface-page');
+  @include type('label');
+  color: color('brand-gray');
+  white-space: nowrap;
+
+  @each $tone, $fg, $bg in (success, 'success', 'success-soft'), (warning, 'warning', 'warning-soft'), (error, 'danger', 'danger-soft'), (info, 'brand', 'brand-tint') {
+    &--#{$tone} { border-color: color($fg); background: color($bg); color: color($fg); }
+  }
+}

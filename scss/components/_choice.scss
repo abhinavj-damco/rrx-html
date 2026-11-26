@@ -1,0 +1,114 @@
+@use '../abstracts' as *;
+
+// Checkbox, radio and switch on native inputs (keyboard and forms work as usual).
+// <label class="cap-check"><input class="cap-check__input" type="checkbox" checked> Automatic Cutoff</label>
+// <label class="cap-check"><input class="cap-radio__input" type="radio" name="end" checked> Driving</label>
+// <label class="cap-check"><input class="cap-switch" type="checkbox" role="switch"> Show metric units</label>
+
+$tick: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="none"><path d="M4 10.5l4 4 8-9" stroke="white" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+.cap-check {
+  display: inline-flex;
+  align-items: center;
+  gap: space(2);
+  @include type('label');
+  color: color('ink');
+  cursor: pointer;
+  user-select: none;
+
+  &:has(:disabled) { color: color('ink-disabled'); cursor: not-allowed; }
+
+  // Second line under a radio/checkbox label
+  &__hint { display: block; @include type('caption'); color: color('brand-gray'); }
+  &:has(.cap-check__hint) { align-items: flex-start; }
+
+  // Bold label for a checkbox that switches a whole section on (Spacer Tuning).
+  &--emphasis { @include type('label-title'); }
+}
+
+.cap-check__input,
+.cap-radio__input {
+  appearance: none;
+  -webkit-appearance: none;
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  border: 1px solid color('line-strong');
+  background: color('surface') no-repeat center / 12px 12px;
+  cursor: inherit;
+  &:focus-visible { @include focus-ring; }
+  &:disabled { border-color: color('line'); background-color: color('surface-page'); }
+}
+
+.cap-check__input {
+  border-radius: radius('sm');
+  &:checked { border-color: color('brand'); background-color: color('brand'); background-image: svg-url($tick); }
+  &:disabled:checked { border-color: color('line'); background-color: color('line'); }
+}
+
+.cap-radio__input {
+  border: 1.5px solid color('brand-gray');
+  border-radius: 50%;
+  &:checked {
+    border-color: color('brand');
+    background-image: radial-gradient(circle, #{raw('brand')} 0 4px, transparent 4.5px);
+    background-size: 100% 100%;
+  }
+  &:disabled { border-color: color('line'); }
+  &:disabled:checked { background-image: radial-gradient(circle, #{raw('ink-disabled')} 0 4px, transparent 4.5px); }
+}
+
+// Radio group: <fieldset class="cap-radio-group"><legend>…</legend>…</fieldset>
+.cap-radio-group {
+  position: relative; // keeps a visually hidden legend inside the group
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  > legend {
+    float: left;
+    width: 100%;
+    margin-bottom: space(2);
+    @include type('subsection-title');
+    color: color('ink');
+    + * { clear: both; }
+  }
+  &--loose { gap: space(2); }
+  &--inline { flex-direction: row; flex-wrap: wrap; column-gap: space(8); row-gap: space(2); }
+}
+
+// Switch (Figma: Toggle Off and On) — settings that apply immediately.
+.cap-switch {
+  appearance: none;
+  -webkit-appearance: none;
+  flex-shrink: 0;
+  width: 40px;
+  height: 20px;
+  margin: 0;
+  border-radius: radius('full');
+  background-color: color('line-strong');
+  background-image: radial-gradient(circle, #fff 0 7.5px, transparent 8px);
+  background-repeat: no-repeat;
+  background-size: 16px 16px;
+  background-position: 2px center;
+  cursor: inherit;
+  transition: background-position 0.15s, background-color 0.15s;
+  &:checked { background-color: color('brand'); background-position: 22px center; }
+  &:disabled { background-color: color('line'); }
+  &:focus-visible { @include focus-ring; }
+}
+
+// Radio look for links that switch views (Driving / Driven pages without script):
+// <a class="cap-check" href="…" aria-current="page"><span class="cap-radio__input is-checked" aria-hidden="true"></span> Driving</a>
+span.cap-radio__input { display: inline-block; }
+.cap-radio__input.is-checked {
+  border-color: color('brand');
+  background-image: radial-gradient(circle, #{raw('brand')} 0 4px, transparent 4.5px);
+  background-size: 100% 100%;
+}
+a.cap-check { text-decoration: none; }
+
+// Radio grid (Flange Connections › Nut Type): two columns, one column in short windows.
+@media (max-height: 600px) {
+  .cap-radio-grid { grid-template-columns: auto !important; }
+}

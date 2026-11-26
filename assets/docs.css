@@ -1,0 +1,84 @@
+/* Styles for the documentation page only (index.html). Not part of the design system. */
+.docs {
+  --docs-nav: 220px;
+  display: grid;
+  grid-template-columns: var(--docs-nav) minmax(0, 1fr);
+  min-height: 100vh;
+  background: var(--cap-color-surface-page);
+}
+
+.docs-nav {
+  position: sticky;
+  top: 0;
+  align-self: start;
+  height: 100vh;
+  overflow-y: auto;
+  padding: 24px 16px;
+  border-right: 1px solid var(--cap-color-line);
+  background: var(--cap-color-surface);
+}
+.docs-nav__brand { font: 600 18px/24px var(--cap-font-display); color: var(--cap-color-brand); }
+.docs-nav__sub { margin: 2px 0 20px; font-size: 12px; line-height: 16px; color: var(--cap-color-brand-gray); }
+.docs-nav h2 { margin: 16px 0 6px; font-size: 12px; line-height: 16px; font-weight: 700; letter-spacing: 0.02em; text-transform: uppercase; color: var(--cap-color-brand-gray); }
+.docs-nav ul { list-style: none; margin: 0; padding: 0; }
+.docs-nav a { display: block; padding: 4px 8px; border-radius: 4px; font-size: 13px; line-height: 18px; color: var(--cap-color-ink); text-decoration: none; }
+.docs-nav a:hover { background: var(--cap-color-brand-tint); color: var(--cap-color-brand); }
+.docs-nav__cta { margin-top: 20px; }
+
+.docs-main {
+  min-width: 0;
+  padding-block: 32px 64px;
+  padding-left: max(32px, env(safe-area-inset-left, 0px));
+  padding-right: max(32px, env(safe-area-inset-right, 0px));
+}
+.docs-main > * { max-width: 1080px; }
+
+.docs-intro h1 { font: 600 28px/36px var(--cap-font-display); color: var(--cap-color-ink); text-wrap: balance; }
+.docs-intro p { max-width: 68ch; margin-top: 8px; font-size: 14px; line-height: 22px; color: var(--cap-color-ink-label); }
+.docs-intro code, .docs-section p code, .docs-rules code { padding: 1px 4px; border-radius: 3px; background: var(--cap-color-surface-sunken); font: 12px/16px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: var(--cap-color-ink); }
+.docs-intro__meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+
+.docs-part { margin-top: 48px; padding-top: 8px; border-top: 2px solid var(--cap-color-brand); font: 600 12px/16px var(--cap-font-sans); letter-spacing: 0.04em; text-transform: uppercase; color: var(--cap-color-brand); }
+
+.docs-section { margin-top: 32px; scroll-margin-top: 16px; }
+.docs-section > h2 { font: 600 20px/28px var(--cap-font-display); color: var(--cap-color-ink); }
+.docs-section > p { max-width: 72ch; margin-top: 4px; font-size: 14px; line-height: 21px; color: var(--cap-color-ink-label); }
+
+.docs-example { margin-top: 12px; overflow: hidden; border: 1px solid var(--cap-color-line); border-radius: 8px; background: var(--cap-color-surface); }
+.docs-example__demo { position: relative; overflow-x: auto; padding: 20px; }
+.docs-example__demo--page { background: var(--cap-color-surface-page); }
+.docs-example__demo--flush { padding: 0; }
+.docs-example details { border-top: 1px solid var(--cap-color-line); }
+.docs-example summary { padding: 8px 20px; font-size: 12px; line-height: 16px; font-weight: 700; color: var(--cap-color-brand); cursor: pointer; }
+.docs-example summary:hover { background: var(--cap-color-surface-page); }
+.docs-example pre { margin: 0; max-height: 360px; overflow: auto; padding: 12px 20px 16px; background: #0f1b2d; color: #dbe4f0; font: 12px/18px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; tab-size: 2; }
+
+.docs-label { margin-bottom: 6px; font-size: 12px; line-height: 16px; color: var(--cap-color-brand-gray); }
+.docs-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }
+
+.docs-swatch { overflow: hidden; border: 1px solid var(--cap-color-line); border-radius: 6px; background: var(--cap-color-surface); }
+.docs-swatch__chip { height: 56px; border-bottom: 1px solid var(--cap-color-line); }
+.docs-swatch__meta { padding: 8px 10px; font-size: 12px; line-height: 16px; }
+.docs-swatch__meta b { display: block; font-size: 13px; color: var(--cap-color-ink); }
+.docs-swatch__meta code { font: 11px/16px ui-monospace, Menlo, Consolas, monospace; color: var(--cap-color-ink-label); }
+.docs-swatch__meta span { display: block; margin-top: 2px; color: var(--cap-color-brand-gray); }
+
+.docs-type { display: grid; grid-template-columns: 180px 1fr; gap: 4px 16px; align-items: baseline; }
+.docs-type dt { font: 12px/16px ui-monospace, Menlo, Consolas, monospace; color: var(--cap-color-ink-label); }
+.docs-type dd { margin: 0 0 8px; }
+
+.docs-scale { display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-end; }
+.docs-scale figure { display: flex; flex-direction: column; gap: 6px; font-size: 12px; color: var(--cap-color-ink-label); }
+.docs-scale__bar { background: var(--cap-color-brand-tint); border: 1px solid var(--cap-color-brand); }
+.docs-scale__box { width: 56px; height: 40px; border: 1px solid var(--cap-color-line-strong); background: var(--cap-color-surface-sunken); }
+
+.docs-rules { margin-top: 12px; padding-left: 20px; font-size: 14px; line-height: 22px; color: var(--cap-color-ink); }
+.docs-rules li + li { margin-top: 4px; }
+
+@media (max-width: 760px) {
+  .docs { grid-template-columns: 1fr; }
+  .docs-nav { position: static; height: auto; border-right: 0; border-bottom: 1px solid var(--cap-color-line); }
+  .docs-nav ul { display: flex; flex-wrap: wrap; gap: 4px; }
+  .docs-main { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+  .docs-type { grid-template-columns: 1fr; }
+}

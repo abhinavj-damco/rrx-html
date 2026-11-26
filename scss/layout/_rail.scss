@@ -1,0 +1,48 @@
+@use '../abstracts' as *;
+
+// Modifications rail (right) — Figma: Modifications rail.
+// <nav class="cap-rail" aria-label="Modifications">
+//   <div class="cap-rail__head"><h2 class="cap-rail__title">Modifications</h2>
+//     <p class="cap-rail__desc">Available after a wizard run</p></div>
+//   <ul><li><button class="cap-rail__item" aria-current="page">Size</button></li>…</ul>
+// </nav>
+.cap-rail {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  width: size('rail');
+  min-height: 0;
+  overflow-y: auto;   // short windows: the list scrolls, the header never moves
+  padding-top: space(4);
+  border-left: 1px solid color('line');
+  background: color('surface');
+
+  &__head { padding: 0 space(4) space(3); }
+  &__title { @include type('subsection-title'); color: color('brand'); }
+  &__desc { @include type('caption'); color: color('brand-gray'); }
+  ul { @include reset-list; }
+
+  &__item {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    height: 38px;
+    padding: 0 space(4) 0 13px;
+    border: 0;
+    border-left: 3px solid transparent;
+    background: none;
+    @include type('body');
+    color: color('ink');
+    text-align: left;
+    text-decoration: none;
+    &:hover:not(:disabled) { background: color('surface-page'); }
+    &[aria-current='page'] { border-left-color: color('brand'); background: color('brand-tint'); color: color('brand'); font-weight: 700; }
+    &:disabled { background: none; color: color('ink-disabled'); cursor: not-allowed; }
+    &:focus-visible { @include focus-ring(true); }
+  }
+}
+
+// Short windows (600px tall or less): tighter rail so more items fit.
+@media (max-height: 600px) {
+  .cap-rail__item { height: 30px; font-size: 12px; line-height: 16px; }
+}

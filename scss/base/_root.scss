@@ -1,0 +1,26 @@
+@use 'sass:map';
+@use 'sass:list';
+@use '../abstracts' as *;
+
+// Every token as a CSS custom property on :root.
+:root {
+  @each $name, $value in $colors { --#{$prefix}-color-#{$name}: #{$value}; }
+  @each $name, $value in $fonts { --#{$prefix}-font-#{$name}: #{$value}; }
+  @each $name, $value in $space { --#{$prefix}-space-#{$name}: #{$value}; }
+  @each $name, $value in $radius { --#{$prefix}-radius-#{$name}: #{$value}; }
+  @each $name, $value in $shadows { --#{$prefix}-shadow-#{$name}: #{$value}; }
+  @each $name, $value in $sizes { --#{$prefix}-size-#{$name}: #{$value}; }
+  color-scheme: light;
+  // Text scale step: every font size is `calc(<size> - var(--cap-font-step))`.
+  --#{$prefix}-font-step: 0px;
+}
+
+// Smaller screens (laptops at 1366×768 and below): all text 1px smaller.
+@media (max-width: 1366px), (max-height: 768px) {
+  :root { --#{$prefix}-font-step: 1px; }
+}
+
+// Very short windows (600px tall or less): all text 2px smaller than the base sizes.
+@media (max-height: 600px) {
+  :root { --#{$prefix}-font-step: 2px; }
+}

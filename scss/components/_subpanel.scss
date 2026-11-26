@@ -1,0 +1,28 @@
+@use '../abstracts' as *;
+
+// Sub-panel — a tinted box inside a step that groups dependent options
+// (Keyed Shaft options on the Bore steps).
+.cap-subpanel {
+  display: flex;
+  flex-direction: column;
+  gap: space(2);
+  padding: space(3);
+  border: 1px solid color('line');
+  border-radius: radius('md');
+  background: color('surface-page');
+}
+
+// White box with dark labels (Spacer Tuning summary values); stays readable when its group is off.
+.cap-subpanel--plain { background: color('surface'); }
+.cap-subpanel--plain .cap-readonly > dt { color: color('ink') !important; }
+.cap-subpanel--plain .cap-readonly > dd:empty::before { color: color('ink'); }
+
+// Driven Bore: keyway fields are greyed out and locked while "Keyed Shaft?" is ticked,
+// and editable once it is unticked (no script; in the app, toggle `disabled` on the inputs).
+.cap-subpanel:has(#bore-keyed:checked) .bore-keyway--toggle {
+  pointer-events: none;
+  user-select: none;
+  .cap-field__label, .cap-tolerance__sign { color: color('ink-disabled'); }
+  .cap-control { border-color: color('line'); background: color('surface-page'); }
+  .cap-control__input { color: color('ink-disabled'); }
+}

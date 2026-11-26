@@ -1,0 +1,38 @@
+@use 'sass:map';
+@use 'sass:string';
+@use 'sass:meta';
+@use 'tokens' as t;
+
+/// CSS custom property for a colour token: color(brand) → var(--cap-color-brand)
+@function color($name) {
+  @if not map.has-key(t.$colors, $name) { @error 'Unknown colour token `#{$name}`.'; }
+  @return var(--#{t.$prefix}-color-#{$name});
+}
+
+/// Raw hex of a colour token (for data-URI SVGs, which can't read CSS variables).
+@function raw($name) {
+  @return map.get(t.$colors, $name);
+}
+
+@function space($n) { @return var(--#{t.$prefix}-space-#{$n}); }
+@function radius($n) { @return var(--#{t.$prefix}-radius-#{$n}); }
+@function shadow($n) { @return var(--#{t.$prefix}-shadow-#{$n}); }
+@function size($n) { @return var(--#{t.$prefix}-size-#{$n}); }
+@function font($n) { @return var(--#{t.$prefix}-font-#{$n}); }
+
+/// Encode an SVG string for use in url("data:image/svg+xml,…").
+@function svg-url($svg) {
+  $encoded: '';
+  $map: ('<': '%3C', '>': '%3E', '#': '%23', '"': "'");
+  @for $i from 1 through string.length($svg) {
+    $ch: string.slice($svg, $i, $i);
+    @if map.has-key($map, $ch) { $ch: map.get($map, $ch); }
+    $encoded: $encoded + $ch;
+  }
+  @return url('data:image/svg+xml,#{$encoded}');
+}
+
+/// Hex colour as text for inside an SVG (e.g. #02306B).
+@function hex($c) {
+  @return '#{$c}';
+}

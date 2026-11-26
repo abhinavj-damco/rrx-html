@@ -1,0 +1,67 @@
+@use '../abstracts' as *;
+
+// Wizard step card — blue title bar, step count, body, footer actions.
+// <section class="cap-wizard" aria-labelledby="step-title">
+//   <header class="cap-wizard__header"><h2 class="cap-wizard__title" id="step-title">Operating Conditions</h2>
+//     <span class="cap-wizard__step">Step 1 of 6</span></header>
+//   <div class="cap-wizard__body">…groups…</div>
+//   <footer class="cap-wizard__footer"><button class="cap-btn">Save</button>
+//     <div class="cap-wizard__footer-end">Cancel · Back · Next</div></footer>
+// </section>
+.cap-wizard {
+  display: flex;
+  flex-direction: column;
+  max-width: 950px;
+  margin: 0 auto;
+  overflow: hidden;
+  border: 1px solid color('line');
+  border-radius: radius('lg');
+  background: color('surface');
+
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: space(3);
+    height: 41px;
+    padding: 0 space(2);
+    border-bottom: 1px solid color('line');
+    background: color('brand-hover');
+    color: color('ink-on-brand');
+  }
+  &__title { @include type('subsection-title'); }
+  &__step { @include type('caption'); }
+  &__body { position: relative; flex: 1; padding: space(2); }   // contains hidden (sr-only) text so the page never scrolls
+
+  // Inside the app workspace the card sits centred in the space between the rails and
+  // never makes the workspace scroll: it is as tall as its content, at most the workspace
+  // height; if a small screen still can't fit it, only the card body scrolls.
+  .cap-app__main > & { flex: 0 1 auto; width: 100%; max-height: 100%; min-height: min(#{size('wizard-min')}, 100%); margin: auto; }
+  // (shorter steps such as Style Selection and Additional Information keep the Operating Conditions height)
+  .cap-app__main > & > .cap-wizard__body { min-height: 0; overflow: auto; }
+  &__cols { display: flex; flex-wrap: wrap; gap: space(2); > * { flex: 1 1 360px; display: flex; flex-direction: column; gap: space(3); min-width: 0; } }
+  // Fixed-width columns as in Figma (groups don't stretch to fill the card).
+  &__cols--fixed > * { flex: 0 0 360px; }
+  &--wide { max-width: 990px; }
+
+  // Card exactly as tall as the workspace; the body scrolls and the footer stays visible.
+  .cap-app__main > &--fit { height: 100%; min-height: 0; }
+  &--fit &__body { min-height: 0; overflow: auto; }
+  &__footer { display: flex; align-items: center; gap: space(2); padding: space(2); border-top: 1px solid color('line'); }
+  &__footer-end { display: flex; gap: space(2); margin-left: auto; .cap-btn--secondary { min-width: 120px; } .cap-btn:not(.cap-btn--secondary) { min-width: 90px; } }
+}
+
+// Short windows (600px tall or less): every wizard step and panel box is 850px wide.
+// !important beats the per-page max-width set inline on some panels.
+@media (max-height: 600px) {
+  .cap-app__main > .cap-wizard { max-width: 850px !important; }
+}
+
+// Flange Connections: left / right panels fixed at 400px / 450px in short windows.
+@media (max-height: 600px) {
+  .fc-cols { grid-template-columns: 400px 450px !important; }
+  .cap-app__main > .cap-wizard:has(.fc-cols) { max-width: 876px !important; }   // 400 + 450 + gap + padding
+  .fc-cols > :first-child .cap-field { --cap-label-width: 136px !important; }   // room for the tolerance boxes
+  .fc-cols .cap-tolerance { width: 100%; }
+  .fc-cols .cap-tolerance .cap-control { width: auto !important; flex: 1 1 0; min-width: 0; }
+}

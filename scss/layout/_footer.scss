@@ -1,0 +1,19 @@
+@use '../abstracts' as *;
+
+// Footer — Figma: Footer.
+.cap-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: space(4);
+  height: size('footer');
+  padding: 0 space(6);
+  border-top: 1px solid color('ink-disabled');
+  background: color('surface');
+  @include type('caption');
+  color: color('ink');
+
+  ul { @include reset-list; display: flex; gap: space(2); }
+  li + li::before { content: '|'; margin-right: space(2); }
+  a { color: color('ink'); text-decoration: none; &:hover { color: color('brand'); text-decoration: underline; } }
+}

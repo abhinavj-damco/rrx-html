@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="40 0 820 640" role="img" aria-labelledby="t d">
+  <title id="t">O-ring groove detail</title>
+  <desc id="d">Section of the hub face showing the face groove radius, face groove diameter, O-ring location, width and diameter.</desc>
+  <defs><clipPath id="c"><circle cx="460" cy="240" r="170"/></clipPath></defs>
+  <g clip-path="url(#c)" fill="none" stroke="#1B2433" stroke-width="3" stroke-linejoin="round">
+    <path d="M360-90H740V280H560V246A16 16 0 0 0 544 230H496A16 16 0 0 0 480 246V280H360V266A16 16 0 0 0 360 234Z"/>
+  </g>
+  <circle cx="460" cy="240" r="170" fill="none" stroke="#F97316" stroke-width="3" stroke-dasharray="10 10"/>
+  <g fill="none" stroke="#1B2433">
+    <path d="M360 25V115M376 25V248M360 282V550M480 282V550M560 282V550" stroke-width="1.2"/>
+    <path d="M305 40H358M430 40H378M215 202H260L371 243M80 250H358M100 290V252M548 230H695M675 260V232M300 480H478M482 530H620" stroke-width="1.8"/>
+    <path d="M270 622H630" stroke-width="3"/>
+  </g>
+  <g fill="#1B2433" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="26">
+    <text x="178" y="48">GRV RAD</text>
+    <text x="88" y="210">GRV RAD</text>
+    <text x="155" y="488">LOCATION</text>
+    <text x="630" y="538">WIDTH</text>
+    <text transform="translate(109 490) rotate(-90)">FACE GRV DIA</text>
+    <text transform="translate(684 448) rotate(-90)">O-RING DIA</text>
+    <text x="450" y="609" text-anchor="middle" font-size="30">O-RING GROOVE DETAIL</text>
+  </g>
+</svg>

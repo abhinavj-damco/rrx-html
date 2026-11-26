@@ -1,0 +1,68 @@
+@use '../abstracts' as *;
+
+// Tabs — Figma: Tab_menu. Mark the current tab with aria-selected="true".
+// <div class="cap-tabs" role="tablist" aria-label="…">
+//   <button class="cap-tabs__tab" role="tab" aria-selected="true">Total Summary</button>
+// </div>
+
+.cap-tabs {
+  display: flex;
+  gap: space(1);
+  border-bottom: 1px solid color('line');
+
+  &__tab {
+    display: inline-flex;
+    align-items: center;
+    gap: space(2);
+    height: 34px;
+    margin-bottom: -1px;
+    padding: 0 space(2);
+    border: 0;
+    border-bottom: 2px solid transparent;
+    background: none;
+    color: color('ink-label');
+    font-family: font('sans');
+    font-size: calc(16px - var(--cap-font-step, 0px));
+    line-height: 24px;
+    font-weight: 700;
+    &:hover { color: color('ink'); }
+    &[aria-selected='true'] { color: color('ink'); border-bottom-color: color('brand'); }
+    &:disabled { color: color('ink-disabled'); cursor: not-allowed; }
+    &:focus-visible { @include focus-ring(true); }
+  }
+
+  &__badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 26px;
+    height: 18px;
+    padding: 0 space(2);
+    border: 1px solid color('ink');
+    border-radius: radius('full');
+    background: color('surface-page');
+    @include type('caption');
+  }
+
+  &__panel { padding-top: space(2); }
+}
+
+// Working tabs without script: each tab is a label around a visually hidden radio, and the
+// panel in the same position shows while its radio is checked (up to 8 tabs). Arrow keys
+// move between tabs because they are a native radio group.
+// <div class="cap-tabset">
+//   <div class="cap-tabs" role="radiogroup" aria-label="Report sections">
+//     <label class="cap-tabs__tab"><input class="cap-tabs__radio" type="radio" name="t" checked> Input Summary</label> …
+//   </div>
+//   <section class="cap-tabs__panel" aria-label="Input Summary">…</section> …
+// </div>
+.cap-tabset {
+  > .cap-tabs__panel { display: none; }
+  @for $i from 1 through 8 {
+    &:has(> .cap-tabs > :nth-child(#{$i}) .cap-tabs__radio:checked) > .cap-tabs__panel:nth-of-type(#{$i}) { display: block; }
+  }
+  .cap-tabs__tab { position: relative; cursor: pointer; }
+  .cap-tabs__tab:has(.cap-tabs__radio:checked) { color: color('ink'); border-bottom-color: color('brand'); }
+  .cap-tabs__tab:has(.cap-tabs__radio:focus-visible) { @include focus-ring(true); }
+}
+.cap-tabs__radio { @include sr-only; }
