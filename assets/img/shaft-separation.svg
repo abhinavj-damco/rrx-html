@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" width="1200" height="520" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <linearGradient id="body" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5a6169"/><stop offset="0.28" stop-color="#a7aeb6"/>
+      <stop offset="0.55" stop-color="#858d96"/><stop offset="1" stop-color="#3c424a"/>
+    </linearGradient>
+    <linearGradient id="collar" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3f454d"/><stop offset="0.3" stop-color="#8b939c"/>
+      <stop offset="0.6" stop-color="#666e77"/><stop offset="1" stop-color="#2c3138"/>
+    </linearGradient>
+    <pattern id="fine" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#1f2937" stroke-opacity="0.18" stroke-width="1"/>
+    </pattern>
+    <pattern id="cut" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+      <rect width="5" height="5" fill="#67e8f9"/><line x1="0" y1="0" x2="0" y2="5" stroke="#0891b2" stroke-width="1.2"/>
+    </pattern>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/>
+    </marker>
+    <g id="shaftEnd" stroke="#1e293b" stroke-linejoin="round">
+      <path d="M60,280 L230,280 L238,288 L238,452 L230,460 L60,460 C34,440 34,390 60,370 C80,350 80,300 60,280 Z" fill="url(#body)" stroke-width="2.5"/>
+      <path d="M60,280 L230,280 L238,288 L238,452 L230,460 L60,460 C34,440 34,390 60,370 C80,350 80,300 60,280 Z" fill="url(#fine)" stroke="none"/>
+      <path d="M60,280 C80,300 80,350 60,370 C46,350 46,300 60,280 Z" fill="url(#cut)" stroke-width="1.5"/>
+      <path d="M238,326 L248,326 L248,414 L238,414 Z" fill="url(#collar)" stroke-width="1.8"/>
+      <path d="M248,318 L252,312 L274,312 L282,320 L282,420 L274,428 L252,428 L248,422 Z" fill="url(#collar)" stroke-width="2"/>
+      <path d="M248,318 L252,312 L274,312 L282,320 L282,420 L274,428 L252,428 L248,422 Z" fill="url(#fine)" stroke="none"/>
+      <line x1="252" y1="312" x2="252" y2="428" stroke-width="1"/>
+      <line x1="274" y1="312" x2="274" y2="428" stroke-width="1"/>
+    </g>
+  </defs>
+  <rect width="1200" height="520" rx="16" fill="#f8fafc"/>
+  <use href="#shaftEnd"/>
+  <use href="#shaftEnd" transform="translate(1200,0) scale(-1,1)"/>
+  <line x1="14" y1="370" x2="1186" y2="370" stroke="#dc2626" stroke-width="2" stroke-dasharray="36 7 6 7"/>
+  <g stroke="#16a34a" stroke-width="1.6">
+    <line x1="238" y1="58" x2="238" y2="276"/>
+    <line x1="962" y1="58" x2="962" y2="276"/>
+    <line x1="282" y1="158" x2="282" y2="308"/>
+    <line x1="918" y1="158" x2="918" y2="308"/>
+  </g>
+  <g stroke="#16a34a" stroke-width="2">
+    <line x1="240" y1="75" x2="530" y2="75" marker-start="url(#ar)"/>
+    <line x1="670" y1="75" x2="960" y2="75" marker-end="url(#ar)"/>
+    <line x1="284" y1="175" x2="530" y2="175" marker-start="url(#ar)"/>
+    <line x1="670" y1="175" x2="916" y2="175" marker-end="url(#ar)"/>
+    <line x1="150" y1="175" x2="236" y2="175" marker-end="url(#ar)"/>
+    <line x1="1050" y1="175" x2="964" y2="175" marker-end="url(#ar)"/>
+  </g>
+  <g fill="#fff" stroke="#334155" stroke-width="1.8">
+    <rect x="530" y="57" width="140" height="36" rx="5"/>
+    <rect x="530" y="157" width="140" height="36" rx="5"/>
+    <rect x="30" y="157" width="120" height="36" rx="5"/>
+    <rect x="1050" y="157" width="120" height="36" rx="5"/>
+  </g>
+  <g font-size="20" fill="#0f172a" text-anchor="middle" dominant-baseline="central">
+    <text id="dbse-overall" x="600" y="75"></text>
+    <text id="dbse-inner" x="600" y="175"></text>
+    <text id="offset-left" x="90" y="175"></text>
+    <text id="offset-right" x="1110" y="175"></text>
+  </g>
+</svg>

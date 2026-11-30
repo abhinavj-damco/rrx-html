@@ -85,44 +85,14 @@
 <p class="cap-sr-only">Enter the shaft separation dimensions. Each box sits on the dimension it sets on the drawing.</p>
 <div style="padding:8px 0">
   <div style="display:flex;justify-content:space-between;max-width:904px;margin:0 auto 8px;font-weight:600"><span>Driving</span><span>Driven</span></div>
-  <div class="cap-diagram cap-diagram--fluid" style="--cap-diagram-ratio:904/392;max-width:904px;margin:0 auto;background:#c0c0c0;border:1px solid #a8a8a8;border-radius:0">
-    <svg class="cap-diagram__art" viewBox="0 0 904 392" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-      <defs>
-        <pattern id="ss-section-hatch" width="7" height="7" patternUnits="userSpaceOnUse">
-          <rect width="7" height="7" fill="#a6a6a6"/>
-          <path d="M-2 2 L2 -2 M0 7 L7 0 M5 9 L9 5" stroke="#777" stroke-width="0.8"/>
-        </pattern>
-        <pattern id="ss-break-hatch" width="8" height="8" patternUnits="userSpaceOnUse">
-          <rect width="8" height="8" fill="#00e5ee"/>
-          <path d="M-2 2 L2 -2 M0 8 L8 0 M6 10 L10 6" stroke="#151515" stroke-width="1.2"/>
-        </pattern>
-      </defs>
-      <!-- Flat, sectioned shafts with stepped ends and broken outer edges. -->
-      <g stroke="#171717" stroke-width="2" stroke-linejoin="miter">
-        <path d="M50 222 H180 V334 H50 L46 324 L46 312 L43 312 L43 299 L46 286 L46 270 L43 257 L46 244 L46 231 Z" fill="url(#ss-section-hatch)"/>
-        <path d="M180 238 H207 V318 H180 Z M207 238 H213 V318 H207 Z" fill="url(#ss-section-hatch)"/>
-        <path d="M174 222 V334" fill="none"/>
-        <path d="M50 224 L55 235 L52 246 L55 257 L49 270 L43 266 L43 254 L46 244 L43 237 Z" fill="url(#ss-break-hatch)"/>
-        <path d="M855 222 H725 V334 H855 L859 324 L859 312 L862 312 L862 299 L859 286 L859 270 L862 257 L859 244 L859 231 Z" fill="url(#ss-section-hatch)"/>
-        <path d="M725 238 H698 V318 H725 Z M698 238 H692 V318 H698 Z" fill="url(#ss-section-hatch)"/>
-        <path d="M731 222 V334" fill="none"/>
-        <path d="M855 224 L850 235 L853 246 L850 257 L856 270 L862 266 L862 254 L859 244 L862 237 Z" fill="url(#ss-break-hatch)"/>
-      </g>
-      <path d="M32 278 H872" stroke="#ef2222" stroke-width="2" stroke-dasharray="54 8 5 8"/>
-      <g stroke="#168b16" stroke-width="1.8" fill="none">
-        <!-- Extension lines terminate at the corresponding shoulder or shaft end. -->
-        <path d="M180 48 V220 M725 48 V220 M213 124 V236 M692 124 V236"/>
-        <path d="M180 56 H402 M502 56 H725 M213 131 H402 M502 131 H692 M113 131 H180 M725 131 H790"/>
-        <!-- Explicit arrowheads remain visible at every responsive drawing size. -->
-        <path d="M191 52 L180 56 L191 60 M714 52 L725 56 L714 60
-                 M224 127 L213 131 L224 135 M681 127 L692 131 L681 135
-                 M169 127 L180 131 L169 135 M736 127 L725 131 L736 135"/>
-      </g>
+  <div class="cap-diagram cap-diagram--fluid" style="--cap-diagram-ratio:1200/520;max-width:904px;margin:0 auto;background:#f8fafc;border:0;border-radius:12px">
+    <svg class="cap-diagram__art" viewBox="0 0 1200 520" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      <image href="assets/img/shaft-separation.svg" width="1200" height="520"/>
     </svg>
-    <div class="cap-diagram__field" style="left:44.47%;top:14.03%;width:11.06%;transform:translateY(-50%)"><div class="cap-control"><input class="cap-control__input" id="ss-c" inputmode="decimal" value="0.000" aria-label="Overall shaft separation, C (in)"></div></div>
-    <div class="cap-diagram__field" style="left:44.47%;top:33.16%;width:11.06%;transform:translateY(-50%)"><div class="cap-control"><input class="cap-control__input" id="ss-b" inputmode="decimal" value="0.000" aria-label="Distance between shaft ends, B (in)"></div></div>
-    <div class="cap-diagram__field" style="left:1.44%;top:33.16%;width:11.06%;transform:translateY(-50%)"><div class="cap-control"><input class="cap-control__input" id="ss-a" inputmode="decimal" value="0.000" aria-label="Driving end dimension, A (in)"></div></div>
-    <div class="cap-diagram__field" style="left:87.39%;top:33.16%;width:11.06%;transform:translateY(-50%)"><div class="cap-control"><input class="cap-control__input" id="ss-d" inputmode="decimal" value="0.000" aria-label="Driven end dimension, D (in)"></div></div>
+    <div class="cap-diagram__field" style="left:44.1667%;top:14.4231%;width:11.6667%;transform:translateY(-50%)"><div class="cap-control"><input class="cap-control__input" id="ss-c" inputmode="decimal" value="0.000" aria-label="Overall shaft separation, C (in)"></div></div>
+    <div class="cap-diagram__field" style="left:44.1667%;top:33.6538%;width:11.6667%;transform:translateY(-50%)"><div class="cap-control"><input class="cap-control__input" id="ss-b" inputmode="decimal" value="0.000" aria-label="Distance between shaft ends, B (in)"></div></div>
+    <div class="cap-diagram__field" style="left:2.5%;top:33.6538%;width:10%;transform:translateY(-50%)"><div class="cap-control"><input class="cap-control__input" id="ss-a" inputmode="decimal" value="0.000" aria-label="Driving end dimension, A (in)"></div></div>
+    <div class="cap-diagram__field" style="left:87.5%;top:33.6538%;width:10%;transform:translateY(-50%)"><div class="cap-control"><input class="cap-control__input" id="ss-d" inputmode="decimal" value="0.000" aria-label="Driven end dimension, D (in)"></div></div>
   </div>
 </div>
 <div style="display:flex;justify-content:center;padding-bottom:8px">

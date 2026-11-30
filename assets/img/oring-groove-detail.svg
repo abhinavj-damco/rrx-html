@@ -1,23 +1,63 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="40 0 820 640" role="img" aria-labelledby="t d">
-  <title id="t">O-ring groove detail</title>
-  <desc id="d">Section of the hub face showing the face groove radius, face groove diameter, O-ring location, width and diameter.</desc>
-  <defs><clipPath id="c"><circle cx="460" cy="240" r="170"/></clipPath></defs>
-  <g clip-path="url(#c)" fill="none" stroke="#1B2433" stroke-width="3" stroke-linejoin="round">
-    <path d="M360-90H740V280H560V246A16 16 0 0 0 544 230H496A16 16 0 0 0 480 246V280H360V266A16 16 0 0 0 360 234Z"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 150 900 640" width="900" height="640" font-family="Segoe UI, Arial, sans-serif" font-weight="600">
+  <defs>
+    <pattern id="hatch" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="14" height="14" fill="#ecfdf5"/><line x1="0" y1="0" x2="0" y2="14" stroke="#16a34a" stroke-width="2"/>
+    </pattern>
+    <clipPath id="circ"><circle cx="460" cy="390" r="170"/></clipPath>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#000"/>
+    </marker>
+    <marker id="s" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#000"/>
+    </marker>
+  </defs>
+  <rect y="150" width="900" height="640" rx="16" fill="#ffffff"/>
+
+  <g clip-path="url(#circ)">
+    <path d="M360,60 L740,60 L740,430 L560,430 L560,396 A16,16 0 0 0 544,380 L496,380 A16,16 0 0 0 480,396 L480,430 L360,430 L360,416 A16,16 0 0 0 360,384 Z"
+          fill="url(#hatch)" stroke="#000" stroke-width="3" stroke-linejoin="round"/>
   </g>
-  <circle cx="460" cy="240" r="170" fill="none" stroke="#F97316" stroke-width="3" stroke-dasharray="10 10"/>
-  <g fill="none" stroke="#1B2433">
-    <path d="M360 25V115M376 25V248M360 282V550M480 282V550M560 282V550" stroke-width="1.2"/>
-    <path d="M305 40H358M430 40H378M215 202H260L371 243M80 250H358M100 290V252M548 230H695M675 260V232M300 480H478M482 530H620" stroke-width="1.8"/>
-    <path d="M270 622H630" stroke-width="3"/>
+  <circle cx="460" cy="390" r="170" fill="none" stroke="#f97316" stroke-width="3" stroke-dasharray="16 10"/>
+
+  <g stroke="#000" stroke-width="1.2">
+    <line x1="360" y1="175" x2="360" y2="265"/>
+    <line x1="376" y1="175" x2="376" y2="398"/>
   </g>
-  <g fill="#1B2433" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="26">
-    <text x="178" y="48">GRV RAD</text>
-    <text x="88" y="210">GRV RAD</text>
-    <text x="155" y="488">LOCATION</text>
-    <text x="630" y="538">WIDTH</text>
-    <text transform="translate(109 490) rotate(-90)">FACE GRV DIA</text>
-    <text transform="translate(684 448) rotate(-90)">O-RING DIA</text>
-    <text x="450" y="609" text-anchor="middle" font-size="30">O-RING GROOVE DETAIL</text>
+  <g stroke="#000" stroke-width="1.8">
+    <line x1="305" y1="190" x2="358" y2="190" marker-end="url(#s)"/>
+    <line x1="430" y1="190" x2="378" y2="190" marker-end="url(#s)"/>
   </g>
+  <text x="295" y="199" font-size="26" fill="#000" text-anchor="end">GRV RAD</text>
+
+  <polyline points="215,352 260,352 371,393" fill="none" stroke="#000" stroke-width="1.8" marker-end="url(#s)"/>
+  <text x="205" y="361" font-size="26" fill="#000" text-anchor="end">GRV RAD</text>
+
+  <g stroke="#000" stroke-width="1.8">
+    <line x1="80" y1="400" x2="358" y2="400"/>
+    <line x1="100" y1="440" x2="100" y2="402" marker-end="url(#a)"/>
+  </g>
+  <text transform="translate(110,550) rotate(-90)" font-size="26" fill="#000" text-anchor="middle">FACE GRV DIA</text>
+
+  <g stroke="#000" stroke-width="1.8">
+    <line x1="548" y1="380" x2="695" y2="380"/>
+    <line x1="675" y1="410" x2="675" y2="382" marker-end="url(#a)"/>
+  </g>
+  <text transform="translate(685,525) rotate(-90)" font-size="26" fill="#000" text-anchor="middle">O-RING DIA</text>
+
+  <g stroke="#000" stroke-width="1.2">
+    <line x1="360" y1="432" x2="360" y2="700"/>
+    <line x1="480" y1="432" x2="480" y2="700"/>
+    <line x1="560" y1="432" x2="560" y2="700"/>
+  </g>
+  <g stroke="#000" stroke-width="1.8">
+    <line x1="300" y1="630" x2="362" y2="630"/>
+    <line x1="362" y1="630" x2="478" y2="630" marker-start="url(#a)" marker-end="url(#a)"/>
+    <line x1="482" y1="680" x2="558" y2="680" marker-start="url(#a)" marker-end="url(#a)"/>
+    <line x1="560" y1="680" x2="620" y2="680"/>
+  </g>
+  <text x="290" y="639" font-size="26" fill="#000" text-anchor="end">LOCATION</text>
+  <text x="630" y="689" font-size="26" fill="#000">WIDTH</text>
+
+  <text x="450" y="760" font-size="32" fill="#000" text-anchor="middle" font-weight="700">O-RING GROOVE DETAIL</text>
+  <line x1="270" y1="772" x2="630" y2="772" stroke="#000" stroke-width="3"/>
 </svg>
