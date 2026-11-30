@@ -1,14 +1,15 @@
 (() => {
   const end = new URLSearchParams(window.location.search).get('end') === 'driven' ? 'driven' : 'driving';
   const label = end === 'driven' ? 'Driven' : 'Driving';
-  const returnPage = `wizard-${end}-bore.html`;
+  const mode = new URLSearchParams(location.search).get('mode') === 'modify' ? '&mode=modify' : '';
+  const returnPage = `wizard-${end}-bore.html${mode ? '?mode=modify' : ''}`;
   const popupPages = new Set(['bore-customer-bores.html', 'bore-options.html', 'bore-agma-metric.html', 'bore-metric-shaft.html']);
 
   // Carry the originating end through chained dialogs and their return links.
   document.querySelectorAll('a[href]').forEach(link => {
     const href = link.getAttribute('href');
     if (popupPages.has(href.split('?')[0])) {
-      link.setAttribute('href', `${href.split('?')[0]}?end=${end}`);
+      link.setAttribute('href', `${href.split('?')[0]}?end=${end}${mode}`);
     } else if (link.closest('dialog') && /^wizard-(driving|driven)-bore\.html$/.test(href)) {
       link.setAttribute('href', returnPage);
     }
