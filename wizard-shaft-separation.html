@@ -7,7 +7,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600&amp;display=swap">
   <link rel="stylesheet" href="dist/css/cap.css">
-  <style>html, body { height: 100%; } .dash-scroll { height: 100%; overflow: auto; } .dash-scroll > .cap-app { min-width: 1180px; }</style>
+  <style>html, body { height: 100%; } .dash-scroll { height: 100%; overflow: auto; } .dash-scroll > .cap-app { min-width: 1180px; }/* Keep the drawing and thermal-growth field visible in shorter browser windows. */
+.cap-wizard__body .cap-diagram--fluid {
+  height: clamp(110px, calc(100dvh - 340px), 250px);
+  aspect-ratio: auto;
+}
+</style>
 </head>
 <body>
 <div class="dash-scroll">
@@ -79,30 +84,39 @@
   <div class="cap-wizard__body">
 <p class="cap-sr-only">Enter the shaft separation dimensions. Each box sits on the dimension it sets on the drawing.</p>
 <div style="padding:8px 0">
-  <div class="cap-diagram cap-diagram--fluid" style="--cap-diagram-ratio:904/392;max-width:904px;margin:0 auto">
-    <svg class="cap-diagram__art" viewBox="0 0 904 392" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
+  <div style="display:flex;justify-content:space-between;max-width:904px;margin:0 auto 8px;font-weight:600"><span>Driving</span><span>Driven</span></div>
+  <div class="cap-diagram cap-diagram--fluid" style="--cap-diagram-ratio:904/392;max-width:904px;margin:0 auto;background:#c0c0c0;border:1px solid #a8a8a8;border-radius:0">
+    <svg class="cap-diagram__art" viewBox="0 0 904 392" preserveAspectRatio="none" aria-hidden="true" focusable="false">
       <defs>
-        <linearGradient id="steel" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stop-color="#5D6B7E"/><stop offset=".35" stop-color="#A9B2BE"/><stop offset=".6" stop-color="#7A8698"/><stop offset="1" stop-color="#3D4756"/>
-        </linearGradient>
+        <pattern id="ss-section-hatch" width="7" height="7" patternUnits="userSpaceOnUse">
+          <rect width="7" height="7" fill="#a6a6a6"/>
+          <path d="M-2 2 L2 -2 M0 7 L7 0 M5 9 L9 5" stroke="#777" stroke-width="0.8"/>
+        </pattern>
+        <pattern id="ss-break-hatch" width="8" height="8" patternUnits="userSpaceOnUse">
+          <rect width="8" height="8" fill="#00e5ee"/>
+          <path d="M-2 2 L2 -2 M0 8 L8 0 M6 10 L10 6" stroke="#151515" stroke-width="1.2"/>
+        </pattern>
       </defs>
-      <g stroke="#1B2433" stroke-width="2">
-        <path d="M42 210 H180 V347 H42 C30 330 30 310 42 296 C30 280 30 240 42 210 Z" fill="url(#steel)"/>
-        <ellipse cx="50" cy="248" rx="10" ry="36" fill="#fff"/>
-        <rect x="180" y="238" width="16" height="82" rx="3" fill="url(#steel)"/>
-        <rect x="196" y="232" width="17" height="94" rx="4" fill="url(#steel)"/>
-        <path d="M862 210 H725 V347 H862 C874 330 874 310 862 296 C874 280 874 240 862 210 Z" fill="url(#steel)"/>
-        <ellipse cx="854" cy="248" rx="10" ry="36" fill="#fff"/>
-        <rect x="709" y="238" width="16" height="82" rx="3" fill="url(#steel)"/>
-        <rect x="692" y="232" width="17" height="94" rx="4" fill="url(#steel)"/>
+      <!-- Flat, sectioned shafts with stepped ends and broken outer edges. -->
+      <g stroke="#171717" stroke-width="2" stroke-linejoin="miter">
+        <path d="M50 222 H180 V334 H50 L46 324 L46 312 L43 312 L43 299 L46 286 L46 270 L43 257 L46 244 L46 231 Z" fill="url(#ss-section-hatch)"/>
+        <path d="M180 238 H207 V318 H180 Z M207 238 H213 V318 H207 Z" fill="url(#ss-section-hatch)"/>
+        <path d="M174 222 V334" fill="none"/>
+        <path d="M50 224 L55 235 L52 246 L55 257 L49 270 L43 266 L43 254 L46 244 L43 237 Z" fill="url(#ss-break-hatch)"/>
+        <path d="M855 222 H725 V334 H855 L859 324 L859 312 L862 312 L862 299 L859 286 L859 270 L862 257 L859 244 L859 231 Z" fill="url(#ss-section-hatch)"/>
+        <path d="M725 238 H698 V318 H725 Z M698 238 H692 V318 H698 Z" fill="url(#ss-section-hatch)"/>
+        <path d="M731 222 V334" fill="none"/>
+        <path d="M855 224 L850 235 L853 246 L850 257 L856 270 L862 266 L862 254 L859 244 L862 237 Z" fill="url(#ss-break-hatch)"/>
       </g>
-      <path d="M10 278 H894" stroke="#B42318" stroke-width="2" stroke-dasharray="22 6 4 6"/>
-      <g stroke="var(--cap-color-brand-green)" stroke-width="2" fill="none">
-        <path d="M180 48 V208 M725 48 V208"/>
-        <path d="M180 56 H402 M502 56 H725"/>
-        <path d="M213 124 V232 M692 124 V232"/>
-        <path d="M213 131 H402 M502 131 H692"/>
-        <path d="M113 131 H180 M725 131 H790"/>
+      <path d="M32 278 H872" stroke="#ef2222" stroke-width="2" stroke-dasharray="54 8 5 8"/>
+      <g stroke="#168b16" stroke-width="1.8" fill="none">
+        <!-- Extension lines terminate at the corresponding shoulder or shaft end. -->
+        <path d="M180 48 V220 M725 48 V220 M213 124 V236 M692 124 V236"/>
+        <path d="M180 56 H402 M502 56 H725 M213 131 H402 M502 131 H692 M113 131 H180 M725 131 H790"/>
+        <!-- Explicit arrowheads remain visible at every responsive drawing size. -->
+        <path d="M191 52 L180 56 L191 60 M714 52 L725 56 L714 60
+                 M224 127 L213 131 L224 135 M681 127 L692 131 L681 135
+                 M169 127 L180 131 L169 135 M736 127 L725 131 L736 135"/>
       </g>
     </svg>
     <div class="cap-diagram__field" style="left:44.47%;top:14.03%;width:11.06%;transform:translateY(-50%)"><div class="cap-control"><input class="cap-control__input" id="ss-c" inputmode="decimal" value="0.000" aria-label="Overall shaft separation, C (in)"></div></div>
