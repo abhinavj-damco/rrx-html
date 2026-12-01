@@ -19,6 +19,23 @@
     #sw:has(#sw-type-diaphragm:checked):not(:has([name="sw-diaphragm-brand"]:checked)) .sw-submit {
       border-color: var(--cap-color-line); background: var(--cap-color-line); color: var(--cap-color-ink-disabled); pointer-events: none;
     }
+
+    /* Match the shared blue-header dialogs and fit all choices in short windows. */
+    #sw { display: flex; flex-direction: column; max-height: calc(100dvh - 24px); }
+    #sw .cap-dialog__header { height: auto; min-height: 54px; padding: 8px 12px; flex-shrink: 0; }
+    #sw .cap-dialog__subtitle { margin: 2px 0 0; font-size: 12px; line-height: 16px; color: inherit; }
+    #sw .cap-dialog__body { min-height: 0; max-height: none; gap: 8px; padding: 10px 12px; }
+    #sw .cap-dialog__footer { flex-shrink: 0; }
+    #sw .cap-step-head { margin-bottom: 6px; }
+    #sw .cap-choice-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+    #sw .cap-choice-card { min-width: 0; padding: 6px 10px; gap: 4px; }
+    #sw .cap-choice-card__media { height: clamp(36px, 9vh, 64px); }
+    #sw .cap-choice-card__media img { width: 100%; height: clamp(36px, 9vh, 64px); object-fit: contain; }
+    #sw .cap-choice-card__logo { height: 20px; max-width: 100%; object-fit: contain; }
+    #sw .cap-choice-card__text { line-height: 16px; margin-top: 0; }
+    @media (max-width: 600px) {
+      #sw .cap-choice-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
   </style>
 </head>
 <body>
@@ -102,15 +119,15 @@
 </div>
 </div>
 <div class="cap-overlay">
-<dialog class="cap-dialog cap-dialog--inline cap-dialog--light" id="sw" style="width:800px" open aria-modal="true" aria-labelledby="sw-title" aria-describedby="sw-sub">
+<dialog class="cap-dialog cap-dialog--inline" id="sw" style="width:950px" open aria-modal="true" aria-labelledby="sw-title" aria-describedby="sw-sub">
   <header class="cap-dialog__header">
     <div>
       <h2 class="cap-dialog__title" id="sw-title">Select Coupling Type &amp; Brand</h2>
       <p class="cap-dialog__subtitle" id="sw-sub">Select the coupling type, then choose a brand to start the wizard.</p>
     </div>
-    <a class="cap-icon-btn" href="dashboard.html" aria-label="Close" style="width:32px;height:32px"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></a>
+    <a class="cap-icon-btn cap-icon-btn--on-brand" href="dashboard.html" aria-label="Close" style="width:32px;height:32px"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></a>
   </header>
-  <div class="cap-dialog__body" style="max-height:calc(100vh - 160px)">
+  <div class="cap-dialog__body">
     <fieldset>
       <legend class="cap-step-head"><span class="cap-step-head__num" aria-hidden="true">1</span> Select Coupling Type</legend>
       <div class="cap-choice-cards">
