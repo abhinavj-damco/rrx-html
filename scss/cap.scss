@@ -34,3 +34,5 @@
 @use 'layout/shell';
 @use 'layout/wizard';
 @use 'base/label-colon';   // last, so it can adjust component label layout
+
+@use 'layout/inner-screens';

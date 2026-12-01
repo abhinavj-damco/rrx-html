@@ -1,0 +1,13 @@
+/* Consistent inner-screen width, including short windows and inline page limits. */
+.cap-app__main > .cap-wizard,
+.cap-app__main > .cap-wizard:has(.fc-cols) {
+  width: 100%;
+  max-width: 950px !important;
+  min-width: 0;
+}
+.cap-wizard__body .cap-radio-group { flex-wrap: wrap !important; white-space: normal !important; }
+.cap-wizard__body .cap-field__control--row { flex-wrap: wrap; }
+.cap-wizard__body .cap-tolerance { min-width: 0; max-width: 100%; }
+.cap-wizard__body .cap-tolerance .cap-control { min-width: 0; flex: 1 1 0; }
+.cap-wizard__body .cap-tolerance input { min-width: 0; width: 100%; }
+.cap-wizard__footer { flex-wrap: wrap; }
