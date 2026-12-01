@@ -1,0 +1,16 @@
+/* Shared bore nominal/tolerance columns, including popup wizard backgrounds. */
+.bore-tolerance-headings,
+.bore-keyway .cap-tolerance {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 10px minmax(0, 1fr) 16px minmax(0, 1fr);
+  gap: 6px;
+  align-items: center;
+}
+.bore-tolerance-headings > :first-child { text-align: center; }
+.bore-tolerance-headings > :last-child { grid-column: 3 / 6; text-align: center; }
+.bore-keyway .cap-tolerance > .cap-control { width: 100%; min-width: 0; }
+/* Three equal inputs share the space left after two signs and four gaps. */
+.bore-keyway .cap-field__control > .cap-control {
+  width: calc((100% - 50px) / 3);
+  min-width: 0;
+}

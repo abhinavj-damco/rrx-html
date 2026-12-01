@@ -43,6 +43,27 @@ html, body { height: 100%; }
   .cap-app__main > .cap-wizard--fit { height: auto; max-height: none; }
   .cap-wizard__footer, .cap-wizard__footer-end, .cap-footer { flex-wrap: wrap; }
 }
+
+/* Compact geometry columns aligned with the original flange form. */
+.fc-cols section[aria-labelledby="fc-geom"] .cap-field {
+  --cap-label-width: 150px !important;
+  grid-template-columns: 150px minmax(0, 1fr);
+}
+.fc-cols section[aria-labelledby="fc-geom"] .cap-field__control > .cap-control { width: 72px; max-width: 100%; }
+.fc-cols section[aria-labelledby="fc-geom"] .cap-tolerance {
+  display: grid; grid-template-columns: 72px 10px minmax(48px, 1fr) 16px minmax(48px, 1fr); gap: 3px; width: 100%;
+}
+.fc-cols section[aria-labelledby="fc-geom"] .cap-tolerance .cap-control { width: 100% !important; }
+.fc-cols section[aria-labelledby="fc-geom"] .cap-control__input { padding-left: 4px; padding-right: 4px; }
+.fc-counter-bore-row { display: grid; grid-template-columns: 72px minmax(0, 1fr); column-gap: 13px; align-items: center; }
+.fc-tolerance-heading { text-align: center; font-size: 12px; }
+.fc-cols .fc-detail-grid { height: 156px; overflow: auto; scrollbar-gutter: stable; }
+.fc-cols .fc-detail-grid thead th { position: sticky; top: 0; z-index: 1; }
+.fc-cols .fc-detail-grid tbody tr { height: 28px; }
+@container (max-width: 460px) {
+  .fc-cols section[aria-labelledby="fc-geom"] .cap-field { grid-template-columns: minmax(0, 1fr); }
+
+}
 </style>
 </head>
 <body>
@@ -135,26 +156,30 @@ html, body { height: 100%; }
   </div>
 </div>
 <div class="cap-field" style="--cap-label-width:165px">
-  <label class="cap-field__label" for="fc-sleeve-w">Sleeve Flange Width (in)</label>
+  <label class="cap-field__label" for="fc-counter-bore">Rigid Counter Bore Dia. (in)</label>
+  <div class="cap-field__control fc-counter-bore-row"><div class="cap-control"><input class="cap-control__input" id="fc-counter-bore" placeholder="0.00" inputmode="decimal"></div><span class="fc-tolerance-heading">Tolerance</span></div>
+</div>
+<div class="cap-field" style="--cap-label-width:165px">
+  <label class="cap-field__label" for="fc-rigid-w">Rigid Flange Width (in)</label>
   <div class="cap-field__control">
     <div class="cap-tolerance">
-      <div class="cap-control" style="width:72px"><input class="cap-control__input" id="fc-sleeve-w" value="0.290" inputmode="decimal" aria-describedby="fc-tol-note"></div>
+      <div class="cap-control" style="width:72px"><input class="cap-control__input" id="fc-rigid-w" value="0.290" inputmode="decimal" aria-describedby="fc-tol-note"></div>
       <span class="cap-tolerance__sign" aria-hidden="true">+</span>
-      <div class="cap-control" style="width:66px"><input class="cap-control__input" aria-label="Sleeve Flange Width (in) plus tolerance" value="0.005" inputmode="decimal"></div>
-      <span class="cap-tolerance__sign" aria-hidden="true">−</span>
-      <div class="cap-control" style="width:66px"><input class="cap-control__input" aria-label="Sleeve Flange Width (in) minus tolerance" value="0.005" inputmode="decimal"></div>
+      <div class="cap-control" style="width:66px"><input class="cap-control__input" aria-label="Rigid Flange Width (in) plus tolerance" value="0.005" inputmode="decimal"></div>
+      <span class="cap-tolerance__sign" aria-hidden="true">/ −</span>
+      <div class="cap-control" style="width:66px"><input class="cap-control__input" aria-label="Rigid Flange Width (in) minus tolerance" value="0.005" inputmode="decimal"></div>
     </div>
   </div>
 </div>
 <div class="cap-field" style="--cap-label-width:165px">
-  <label class="cap-field__label" for="fc-spacer-w">Spacer Flange Width (in)</label>
+  <label class="cap-field__label" for="fc-adapter-w">Adapter Flange Width (in)</label>
   <div class="cap-field__control">
     <div class="cap-tolerance">
-      <div class="cap-control" style="width:72px"><input class="cap-control__input" id="fc-spacer-w" value="0.290" inputmode="decimal" aria-describedby="fc-tol-note"></div>
+      <div class="cap-control" style="width:72px"><input class="cap-control__input" id="fc-adapter-w" value="0.290" inputmode="decimal" aria-describedby="fc-tol-note"></div>
       <span class="cap-tolerance__sign" aria-hidden="true">+</span>
-      <div class="cap-control" style="width:66px"><input class="cap-control__input" aria-label="Spacer Flange Width (in) plus tolerance" value="0.005" inputmode="decimal"></div>
-      <span class="cap-tolerance__sign" aria-hidden="true">−</span>
-      <div class="cap-control" style="width:66px"><input class="cap-control__input" aria-label="Spacer Flange Width (in) minus tolerance" value="0.005" inputmode="decimal"></div>
+      <div class="cap-control" style="width:66px"><input class="cap-control__input" aria-label="Adapter Flange Width (in) plus tolerance" value="0.005" inputmode="decimal"></div>
+      <span class="cap-tolerance__sign" aria-hidden="true">/ −</span>
+      <div class="cap-control" style="width:66px"><input class="cap-control__input" aria-label="Adapter Flange Width (in) minus tolerance" value="0.005" inputmode="decimal"></div>
     </div>
   </div>
 </div>
@@ -176,7 +201,7 @@ html, body { height: 100%; }
     <div class="cap-control "><input class="cap-control__input" id="fc-bolts" value="8" inputmode="decimal"></div>
   </div>
 </div>
-  <p class="cap-text-caption cap-muted" id="fc-tol-note">Tolerance (+ / −) applies to the sleeve and spacer flange widths.</p>
+  <p class="cap-text-caption cap-muted" id="fc-tol-note">Tolerance (+ / −) applies to the rigid and adapter flange widths.</p>
 </section>
 <section class="cap-dialog__panel" aria-labelledby="fc-hw">
   <h2 class="cap-readonly-title cap-readonly-title--brand" id="fc-hw">Selected Hardware</h2>
@@ -222,7 +247,7 @@ html, body { height: 100%; }
     <h2 class="cap-readonly-title cap-readonly-title--brand" id="fc-bolt-title" style="margin:0">Bolt details</h2>
     <button class="cap-btn cap-btn--secondary" type="button">Select bolt</button>
   </div>
-  <div class="cap-table-wrap">
+  <div class="cap-table-wrap fc-detail-grid" role="region" aria-labelledby="fc-bolt-title" tabindex="0">
     <table class="cap-table cap-table--selectable">
       <caption class="cap-table__caption cap-table__caption--hidden">Bolts that fit the selected size and thread; the selected bolt is highlighted</caption>
       <thead><tr><th scope="col">Part #</th><th scope="col">Threads</th><th scope="col" class="cap-num">O.D. (in)</th><th scope="col" class="cap-num">Grip (in)</th><th scope="col" class="cap-num">Length (in)</th></tr></thead>
@@ -234,7 +259,10 @@ html, body { height: 100%; }
         <tr tabindex="-1"><th scope="row">WA85943</th><td>1/4-28</td><td class="cap-num">0.2495</td><td class="cap-num">0.9</td><td class="cap-num">1.48</td></tr>
         <tr tabindex="-1"><th scope="row">WA83910</th><td>1/4-28</td><td class="cap-num">0.2495</td><td class="cap-num">1</td><td class="cap-num">1.5</td></tr>
         <tr tabindex="-1"><th scope="row">WA85010</th><td>1/4-28</td><td class="cap-num">0.2495</td><td class="cap-num">1</td><td class="cap-num">1.75</td></tr>
-      </tbody>
+      <tr aria-label="Empty row for an additional bolt"><th scope="row">—</th><td>—</td><td class="cap-num">—</td><td class="cap-num">—</td><td class="cap-num">—</td></tr>
+<tr aria-label="Empty row for an additional bolt"><th scope="row">—</th><td>—</td><td class="cap-num">—</td><td class="cap-num">—</td><td class="cap-num">—</td></tr>
+<tr aria-label="Empty row for an additional bolt"><th scope="row">—</th><td>—</td><td class="cap-num">—</td><td class="cap-num">—</td><td class="cap-num">—</td></tr>
+</tbody>
     </table>
   </div>
 </section>
@@ -243,7 +271,7 @@ html, body { height: 100%; }
     <h2 class="cap-readonly-title cap-readonly-title--brand" id="fc-nut-title" style="margin:0">Nut details</h2>
     <button class="cap-btn cap-btn--secondary" type="button">Select nut</button>
   </div>
-  <div class="cap-table-wrap">
+  <div class="cap-table-wrap fc-detail-grid" role="region" aria-labelledby="fc-nut-title" tabindex="0">
     <table class="cap-table cap-table--selectable">
       <caption class="cap-table__caption cap-table__caption--hidden">Nuts that fit the selected size and thread</caption>
       <thead><tr><th scope="col">Part #</th><th scope="col">Threads</th><th scope="col" class="cap-num">Height (in)</th></tr></thead>
