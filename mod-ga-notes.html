@@ -7,7 +7,15 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600&amp;display=swap">
   <link rel="stylesheet" href="dist/css/cap.css">
-  <style>html, body { height: 100%; } .dash-scroll { height: 100%; overflow: auto; } .dash-scroll > .cap-app { min-width: 1180px; }</style>
+  <style>html, body { height: 100%; } .dash-scroll { height: 100%; overflow: auto; } .dash-scroll > .cap-app { min-width: 1180px; }
+.ga-note-popup { margin: auto; max-height: calc(100dvh - 32px); }
+.ga-note-popup[open] { display: flex; flex-direction: column; }
+.ga-note-popup .cap-dialog__header, .ga-note-popup .cap-dialog__footer { flex-shrink: 0; }
+.ga-note-popup .cap-dialog__body { min-height: 0; }
+#ga-notes-content { white-space: pre-wrap; overflow-wrap: anywhere; margin: 0; min-height: 220px; padding: 12px; background: #00eeee; color: #10232b; font: inherit; }
+#ga-notes-viewer .cap-dialog__body { height: min(420px, 60vh); overflow-y: scroll; overflow-x: hidden; scrollbar-gutter: stable; }
+#ga-notes-content { flex-shrink: 0; }
+</style>
 </head>
 <body>
 <div class="dash-scroll">
@@ -87,15 +95,15 @@
       <li class="cap-row" style="gap:12px;flex-wrap:nowrap"><button class="cap-btn cap-btn--secondary cap-btn--index" type="button" aria-label="Open note 3: Balance Note">3</button><label class="cap-check"><input class="cap-check__input" type="checkbox" id="ga-note-3" checked> Balance Note</label></li>
       <li class="cap-row" style="gap:12px;flex-wrap:nowrap"><button class="cap-btn cap-btn--secondary cap-btn--index" type="button" aria-label="Open note 4: CG Note">4</button><label class="cap-check"><input class="cap-check__input" type="checkbox" id="ga-note-4" checked> CG Note</label></li>
       <li class="cap-row" style="gap:12px;flex-wrap:nowrap"><button class="cap-btn cap-btn--secondary cap-btn--index" type="button" aria-label="Open note 5: Thermal Growth Note">5</button><label class="cap-check"><input class="cap-check__input" type="checkbox" id="ga-note-5" checked> Thermal Growth Note</label></li>
-      <li class="cap-row" style="gap:12px;flex-wrap:nowrap"><button class="cap-btn cap-btn--secondary cap-btn--index" type="button" aria-label="Open note 6: Field Balance Note">6</button><label class="cap-check"><input class="cap-check__input" type="checkbox" id="ga-note-6"> Field Balance Note</label></li>
-      <li class="cap-row" style="gap:12px;flex-wrap:nowrap"><button class="cap-btn cap-btn--secondary cap-btn--index" type="button" aria-label="Open note 7: Customer Bore Spec Note">7</button><label class="cap-check"><input class="cap-check__input" type="checkbox" id="ga-note-7"> Customer Bore Spec Note</label></li>
-      <li class="cap-row" style="gap:12px;flex-wrap:nowrap"><button class="cap-btn cap-btn--secondary cap-btn--index" type="button" aria-label="Open note 8: Customer Design Spec Note">8</button><label class="cap-check"><input class="cap-check__input" type="checkbox" id="ga-note-8"> Customer Design Spec Note</label></li>
+      <li class="cap-row" style="gap:12px;flex-wrap:nowrap"><button class="cap-btn cap-btn--secondary cap-btn--index" type="button" aria-label="Open note 6: Field Balance Note">6</button><label class="cap-check"><input class="cap-check__input" type="checkbox" id="ga-note-6" checked> Field Balance Note</label></li>
+      <li class="cap-row" style="gap:12px;flex-wrap:nowrap"><button class="cap-btn cap-btn--secondary cap-btn--index" type="button" aria-label="Open note 7: Customer Bore Spec Note">7</button><label class="cap-check"><input class="cap-check__input" type="checkbox" id="ga-note-7" checked> Customer Bore Spec Note</label></li>
+      <li class="cap-row" style="gap:12px;flex-wrap:nowrap"><button class="cap-btn cap-btn--secondary cap-btn--index" type="button" aria-label="Open note 8: Customer Design Spec Note">8</button><label class="cap-check"><input class="cap-check__input" type="checkbox" id="ga-note-8" checked> Customer Design Spec Note</label></li>
       <li class="cap-row" style="gap:12px;flex-wrap:nowrap"><button class="cap-btn cap-btn--secondary cap-btn--index" type="button" aria-label="Open note 9: Anti-Windage Disc Note">9</button><label class="cap-check"><input class="cap-check__input" type="checkbox" id="ga-note-9" checked> Anti-Windage Disc Note</label></li>
-      <li class="cap-row" style="gap:12px;flex-wrap:nowrap"><button class="cap-btn cap-btn--secondary cap-btn--index" type="button" aria-label="Open note 10: Bending Moment Note">10</button><label class="cap-check"><input class="cap-check__input" type="checkbox" id="ga-note-10"> Bending Moment Note</label></li>
-      <li class="cap-row" style="gap:12px;flex-wrap:nowrap"><button class="cap-btn cap-btn--secondary cap-btn--index" type="button" aria-label="Open note 11: Corrosion Protection Note">11</button><label class="cap-check"><input class="cap-check__input" type="checkbox" id="ga-note-11"> Corrosion Protection Note</label></li>
-      <li class="cap-row" style="gap:12px;flex-wrap:nowrap"><button class="cap-btn cap-btn--secondary cap-btn--index" type="button" aria-label="Open note 12: Custom Note">12</button><label class="cap-check"><input class="cap-check__input" type="checkbox" id="ga-note-12"> Custom Note</label></li>
-      <li class="cap-row" style="gap:12px;flex-wrap:nowrap"><button class="cap-btn cap-btn--secondary cap-btn--index" type="button" aria-label="Open note 13: Custom Note">13</button><label class="cap-check"><input class="cap-check__input" type="checkbox" id="ga-note-13"> Custom Note</label></li>
-      <li class="cap-row" style="gap:12px;flex-wrap:nowrap"><button class="cap-btn cap-btn--secondary cap-btn--index" type="button" aria-label="Open note 14: Custom Note">14</button><label class="cap-check"><input class="cap-check__input" type="checkbox" id="ga-note-14"> Custom Note</label></li>
+      <li class="cap-row" style="gap:12px;flex-wrap:nowrap"><button class="cap-btn cap-btn--secondary cap-btn--index" type="button" aria-label="Open note 10: Bending Moment Note">10</button><label class="cap-check"><input class="cap-check__input" type="checkbox" id="ga-note-10" checked> Bending Moment Note</label></li>
+      <li class="cap-row" style="gap:12px;flex-wrap:nowrap"><button class="cap-btn cap-btn--secondary cap-btn--index" type="button" aria-label="Open note 11: Corrosion Protection Note">11</button><label class="cap-check"><input class="cap-check__input" type="checkbox" id="ga-note-11" checked> Corrosion Protection Note</label></li>
+      <li class="cap-row" style="gap:12px;flex-wrap:nowrap"><button class="cap-btn cap-btn--secondary cap-btn--index" type="button" aria-label="Open note 12: Custom Note">12</button><label class="cap-check"><input class="cap-check__input" type="checkbox" id="ga-note-12" checked> Custom Note</label></li>
+      <li class="cap-row" style="gap:12px;flex-wrap:nowrap"><button class="cap-btn cap-btn--secondary cap-btn--index" type="button" aria-label="Open note 13: Custom Note">13</button><label class="cap-check"><input class="cap-check__input" type="checkbox" id="ga-note-13" checked> Custom Note</label></li>
+      <li class="cap-row" style="gap:12px;flex-wrap:nowrap"><button class="cap-btn cap-btn--secondary cap-btn--index" type="button" aria-label="Open note 14: Custom Note">14</button><label class="cap-check"><input class="cap-check__input" type="checkbox" id="ga-note-14" checked> Custom Note</label></li>
   </ul>
 </fieldset>
 <div class="cap-stack" style="gap:14px">
@@ -121,7 +129,7 @@
   </div>
   <footer class="cap-wizard__footer">
     <div class="cap-wizard__footer-end">
-      <button class="cap-btn cap-btn--secondary" type="button">View Notes</button>
+      <button class="cap-btn cap-btn--secondary" type="button" id="ga-view-notes" aria-haspopup="dialog" aria-controls="ga-notes-viewer">View Notes</button>
       <a class="cap-btn" href="design-ready.html">Close</a>
     </div>
   </footer>
@@ -152,5 +160,19 @@
 </footer>
 </div>
 </div>
+<dialog class="cap-dialog cap-dialog--md ga-note-popup" id="ga-note-editor" aria-labelledby="ga-edit-title" aria-describedby="ga-edit-description">
+<header class="cap-dialog__header"><h2 class="cap-dialog__title" id="ga-edit-title">Note Editing</h2><button class="cap-icon-btn cap-icon-btn--on-brand" type="button" data-ga-close aria-label="Close note editor">×</button></header>
+<div class="cap-dialog__body"><p class="cap-text-caption" id="ga-edit-description"></p><div class="cap-control"><input class="cap-control__input" style="text-align:left" aria-label="Note line 1" id="ga-edit-line-1"></div>
+<div class="cap-control"><input class="cap-control__input" style="text-align:left" aria-label="Note line 2" id="ga-edit-line-2"></div>
+<div class="cap-control"><input class="cap-control__input" style="text-align:left" aria-label="Note line 3" id="ga-edit-line-3"></div>
+<div class="cap-control"><input class="cap-control__input" style="text-align:left" aria-label="Note line 4" id="ga-edit-line-4"></div></div>
+<footer class="cap-dialog__footer"><div class="cap-dialog__footer-end"><button class="cap-btn" type="button" id="ga-note-save">OK</button></div></footer>
+</dialog>
+<dialog class="cap-dialog cap-dialog--lg ga-note-popup" id="ga-notes-viewer" aria-labelledby="ga-view-title">
+<header class="cap-dialog__header"><h2 class="cap-dialog__title" id="ga-view-title">GA Drawing Notes</h2><button class="cap-icon-btn cap-icon-btn--on-brand" type="button" data-ga-close aria-label="Close notes viewer">×</button></header>
+<div class="cap-dialog__body" tabindex="0" role="region" aria-label="Selected drawing notes"><div id="ga-notes-content"></div></div>
+<footer class="cap-dialog__footer"><div class="cap-dialog__footer-end"><button class="cap-btn" type="button" data-ga-close>Close</button></div></footer>
+</dialog>
+<script src="assets/ga-notes.js"></script>
 </body>
 </html>
