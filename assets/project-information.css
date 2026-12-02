@@ -1,0 +1,17 @@
+/* Project Information uses the same inner-screen shell as other modifications. */
+.cap-app__main > .project-information-screen, .cap-app__main > .size-information-screen { height: 100%; min-height: 0; }
+.project-information-screen form { display: flex; flex-direction: column; flex: 1; min-height: 0; }
+.project-information-screen .cap-wizard__header,
+.project-information-screen .cap-wizard__footer { flex-shrink: 0; }
+.project-information-screen .cap-wizard__body { min-height: 0; overflow: auto; padding: 8px; }
+.project-information-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 20px; padding: 10px; }
+.project-information-fields .cap-field { min-width: 0; }
+.project-information-fields .cap-control__input { min-width: 0; }
+@media (max-height: 650px) {
+  .project-information-fields { gap: 4px 16px; padding: 8px; }
+  .project-information-fields .cap-control { height: 26px; min-height: 26px; }
+  .project-information-fields .cap-field__label { min-height: 26px; }
+}
+@media (max-width: 700px) {
+  .project-information-fields { grid-template-columns: minmax(0, 1fr); }
+}

@@ -1,0 +1,10 @@
+.bs-file-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.bs-file-actions .cap-btn { padding-inline: 10px; gap: 6px; }
+@media print {
+  html, body, .dash-scroll, .cap-app, .cap-app__body, .cap-app__main { height: auto !important; min-width: 0 !important; overflow: visible !important; display: block !important; }
+  .cap-header, .cap-toolbar, .cap-project, .cap-rail, .cap-footer, .cap-wizard__footer { display: none !important; }
+  .cap-app__main > .cap-wizard { height: auto !important; max-height: none !important; min-height: 0 !important; width: 100% !important; max-width: none !important; overflow: visible; border: 0; }
+  .cap-wizard__body { overflow: visible !important; max-height: none !important; }
+  .cap-dialog__panel { break-inside: avoid; }
+  textarea { height: auto; }
+}

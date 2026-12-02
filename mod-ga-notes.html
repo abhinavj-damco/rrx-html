@@ -16,6 +16,7 @@
 #ga-notes-viewer .cap-dialog__body { height: min(420px, 60vh); overflow-y: scroll; overflow-x: hidden; scrollbar-gutter: stable; }
 #ga-notes-content { flex-shrink: 0; }
 </style>
+<link rel="stylesheet" href="assets/project-information.css">
 </head>
 <body>
 <div class="dash-scroll">
@@ -137,7 +138,7 @@
 </main>
 <nav class="cap-rail" aria-label="Modifications">
   <ul>
-    <li><a class="cap-rail__item" href="design-ready.html">Project</a></li>
+    <li><a class="cap-rail__item" href="mod-project.html" data-project-link>Project</a></li>
     <li><button class="cap-rail__item" type="button">Size</button></li>
     <li><button class="cap-rail__item" type="button">DBSE</button></li>
     <li><button class="cap-rail__item" type="button">Bore</button></li>
@@ -174,5 +175,6 @@
 <footer class="cap-dialog__footer"><div class="cap-dialog__footer-end"><button class="cap-btn" type="button" data-ga-close>Close</button></div></footer>
 </dialog>
 <script src="assets/ga-notes.js"></script>
+<script src="assets/project-information.js"></script>
 </body>
 </html>
