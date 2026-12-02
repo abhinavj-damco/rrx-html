@@ -21,3 +21,31 @@
   .ef-data-grid { height: 80px; }
   .ef-screen .cap-dialog__panel { padding: 6px; }
 }
+
+/* Enlarge the cropped diagram within the existing screen height. */
+.ef-profile {
+  height: clamp(180px, calc(100dvh - 400px), 420px);
+  object-fit: contain;
+}
+/* Allocate remaining panel height to the drawing, rather than its intrinsic size. */
+@media screen and (min-width: 751px) {
+  .ef-screen .cap-wizard__header { height: 32px; flex-shrink: 0; }
+  .ef-screen .cap-wizard__body { padding: 5px; }
+  .ef-layout { height: 100%; min-height: 0; }
+  .ef-layout > .ef-panel { min-height: 0; }
+  .ef-diagram { position: relative; flex: 1; min-height: 0; }
+  .ef-diagram .ef-profile { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .ef-screen .cap-dialog__panel { padding: 5px; }
+  .ef-column, .ef-panel { gap: 3px; }
+  .ef-screen .cap-control { height: 20px; }
+  .ef-screen .cap-field__label { min-height: 20px; line-height: 14px; }
+  .ef-screen .cap-field { --cap-label-width: 155px; }
+  .ef-screen .ef-pair .cap-field { --cap-label-width: 28px; }
+  .ef-screen .cap-btn { height: 24px; min-height: 24px; padding: 2px 8px; }
+  .ef-screen .cap-wizard__footer { padding: 5px; }
+  .ef-screen .ef-data-grid { height: 70px; }
+  .ef-screen .cap-text-caption { line-height: 14px; }
+}
+@media screen and (min-width: 751px) and (max-height: 600px) {
+  .ef-screen .ef-data-grid { height: 55px; }
+}
