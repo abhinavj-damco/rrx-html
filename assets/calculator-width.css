@@ -209,3 +209,23 @@
   }
   .calc-tube-stress:has(#ts-two:not(:checked)) .cap-wizard__footer .cap-btn svg { width: 14px; height: 14px; }
 }
+
+/* Keep the Hub Stress column headings intact in the compact results grid. */
+.hs-calculator .cap-table thead th {
+  white-space: nowrap;
+  overflow-wrap: normal;
+  word-break: normal;
+  font-size: 11px;
+  letter-spacing: 0;
+  padding-inline: 3px;
+}
+.hs-calculator .cap-table thead th:nth-child(2) { width: 22%; }
+.hs-calculator .cap-table thead th:nth-child(3) { width: 30%; }
+
+/* Share the material-property label column so every textbox starts together. */
+.calc-tube-stress .tube-material-row > .cap-btn { width: 100%; min-width: 0; }
+.calc-tube-stress .tube-material-row > .cap-control { width: 100%; min-width: 0; }
+
+/* Align the material name with the property input column. */
+.hs-calculator .hs-material-row > .cap-btn { width: 100%; min-width: 0; }
+.hs-calculator .hs-material-row > .cap-control { width: 100%; min-width: 0; }
