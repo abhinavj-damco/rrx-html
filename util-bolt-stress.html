@@ -11,6 +11,7 @@
 <link rel="stylesheet" href="assets/project-information.css">
 <link rel="stylesheet" href="assets/bolt-stress-actions.css">
 <link rel="stylesheet" href="assets/compact-calculators.css">
+<link rel="stylesheet" href="assets/calculator-width.css">
 </head>
 <body>
 <div class="dash-scroll">
@@ -101,7 +102,7 @@
   </div>
 </div>
 <div class="cap-row" style="gap:8px;justify-content:flex-end;flex-wrap:nowrap"><button class="cap-btn cap-btn--secondary cap-btn--sm" type="button">Load Driving</button><button class="cap-btn cap-btn--secondary cap-btn--sm" type="button">Load Driven</button></div>
-<div class="cap-row" style="gap:16px;justify-content:flex-end;flex-wrap:wrap"><label class="cap-check"><input class="cap-check__input" type="checkbox" id="bs-both"> Both Ends Identical?</label><fieldset class="cap-row" style="gap:16px;margin:0;border:0;padding:0;flex-wrap:nowrap"><legend class="cap-sr-only">End</legend><label class="cap-check"><input class="cap-radio__input" type="radio" name="bs-end" value="0" checked> Driving</label><label class="cap-check"><input class="cap-radio__input" type="radio" name="bs-end" value="1"> Driven</label></fieldset></div>
+<div class="cap-row bs-end-options"><label class="cap-check"><input class="cap-check__input" type="checkbox" id="bs-both"> Both Ends Identical?</label><fieldset class="cap-row" style="gap:16px;margin:0;border:0;padding:0;flex-wrap:nowrap"><legend class="cap-sr-only">End</legend><label class="cap-check"><input class="cap-radio__input" type="radio" name="bs-end" value="0" checked> Driving</label><label class="cap-check"><input class="cap-radio__input" type="radio" name="bs-end" value="1"> Driven</label></fieldset></div>
 </section><section class="cap-dialog__panel cap-stack" style="gap:8px" aria-labelledby="bs-type">
   <h2 class="cap-readonly-title cap-readonly-title--brand" id="bs-type">Bolt Type</h2>
 <div class="cap-field" style="--cap-label-width:140px"><label class="cap-field__label" for="bs-bolt-type">Bolt Type</label><div class="cap-field__control"><div class="cap-control cap-control--select"><select class="cap-control__input" id="bs-bolt-type"><option selected>Generic</option><option>Grade 5</option><option>Grade 8</option><option>ASTM A193 B7</option></select></div></div></div>

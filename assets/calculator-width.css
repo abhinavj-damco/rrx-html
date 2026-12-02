@@ -1,0 +1,211 @@
+/* Match the expanded-flap width, centered in the available main area. */
+@media screen {
+  .cap-app__body:is(:has(> .cap-project--collapsed), :has(> .cap-project .cap-project__state:not(:checked))) > .cap-app__main > :is(.compact-calculator, .hs-calculator) {
+    width: calc(100% - (var(--cap-size-project-panel, 250px) - 40px));
+    margin-inline: auto;
+  }
+}
+/* Compact desktop overview; scrolling remains available on smaller windows. */
+@media screen and (min-width: 1101px) {
+  :is(.compact-calculator, .hs-calculator) .cap-wizard__header { height: 34px; flex-shrink: 0; }
+  :is(.compact-calculator, .hs-calculator) .cap-wizard__body { padding: 5px; }
+  :is(.compact-calculator, .hs-calculator) .cap-wizard__footer { padding: 5px; gap: 5px; }
+  :is(.compact-calculator, .hs-calculator) .cap-btn { min-height: 26px; height: 26px; padding: 2px 8px; }
+  :is(.compact-calculator, .hs-calculator) .cap-dialog__panel { padding: 5px; gap: 2px !important; }
+  :is(.compact-calculator, .hs-calculator) .cap-control { height: 22px; }
+  :is(.compact-calculator, .hs-calculator) .cap-field__label { min-height: 22px; line-height: 15px; }
+  :is(.compact-calculator, .hs-calculator) .cap-readonly-list { gap: 2px; }
+  :is(.compact-calculator, .hs-calculator) .cap-readonly > dt,
+  :is(.compact-calculator, .hs-calculator) .cap-readonly > dd { line-height: 15px; }
+  :is(.compact-calculator, .hs-calculator) .cap-table th,
+  :is(.compact-calculator, .hs-calculator) .cap-table td { padding: 3px; line-height: 15px; }
+  :is(.compact-calculator, .hs-calculator) .cap-readonly-title { line-height: 17px; }
+  .calc-column, .hs-column, .tube-unit { gap: 4px; }
+  .hs-calculator .cap-note { padding: 5px; line-height: 15px; }
+  :is(.compact-calculator, .hs-calculator) :is(#as-comment, #bs-comment, #hs-comment) { height: 44px; min-height: 44px; }
+  .calc-tube-stress .tube-comment textarea { height: 34px; min-height: 34px; }
+  .calc-tube-stress .tube-inputs .cap-field { --cap-label-width: 120px !important; }
+}
+
+/* Bolt calculator: keep the three end controls on a single compact row. */
+.calc-bolt-stress .bs-end-options,
+.calc-bolt-stress .bs-end-options fieldset {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: nowrap;
+  gap: 8px !important;
+  min-width: 0;
+}
+.calc-bolt-stress .bs-end-options .cap-check { gap: 4px; white-space: nowrap; font-size: 12px; }
+.calc-bolt-stress .bs-end-options input { width: 16px; height: 16px; flex-shrink: 0; }
+@media screen and (min-width: 1101px) {
+  .calc-bolt-stress .cap-dialog__panel { padding: 4px; gap: 2px !important; }
+  .calc-bolt-stress .cap-control { height: 20px; }
+  .calc-bolt-stress .cap-field__label { min-height: 20px; line-height: 14px; }
+  .calc-bolt-stress .calc-column { gap: 3px; }
+  .calc-bolt-stress .cap-btn { height: 24px; min-height: 24px; }
+  .calc-bolt-stress #bs-comment { height: 36px; min-height: 36px; }
+  .calc-bolt-stress .cap-table td, .calc-bolt-stress .cap-table th { padding: 2px 3px; line-height: 14px; }
+}
+@media screen and (min-width: 1101px) {
+  .calc-bolt-stress section:is([aria-labelledby="bs-thread-t"], [aria-labelledby="bs-shear-t"]) {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .calc-bolt-stress section:is([aria-labelledby="bs-thread-t"], [aria-labelledby="bs-shear-t"]) h2 { font-size: 12px; white-space: nowrap; }
+  .calc-bolt-stress section:is([aria-labelledby="bs-thread-t"], [aria-labelledby="bs-shear-t"]) fieldset { gap: 6px !important; }
+  .calc-bolt-stress section:is([aria-labelledby="bs-thread-t"], [aria-labelledby="bs-shear-t"]) .cap-check { font-size: 11px; gap: 3px; white-space: nowrap; }
+  .calc-bolt-stress section:is([aria-labelledby="bs-thread-t"], [aria-labelledby="bs-shear-t"]) input { width: 14px; height: 14px; }
+}
+@media screen and (min-width: 1101px) and (max-height: 600px) {
+  .calc-bolt-stress .cap-control { height: 18px; }
+  .calc-bolt-stress .cap-field__label { min-height: 18px; }
+  .calc-bolt-stress section[aria-labelledby="bs-help"] p { font-size: 12px; line-height: 14px !important; }
+  .calc-bolt-stress .cap-readonly-list { gap: 1px; }
+}
+@media screen and (min-width: 1101px) and (max-height: 600px) {
+  .calc-bolt-stress #bs-comment { height: 22px; min-height: 22px; }
+  .calc-bolt-stress .cap-table th, .calc-bolt-stress .cap-table td { padding-block: 1px; }
+}
+
+/* Hub calculator: align the end controls and preserve the desktop overview. */
+.hs-calculator .hs-end-options,
+.hs-calculator .hs-end-options fieldset {
+  display: flex; align-items: center; justify-content: flex-end;
+  flex-wrap: nowrap; gap: 8px !important; min-width: 0;
+}
+.hs-calculator .hs-end-options .cap-check { gap: 4px; white-space: nowrap; font-size: 12px; }
+.hs-calculator .hs-end-options input { width: 16px; height: 16px; flex-shrink: 0; }
+@media screen and (min-width: 1101px) {
+  .hs-calculator .cap-dialog__panel { padding: 4px; gap: 2px !important; }
+  .hs-calculator .cap-control { height: 20px; }
+  .hs-calculator .cap-field__label { min-height: 20px; line-height: 14px; }
+  .hs-calculator .hs-column { gap: 3px; }
+  .hs-calculator .cap-btn { height: 24px; min-height: 24px; }
+  .hs-calculator #hs-comment { height: 36px; min-height: 36px; }
+  .hs-calculator .cap-table td, .hs-calculator .cap-table th { padding: 2px 3px; line-height: 14px; }
+}
+@media screen and (min-width: 1101px) and (max-height: 600px) {
+  .hs-calculator .cap-control { height: 18px; }
+  .hs-calculator .cap-field__label { min-height: 18px; }
+  .hs-calculator .cap-readonly-list { gap: 1px; }
+  .hs-calculator .cap-readonly > dt, .hs-calculator .cap-readonly > dd { line-height: 14px; }
+  .hs-calculator .cap-note { font-size: 12px; line-height: 14px; }
+  .hs-calculator #hs-comment { height: 22px; min-height: 22px; }
+  .hs-calculator .cap-table th, .hs-calculator .cap-table td { padding-block: 1px; }
+}
+@media screen and (min-width: 1101px) {
+  .hs-calculator .cap-readonly-list { --cap-label-width: 70% !important; }
+  .hs-calculator .cap-readonly > dt, .hs-calculator .cap-readonly > dd { font-size: 12px; line-height: 14px; }
+  .hs-calculator .cap-note { font-size: 12px; line-height: 14px; }
+  .hs-calculator .cap-note ol { margin-top: 2px !important; }
+  .hs-calculator .cap-table th, .hs-calculator .cap-table td { font-size: 12px; }
+}
+@media screen and (min-width: 1101px) {
+  .hs-calculator .cap-readonly-list { --cap-label-width: 60% !important; }
+  .hs-calculator section[aria-labelledby="hs-res"] h3 { font-size: 12px; line-height: 14px; margin-top: 2px !important; }
+  .hs-calculator .cap-table th:first-child { width: 48%; }
+}
+@media screen and (min-width: 1101px) and (max-height: 600px) {
+  .hs-calculator .cap-wizard__header { height: 28px; }
+}
+@media screen and (min-width: 1101px) and (max-height: 600px) {
+  .hs-calculator .cap-readonly > dt, .hs-calculator .cap-readonly > dd,
+  .hs-calculator .cap-table th, .hs-calculator .cap-table td,
+  .hs-calculator .cap-note { font-size: 11px; line-height: 12px; }
+}
+
+/* Tube and axial calculators: compact desktop controls and results. */
+@media screen and (min-width: 1101px) {
+  :is(.calc-tube-stress, .calc-axial-stiffness) .cap-dialog__panel { padding: 4px; gap: 2px !important; }
+  :is(.calc-tube-stress, .calc-axial-stiffness) .cap-control { height: 20px; }
+  :is(.calc-tube-stress, .calc-axial-stiffness) .cap-field__label { min-height: 20px; line-height: 14px; }
+  :is(.calc-tube-stress, .calc-axial-stiffness) .cap-btn { height: 24px; min-height: 24px; }
+  .calc-axial-stiffness .calc-column, .calc-tube-stress .tube-unit { gap: 3px; }
+  .calc-axial-stiffness #as-comment { height: 36px; min-height: 36px; }
+  .calc-axial-stiffness .cap-table td, .calc-axial-stiffness .cap-table th { padding: 2px 3px; line-height: 14px; }
+  .calc-tube-stress .tube-comment textarea { height: 28px; min-height: 28px; }
+  .calc-tube-stress .tube-toggle { margin-top: 3px; }
+  .calc-tube-stress .cap-readonly > dt, .calc-tube-stress .cap-readonly > dd { font-size: 12px; line-height: 14px; }
+}
+@media screen and (min-width: 1101px) and (max-height: 600px) {
+  :is(.calc-tube-stress, .calc-axial-stiffness) .cap-wizard__header { height: 28px; }
+  :is(.calc-tube-stress, .calc-axial-stiffness) .cap-control { height: 18px; }
+  :is(.calc-tube-stress, .calc-axial-stiffness) .cap-field__label { min-height: 18px; }
+  .calc-axial-stiffness #as-comment { height: 22px; min-height: 22px; }
+  .calc-axial-stiffness .cap-table td, .calc-axial-stiffness .cap-table th { padding-block: 1px; }
+  .calc-tube-stress .tube-comment textarea { height: 22px; min-height: 22px; }
+}
+@media screen and (min-width: 1101px) {
+  .calc-tube-stress section[aria-labelledby="ts-project"] { position: relative; }
+  .calc-tube-stress section[aria-labelledby="ts-project"] > h2 { min-height: 24px; padding-right: 125px; }
+  .calc-tube-stress .tube-load { position: absolute; top: 3px; right: 4px; margin: 0; }
+  .calc-tube-stress .tube-inputs .cap-field { --cap-label-width: 110px !important; }
+  .calc-tube-stress .tube-inputs .cap-field__label { font-size: 12px; }
+  .calc-tube-stress .tube-inputs .cap-btn { font-size: 12px; padding-inline: 4px; }
+}
+@media screen and (min-width: 1101px) and (max-height: 600px) {
+  .calc-tube-stress .cap-readonly > dt, .calc-tube-stress .cap-readonly > dd { font-size: 11px; line-height: 12px; }
+  .calc-tube-stress .cap-readonly-list { gap: 0; }
+  .calc-tube-stress .tube-project-fields .cap-field { --cap-label-width: 85px !important; }
+  .calc-tube-stress .tube-project-fields .cap-field__label { font-size: 12px; }
+  .calc-tube-stress .tube-comment .cap-field { grid-template-columns: 85px minmax(0, 1fr) !important; }
+  .calc-tube-stress .tube-comment .cap-field__label { font-size: 11px; line-height: 12px; }
+}
+@media screen and (min-width: 1101px) and (max-height: 600px) {
+  .calc-tube-stress .tube-inputs .cap-field { --cap-label-width: 105px !important; }
+  .calc-tube-stress .tube-inputs .cap-field__label { font-size: 11px; line-height: 12px; }
+  .calc-tube-stress .tube-inputs .cap-control { height: 18px; }
+  .calc-tube-stress .tube-inputs .cap-btn { height: 18px; min-height: 18px; font-size: 11px; }
+  .calc-tube-stress .cap-readonly-title { font-size: 12px; line-height: 14px; }
+  .calc-tube-stress .tube-comment .cap-field__label { padding-top: 0 !important; }
+  .calc-tube-stress .tube-project-fields .cap-field__label { font-size: 11px; line-height: 12px; }
+  .calc-tube-stress .tube-project-fields .cap-field { --cap-label-width: 100px !important; }
+  .calc-tube-stress .cap-dialog__panel { padding: 3px; gap: 1px !important; }
+}
+
+/* Consistent default comment height at every calculator viewport size. */
+.cap-wizard:is(.compact-calculator, .hs-calculator) textarea:is(#bs-comment, #hs-comment, #ts-comment, #ts2-comment, #as-comment) {
+  height: 55px;
+  min-height: 55px;
+}
+
+/* A single tube uses a centered compact form; Tube Two restores the wide form. */
+@media screen {
+  .cap-app__main > .cap-wizard.compact-calculator.calc-tube-stress:has(#ts-two:not(:checked)) {
+    max-width: 1400px !important;
+    margin-inline: auto;
+  }
+  .calc-tube-stress .tube-calculator-body:has(#ts-two:not(:checked)) .tube-pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Half of the wide form plus the shared border/padding allowance:
+   (wide width - 12px outer spacing - 10px column gap) / 2 + 12px. */
+@media screen and (min-width: 1101px) {
+  .cap-app__main > .cap-wizard.compact-calculator.calc-tube-stress:has(#ts-two:not(:checked)) {
+    width: calc(50% + 1px);
+    max-width: 701px !important;
+  }
+  .cap-app__body:is(:has(> .cap-project--collapsed), :has(> .cap-project .cap-project__state:not(:checked))) > .cap-app__main > .cap-wizard.compact-calculator.calc-tube-stress:has(#ts-two:not(:checked)) {
+    width: calc((100% - (var(--cap-size-project-panel, 250px) - 40px)) / 2 + 1px);
+  }
+}
+/* Single-tube footer: retain all six actions on one row. */
+@media screen {
+  .calc-tube-stress:has(#ts-two:not(:checked)) .cap-wizard__footer,
+  .calc-tube-stress:has(#ts-two:not(:checked)) .bs-file-actions { flex-wrap: nowrap; gap: 4px; }
+  .calc-tube-stress:has(#ts-two:not(:checked)) .cap-wizard__footer .cap-btn {
+    min-width: 0 !important;
+    height: 24px;
+    min-height: 24px;
+    padding: 2px 5px;
+    gap: 3px;
+    font-size: 11px;
+    white-space: nowrap;
+  }
+  .calc-tube-stress:has(#ts-two:not(:checked)) .cap-wizard__footer .cap-btn svg { width: 14px; height: 14px; }
+}

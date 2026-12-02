@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="dist/css/cap.css">
   <style>html, body { height: 100%; } .dash-scroll { height: 100%; overflow: auto; } .dash-scroll > .cap-app { min-width: 1180px; }</style>
 <link rel="stylesheet" href="assets/project-information.css">
+<link rel="stylesheet" href="assets/bom-grids.css">
 </head>
 <body>
 <div class="dash-scroll">
@@ -83,7 +84,7 @@
 <div class="cap-stack" style="gap:12px">
 <section class="cap-dialog__panel cap-stack" style="gap:10px" aria-labelledby="bom-title">
   <h2 class="cap-readonly-title cap-readonly-title--brand" id="bom-title">Bill of Materials</h2>
-  <div class="cap-table-wrap">
+  <div class="cap-table-wrap bom-grid-scroll" tabindex="0" role="region" aria-labelledby="bom-title">
     <table class="cap-table cap-table--selectable">
       <caption class="cap-table__caption cap-table__caption--hidden">Bill of materials; the selected item is highlighted and shown below</caption>
       <colgroup><col style="width:56px"><col style="width:96px"><col><col style="width:160px"><col style="width:56px"></colgroup>
@@ -137,7 +138,7 @@
 <div class="cap-stack" style="gap:12px">
 <section class="cap-dialog__panel cap-stack" style="gap:10px" aria-labelledby="bom-dwg-title">
   <h2 class="cap-readonly-title cap-readonly-title--brand" id="bom-dwg-title">Production Drawings</h2>
-  <div class="cap-table-wrap">
+  <div class="cap-table-wrap bom-grid-scroll" tabindex="0" role="region" aria-labelledby="bom-dwg-title">
     <table class="cap-table cap-table--selectable">
       <caption class="cap-table__caption cap-table__caption--hidden">Production drawings; the selected drawing is shown below</caption>
       <colgroup><col style="width:120px"><col></colgroup>

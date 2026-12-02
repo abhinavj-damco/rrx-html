@@ -1,0 +1,14 @@
+/* Independently scroll the two lists without moving their headers. */
+.bom-grid-scroll {
+  height: 140px;
+  overflow: auto;
+  min-width: 0;
+  scrollbar-gutter: stable;
+}
+.bom-grid-scroll .cap-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--cap-color-surface-sunken, #edf2f6);
+}
+.bom-grid-scroll:focus-visible { outline: 2px solid var(--cap-color-brand); outline-offset: 2px; }
