@@ -10,6 +10,7 @@
   <style>html, body { height: 100%; } .dash-scroll { height: 100%; overflow: auto; } .dash-scroll > .cap-app { min-width: 1180px; }</style>
 <link rel="stylesheet" href="assets/project-information.css">
 <link rel="stylesheet" href="assets/bolt-stress-actions.css">
+<link rel="stylesheet" href="assets/hub-stress-layout.css">
 </head>
 <body>
 <div class="dash-scroll">
@@ -22,7 +23,7 @@
   <span class="cap-header__divider" aria-hidden="true"></span>
   <span class="cap-header__product">HP - Wizard</span>
   <nav class="cap-header__nav" aria-label="Main">
-    <ul><li><a class="cap-header__link" href="dashboard.html">Dashboard</a></li><li><details class="cap-header__menu cap-dropdown"><summary class="cap-header__link" aria-current="page">Utilities <svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 7.5l5 5 5-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><ul class="cap-menu cap-menu--down" aria-label="Utilities"><li><a class="cap-menu__item" href="util-bolt-stress.html">Bolt Stress Calculations</a></li><li><a class="cap-menu__item" href="util-tube-stress.html">Tube Stress Calculations</a></li><li><a class="cap-menu__item" href="util-hub-stress.html" aria-current="true">Hub Stress Calculations</a></li><li><a class="cap-menu__item" href="util-axial-stiffness.html">Axial Stiffness Calculations</a></li></ul></details></li><li><a class="cap-header__link" href="#">Supervisor</a></li><li><a class="cap-header__link" href="#">Help Desk</a></li></ul>
+    <ul><li><a class="cap-header__link" href="dashboard.html">Dashboard</a></li><li><details class="cap-header__menu cap-dropdown"><summary class="cap-header__link" aria-current="page">Utilities <svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 7.5l5 5 5-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><ul class="cap-menu cap-menu--down" aria-label="Utilities"><li><a class="cap-menu__item" href="util-bolt-stress.html">Bolt Stress Calculations</a></li><li><a class="cap-menu__item" href="util-tube-stress.html">Tube Stress Calculations</a></li><li><a class="cap-menu__item" href="util-hub-stress.html" aria-current="true">Hub Stress Calculations</a></li><li><a class="cap-menu__item" href="util-axial-stiffness.html">Axial Stiffness Calculations</a></li><li><a class="cap-menu__item" href="util-ef-floppy.html">EF Floppy</a></li></ul></details></li><li><a class="cap-header__link" href="#">Supervisor</a></li><li><a class="cap-header__link" href="#">Help Desk</a></li></ul>
   </nav>
   <div class="cap-header__end">
     <button class="cap-header__user" type="button" aria-haspopup="menu">
@@ -75,14 +76,11 @@
   </section>
 </aside>
 <main class="cap-app__main">
-<section class="cap-wizard cap-wizard--fit" style="max-width:900px" aria-labelledby="panel-title">
+<section class="cap-wizard cap-wizard--fit hs-calculator" style="max-width:900px" aria-labelledby="panel-title">
   <header class="cap-wizard__header">
     <h1 class="cap-wizard__title" id="panel-title">Hub Stress Calculations</h1>
   </header>
-  <div class="cap-wizard__body">
-<div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:start">
-<div class="cap-stack" style="gap:8px">
-<section class="cap-dialog__panel cap-stack" style="gap:8px" aria-labelledby="hs-coupling">
+  <div class="cap-wizard__body"><div class="hs-overview"><div class="hs-column"><section class="cap-dialog__panel cap-stack" style="gap:8px" aria-labelledby="hs-coupling">
   <h2 class="cap-readonly-title cap-readonly-title--brand" id="hs-coupling">Coupling</h2>
 <div class="cap-field" style="--cap-label-width:150px">
   <label class="cap-field__label" for="hs-quote">Quote # / SO #</label>
@@ -104,8 +102,7 @@
 </div>
 <div class="cap-row" style="gap:8px;justify-content:flex-end;flex-wrap:nowrap"><button class="cap-btn cap-btn--secondary cap-btn--sm" type="button">Load Driving</button><button class="cap-btn cap-btn--secondary cap-btn--sm" type="button">Load Driven</button></div>
 <div class="cap-row" style="gap:16px;justify-content:flex-end;flex-wrap:wrap"><label class="cap-check"><input class="cap-check__input" type="checkbox" id="hs-both"> Both Ends Identical?</label><fieldset class="cap-row" style="gap:16px;margin:0;border:0;padding:0;flex-wrap:nowrap"><legend class="cap-sr-only">End</legend><label class="cap-check"><input class="cap-radio__input" type="radio" name="hs-end" value="0" checked> Driving</label><label class="cap-check"><input class="cap-radio__input" type="radio" name="hs-end" value="1"> Driven</label></fieldset></div>
-</section>
-<section class="cap-dialog__panel cap-stack" style="gap:8px" aria-labelledby="hs-op">
+</section><section class="cap-dialog__panel cap-stack" style="gap:8px" aria-labelledby="hs-op">
   <h2 class="cap-readonly-title cap-readonly-title--brand" id="hs-op">Operating &amp; bore data</h2>
 <div class="cap-field" style="--cap-label-width:190px">
   <label class="cap-field__label" for="hs-mcos">MCOS (RPM)</label>
@@ -161,8 +158,7 @@
     <div class="cap-control "><input class="cap-control__input" id="hs-taper" value="0.500" inputmode="decimal"></div>
   </div>
 </div>
-</section>
-<section class="cap-dialog__panel cap-stack" style="gap:8px" aria-labelledby="hs-mat">
+</section></div><div class="hs-column"><section class="cap-dialog__panel cap-stack" style="gap:8px" aria-labelledby="hs-mat">
   <h2 class="cap-readonly-title cap-readonly-title--brand" id="hs-mat">Material</h2>
 <div class="cap-row" style="gap:8px;flex-wrap:nowrap"><button class="cap-btn cap-btn--secondary" type="button" style="min-width:182px">Select material</button><div class="cap-control" style="flex:1"><input class="cap-control__input" id="hs-material" aria-label="Material" value="ES-024-MS"></div></div>
 <div class="cap-field" style="--cap-label-width:190px">
@@ -183,14 +179,13 @@
     <div class="cap-control "><input class="cap-control__input" id="hs-friction" value="0.150" inputmode="decimal"></div>
   </div>
 </div>
-</section>
-<section class="cap-dialog__panel cap-stack" style="gap:8px" aria-labelledby="hs-sec">
+</section><section class="cap-dialog__panel cap-stack" style="gap:8px" aria-labelledby="hs-sec">
   <h2 class="cap-readonly-title cap-readonly-title--brand" id="hs-sec">Hub sections</h2>
 <div style="display:grid;grid-template-columns:140px 1fr 1fr;gap:6px 8px;align-items:center"><span></span><span class="cap-col-head" id="hs-col-od" style="text-align:right">O.D. (in)</span><span class="cap-col-head" id="hs-col-len" style="text-align:right">Length (in)</span><span class="cap-text-label" id="hs-sec1">Hub Section 1</span><div class="cap-control"><input class="cap-control__input" inputmode="decimal" value="6.980" aria-labelledby="hs-sec1 hs-col-od"></div><div class="cap-control"><input class="cap-control__input" inputmode="decimal" value="4.502" aria-labelledby="hs-sec1 hs-col-len"></div><span class="cap-text-label" style="color:var(--cap-color-ink-disabled)" id="hs-sec2">Hub Section 2</span><div class="cap-control"><input class="cap-control__input" inputmode="decimal" value="0.000" aria-labelledby="hs-sec2 hs-col-od" disabled></div><div class="cap-control"><input class="cap-control__input" inputmode="decimal" value="0.000" aria-labelledby="hs-sec2 hs-col-len" disabled></div><span class="cap-text-label" style="color:var(--cap-color-ink-disabled)" id="hs-sec3">Hub Section 3</span><div class="cap-control"><input class="cap-control__input" inputmode="decimal" value="0.000" aria-labelledby="hs-sec3 hs-col-od" disabled></div><div class="cap-control"><input class="cap-control__input" inputmode="decimal" value="0.000" aria-labelledby="hs-sec3 hs-col-len" disabled></div></div><p class="cap-text-caption cap-muted">Sections 2 and 3 open when Number of Hub Sections is 2 or 3.</p>
-</section>
-</div>
-<div class="cap-stack" style="gap:8px">
-<section class="cap-dialog__panel cap-stack" style="gap:8px" aria-labelledby="hs-res">
+</section><section class="cap-dialog__panel cap-stack" style="gap:8px" aria-labelledby="hs-comment-t">
+  <h2 class="cap-readonly-title cap-readonly-title--brand" id="hs-comment-t">Comment</h2>
+<div class="cap-field" style="--cap-label-width:0px;grid-template-columns:0 1fr;align-items:start"><label class="cap-field__label" for="hs-comment" style="align-self:start;padding-top:6px"><span class="cap-sr-only">Comment</span></label><div class="cap-field__control"><div class="cap-control" style="height:auto"><textarea class="cap-control__input" id="hs-comment" rows="4" placeholder="Up to 4 lines" style="padding:6px 8px;resize:vertical;font:inherit"></textarea></div></div></div>
+</section></div><div class="hs-column"><section class="cap-dialog__panel cap-stack" style="gap:8px" aria-labelledby="hs-res">
   <h2 class="cap-readonly-title cap-readonly-title--brand" id="hs-res">Results</h2>
   <dl class="cap-readonly-list" style="--cap-label-width:230px">
     <div class="cap-readonly"><dt>Static Design Interference (in)</dt><dd>0.0125 / 0.0129</dd></div>
@@ -214,19 +209,10 @@
       </tbody>
     </table>
   </div>
-</section>
-<div class="cap-row" style="justify-content:space-between"><button class="cap-btn" type="button">Calculate</button><button class="cap-btn cap-btn--secondary" type="button">Additional Info</button></div>
-<div class="cap-note cap-note--danger" role="alert" style="display:block"><strong style="color:inherit;font-family:inherit">Warning</strong><ol style="margin:4px 0 0 18px;padding:0"><li>Difference between required and allowable mounting pressure is less than 5,000 psi.</li><li>Hub stress exceeds allowable stress.</li></ol></div>
-<section class="cap-dialog__panel cap-stack" style="gap:8px" aria-labelledby="hs-comment-t">
-  <h2 class="cap-readonly-title cap-readonly-title--brand" id="hs-comment-t">Comment</h2>
-<div class="cap-field" style="--cap-label-width:0px;grid-template-columns:0 1fr;align-items:start"><label class="cap-field__label" for="hs-comment" style="align-self:start;padding-top:6px"><span class="cap-sr-only">Comment</span></label><div class="cap-field__control"><div class="cap-control" style="height:auto"><textarea class="cap-control__input" id="hs-comment" rows="4" placeholder="Up to 4 lines" style="padding:6px 8px;resize:vertical;font:inherit"></textarea></div></div></div>
-</section>
-</div>
-</div>
-  </div>
+</section><div class="cap-note cap-note--danger" role="alert" style="display:block"><strong style="color:inherit;font-family:inherit">Warning</strong><ol style="margin:4px 0 0 18px;padding:0"><li>Difference between required and allowable mounting pressure is less than 5,000 psi.</li><li>Hub stress exceeds allowable stress.</li></ol></div></div></div></div>
   <footer class="cap-wizard__footer">
     <div class="bs-file-actions" role="group" aria-label="Hub Stress file actions"><button class="cap-btn cap-btn--secondary" type="button" data-bs-action="new" title="New"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M6 3h8l4 4v14H6z M14 3v5h4"/></svg>New</button><button class="cap-btn cap-btn--secondary" type="button" data-bs-action="open" title="Open"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 7h7l2 3h9l-3 10H3z M3 10V5h7l2 2h7v3"/></svg>Open</button><button class="cap-btn cap-btn--secondary" type="button" data-bs-action="save" title="Save"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 3h14l3 3v15H3V3z M7 3v6h9V3 M7 21v-8h10v8"/></svg>Save</button><button class="cap-btn cap-btn--secondary" type="button" data-bs-action="save-as" title="Save As"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 3h14l3 3v8 M3 21V3 M7 3v6h9V3 M7 21v-8h5 M14 19l6-6 3 3-6 6-4 1z"/></svg>Save As</button><button class="cap-btn cap-btn--secondary" type="button" data-bs-action="print" title="Print"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M7 8V3h10v5 M7 17H3V9h18v8h-4 M7 14h10v8H7z M17 11h1"/></svg>Print</button></div><input type="file" id="bs-open-file" accept=".json,application/json" hidden>
-    <div class="cap-wizard__footer-end">
+    <div class="cap-wizard__footer-end"><button class="cap-btn" type="button">Calculate</button><button class="cap-btn cap-btn--secondary" type="button">Additional Info</button>
       <a class="cap-btn" href="dashboard.html" style="min-width:90px">Close</a>
     </div>
   </footer>

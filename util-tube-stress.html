@@ -10,6 +10,8 @@
   <style>html, body { height: 100%; } .dash-scroll { height: 100%; overflow: auto; } .dash-scroll > .cap-app { min-width: 1180px; }</style>
 <link rel="stylesheet" href="assets/project-information.css">
 <link rel="stylesheet" href="assets/bolt-stress-actions.css">
+<link rel="stylesheet" href="assets/compact-calculators.css">
+<link rel="stylesheet" href="assets/tube-two-layout.css">
 </head>
 <body>
 <div class="dash-scroll">
@@ -22,7 +24,7 @@
   <span class="cap-header__divider" aria-hidden="true"></span>
   <span class="cap-header__product">HP - Wizard</span>
   <nav class="cap-header__nav" aria-label="Main">
-    <ul><li><a class="cap-header__link" href="dashboard.html">Dashboard</a></li><li><details class="cap-header__menu cap-dropdown"><summary class="cap-header__link" aria-current="page">Utilities <svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 7.5l5 5 5-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><ul class="cap-menu cap-menu--down" aria-label="Utilities"><li><a class="cap-menu__item" href="util-bolt-stress.html">Bolt Stress Calculations</a></li><li><a class="cap-menu__item" href="util-tube-stress.html" aria-current="true">Tube Stress Calculations</a></li><li><a class="cap-menu__item" href="util-hub-stress.html">Hub Stress Calculations</a></li><li><a class="cap-menu__item" href="util-axial-stiffness.html">Axial Stiffness Calculations</a></li></ul></details></li><li><a class="cap-header__link" href="#">Supervisor</a></li><li><a class="cap-header__link" href="#">Help Desk</a></li></ul>
+    <ul><li><a class="cap-header__link" href="dashboard.html">Dashboard</a></li><li><details class="cap-header__menu cap-dropdown"><summary class="cap-header__link" aria-current="page">Utilities <svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 7.5l5 5 5-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><ul class="cap-menu cap-menu--down" aria-label="Utilities"><li><a class="cap-menu__item" href="util-bolt-stress.html">Bolt Stress Calculations</a></li><li><a class="cap-menu__item" href="util-tube-stress.html" aria-current="true">Tube Stress Calculations</a></li><li><a class="cap-menu__item" href="util-hub-stress.html">Hub Stress Calculations</a></li><li><a class="cap-menu__item" href="util-axial-stiffness.html">Axial Stiffness Calculations</a></li><li><a class="cap-menu__item" href="util-ef-floppy.html">EF Floppy</a></li></ul></details></li><li><a class="cap-header__link" href="#">Supervisor</a></li><li><a class="cap-header__link" href="#">Help Desk</a></li></ul>
   </nav>
   <div class="cap-header__end">
     <button class="cap-header__user" type="button" aria-haspopup="menu">
@@ -75,15 +77,13 @@
   </section>
 </aside>
 <main class="cap-app__main">
-<section class="cap-wizard cap-wizard--fit" style="max-width:900px" aria-labelledby="panel-title">
+<section class="cap-wizard cap-wizard--fit compact-calculator calc-tube-stress" style="max-width:900px" aria-labelledby="panel-title">
   <header class="cap-wizard__header">
     <h1 class="cap-wizard__title" id="panel-title">Tube Stress Calculations</h1>
   </header>
-  <div class="cap-wizard__body">
-<div class="cap-stack" style="gap:8px">
-<section class="cap-dialog__panel cap-stack" style="gap:8px" aria-labelledby="ts-project">
+<div class="cap-wizard__body tube-calculator-body"><div class="tube-pair"><div class="tube-unit"><section class="cap-dialog__panel cap-stack" style="gap:8px" aria-labelledby="ts-project">
   <h2 class="cap-readonly-title cap-readonly-title--brand" id="ts-project">Project</h2>
-<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px 24px"><div class="cap-field" style="--cap-label-width:150px">
+<div class="tube-project-fields"><div class="cap-field" style="--cap-label-width:150px">
   <label class="cap-field__label" for="ts-so">SO #</label>
   <div class="cap-field__control">
     <div class="cap-control "><input class="cap-control__input" id="ts-so"></div>
@@ -104,12 +104,9 @@
     <div class="cap-control "><input class="cap-control__input" id="ts-size"></div>
   </div>
 </div></div>
-<div style="margin-left:158px"><button class="cap-btn cap-btn--secondary" type="button">Load Spacer</button></div>
-<div class="cap-field" style="--cap-label-width:150px;align-items:start"><label class="cap-field__label" for="ts-comment" style="align-self:start;padding-top:6px">Comment (up to 4 lines)</label><div class="cap-field__control"><div class="cap-control" style="height:auto"><textarea class="cap-control__input" id="ts-comment" rows="4" placeholder="Up to 4 lines" style="padding:6px 8px;resize:vertical;font:inherit"></textarea></div></div></div>
-</section>
-<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:start">
-<div class="cap-stack" style="gap:8px">
-<section class="cap-dialog__panel cap-stack" style="gap:8px" aria-labelledby="ts-tube">
+<div class="tube-load"><button class="cap-btn cap-btn--secondary" type="button">Load Spacer</button></div>
+<div class="tube-comment"><div class="cap-field" style="--cap-label-width:150px;align-items:start"><label class="cap-field__label" for="ts-comment" style="align-self:start;padding-top:6px">Comment (up to 4 lines)</label><div class="cap-field__control"><div class="cap-control" style="height:auto"><textarea class="cap-control__input" id="ts-comment" rows="4" placeholder="Up to 4 lines" style="padding:6px 8px;resize:vertical;font:inherit"></textarea></div></div></div></div>
+</section><div class="tube-inputs"><section class="cap-dialog__panel cap-stack" style="gap:8px" aria-labelledby="ts-tube">
   <h2 class="cap-readonly-title cap-readonly-title--brand" id="ts-tube">Tube dimensions</h2>
 <div class="cap-field" style="--cap-label-width:190px">
   <label class="cap-field__label" for="ts-od">Outside Dia. (in)</label>
@@ -141,10 +138,7 @@
     <div class="cap-control "><input class="cap-control__input" id="ts-torque" value="0" inputmode="decimal"></div>
   </div>
 </div>
-</section>
-</div>
-<div class="cap-stack" style="gap:8px">
-<section class="cap-dialog__panel cap-stack" style="gap:8px" aria-labelledby="ts-mat">
+</section><section class="cap-dialog__panel cap-stack" style="gap:8px" aria-labelledby="ts-mat">
   <h2 class="cap-readonly-title cap-readonly-title--brand" id="ts-mat">Material</h2>
 <div class="cap-row" style="gap:8px;flex-wrap:nowrap"><button class="cap-btn cap-btn--secondary" type="button" style="min-width:182px">Select material</button><div class="cap-control" style="flex:1"><input class="cap-control__input" id="ts-material" aria-label="Material"></div></div>
 <div class="cap-field" style="--cap-label-width:190px">
@@ -171,10 +165,7 @@
     <div class="cap-control "><input class="cap-control__input" id="ts-young" value="0" inputmode="decimal"></div>
   </div>
 </div>
-</section>
-</div>
-</div>
-<section class="cap-dialog__panel cap-stack" style="gap:8px" aria-labelledby="ts-results">
+</section></div><section class="cap-dialog__panel cap-stack" style="gap:8px" aria-labelledby="ts-results">
   <h2 class="cap-readonly-title cap-readonly-title--brand" id="ts-results">Results</h2>
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px 24px">  <dl class="cap-readonly-list" style="--cap-label-width:240px">
     <div class="cap-readonly"><dt>Buckling Stress (psi)</dt><dd>—</dd></div>
@@ -187,10 +178,79 @@
     <div class="cap-readonly"><dt>Outside Dia. to Wall Ratio</dt><dd>—</dd></div>
     <div class="cap-readonly"><dt>Lateral Critical Speed (RPM)</dt><dd>—</dd></div>
   </dl></div>
-</section>
-<label class="cap-check" style="padding:0 12px"><input class="cap-check__input" type="checkbox" id="ts-two"> Tube Two</label>
-</div>
+</section></div><div class="tube-unit tube-second" id="tube-two-panel"><section class="cap-dialog__panel tube-second-intro" aria-labelledby="tube-two-title"><h2 class="cap-readonly-title cap-readonly-title--brand" id="tube-two-title">Tube Two</h2><div class="tube-comment"><div class="cap-field" style="--cap-label-width:150px;align-items:start"><label class="cap-field__label" for="ts2-comment" style="align-self:start;padding-top:6px">Comment (up to 4 lines)</label><div class="cap-field__control"><div class="cap-control" style="height:auto"><textarea class="cap-control__input" id="ts2-comment" rows="4" placeholder="Up to 4 lines" style="padding:6px 8px;resize:vertical;font:inherit"></textarea></div></div></div></div></section><div class="tube-inputs"><section class="cap-dialog__panel cap-stack" style="gap:8px" aria-labelledby="ts2-tube">
+  <h2 class="cap-readonly-title cap-readonly-title--brand" id="ts2-tube">Tube dimensions</h2>
+<div class="cap-field" style="--cap-label-width:190px">
+  <label class="cap-field__label" for="ts2-od">Outside Dia. (in)</label>
+  <div class="cap-field__control">
+    <div class="cap-control "><input class="cap-control__input" id="ts2-od" value="0.0000" inputmode="decimal"></div>
   </div>
+</div>
+<div class="cap-field" style="--cap-label-width:190px">
+  <label class="cap-field__label" for="ts2-idia">Inside Dia. (in)</label>
+  <div class="cap-field__control">
+    <div class="cap-control "><input class="cap-control__input" id="ts2-idia" value="0.0000" inputmode="decimal"></div>
+  </div>
+</div>
+<div class="cap-field" style="--cap-label-width:190px">
+  <label class="cap-field__label" for="ts2-wall">Wall Thick. (in)</label>
+  <div class="cap-field__control">
+    <div class="cap-control "><input class="cap-control__input" id="ts2-wall" value="0.0000" inputmode="decimal"></div>
+  </div>
+</div>
+<div class="cap-field" style="--cap-label-width:190px">
+  <label class="cap-field__label" for="ts2-len">Length (in)</label>
+  <div class="cap-field__control">
+    <div class="cap-control "><input class="cap-control__input" id="ts2-len" value="0.000" inputmode="decimal"></div>
+  </div>
+</div>
+<div class="cap-field" style="--cap-label-width:190px">
+  <label class="cap-field__label" for="ts2-torque">Max. Momentary Torque (in-lb)</label>
+  <div class="cap-field__control">
+    <div class="cap-control "><input class="cap-control__input" id="ts2-torque" value="0" inputmode="decimal"></div>
+  </div>
+</div>
+</section><section class="cap-dialog__panel cap-stack" style="gap:8px" aria-labelledby="ts2-mat">
+  <h2 class="cap-readonly-title cap-readonly-title--brand" id="ts2-mat">Material</h2>
+<div class="cap-row" style="gap:8px;flex-wrap:nowrap"><button class="cap-btn cap-btn--secondary" type="button" style="min-width:182px">Select material</button><div class="cap-control" style="flex:1"><input class="cap-control__input" id="ts2-material" aria-label="Material"></div></div>
+<div class="cap-field" style="--cap-label-width:190px">
+  <label class="cap-field__label" for="ts2-yield">Yield Strength (psi)</label>
+  <div class="cap-field__control">
+    <div class="cap-control "><input class="cap-control__input" id="ts2-yield" value="0" inputmode="decimal"></div>
+  </div>
+</div>
+<div class="cap-field" style="--cap-label-width:190px">
+  <label class="cap-field__label" for="ts2-density">Material Density (lb/in³)</label>
+  <div class="cap-field__control">
+    <div class="cap-control "><input class="cap-control__input" id="ts2-density" value="0.000" inputmode="decimal"></div>
+  </div>
+</div>
+<div class="cap-field" style="--cap-label-width:190px">
+  <label class="cap-field__label" for="ts2-poisson">Poisson's Ratio</label>
+  <div class="cap-field__control">
+    <div class="cap-control "><input class="cap-control__input" id="ts2-poisson" value="0.000" inputmode="decimal"></div>
+  </div>
+</div>
+<div class="cap-field" style="--cap-label-width:190px">
+  <label class="cap-field__label" for="ts2-young">Young's Modulus (psi)</label>
+  <div class="cap-field__control">
+    <div class="cap-control "><input class="cap-control__input" id="ts2-young" value="0" inputmode="decimal"></div>
+  </div>
+</div>
+</section></div><section class="cap-dialog__panel cap-stack" style="gap:8px" aria-labelledby="ts2-results">
+  <h2 class="cap-readonly-title cap-readonly-title--brand" id="ts2-results">Results</h2>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px 24px">  <dl class="cap-readonly-list" style="--cap-label-width:240px">
+    <div class="cap-readonly"><dt>Buckling Stress (psi)</dt><dd>—</dd></div>
+    <div class="cap-readonly"><dt>Shear Stress (psi)</dt><dd>—</dd></div>
+    <div class="cap-readonly"><dt>Weight (lb)</dt><dd>—</dd></div>
+    <div class="cap-readonly"><dt>Twist (deg)</dt><dd>—</dd></div>
+  </dl>  <dl class="cap-readonly-list" style="--cap-label-width:240px">
+    <div class="cap-readonly"><dt>FOS – Buckling Stress</dt><dd>—</dd></div>
+    <div class="cap-readonly"><dt>FOS – Shear Stress</dt><dd>—</dd></div>
+    <div class="cap-readonly"><dt>Outside Dia. to Wall Ratio</dt><dd>—</dd></div>
+    <div class="cap-readonly"><dt>Lateral Critical Speed (RPM)</dt><dd>—</dd></div>
+  </dl></div>
+</section></div></div><label class="cap-check tube-toggle"><input class="cap-check__input" type="checkbox" id="ts-two" aria-controls="tube-two-panel"> Tube Two</label></div>
   <footer class="cap-wizard__footer">
     <div class="bs-file-actions" role="group" aria-label="Tube Stress file actions"><button class="cap-btn cap-btn--secondary" type="button" data-bs-action="new" title="New"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M6 3h8l4 4v14H6z M14 3v5h4"/></svg>New</button><button class="cap-btn cap-btn--secondary" type="button" data-bs-action="open" title="Open"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 7h7l2 3h9l-3 10H3z M3 10V5h7l2 2h7v3"/></svg>Open</button><button class="cap-btn cap-btn--secondary" type="button" data-bs-action="save" title="Save"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 3h14l3 3v15H3V3z M7 3v6h9V3 M7 21v-8h10v8"/></svg>Save</button><button class="cap-btn cap-btn--secondary" type="button" data-bs-action="save-as" title="Save As"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 3h14l3 3v8 M3 21V3 M7 3v6h9V3 M7 21v-8h5 M14 19l6-6 3 3-6 6-4 1z"/></svg>Save As</button><button class="cap-btn cap-btn--secondary" type="button" data-bs-action="print" title="Print"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M7 8V3h10v5 M7 17H3V9h18v8h-4 M7 14h10v8H7z M17 11h1"/></svg>Print</button></div><input type="file" id="bs-open-file" accept=".json,application/json" hidden>
     <div class="cap-wizard__footer-end">

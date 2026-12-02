@@ -1,0 +1,42 @@
+.tube-pair { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+.tube-calculator-body:has(#ts-two:checked) .tube-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.tube-unit { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.tube-second { display: none; }
+.tube-calculator-body:has(#ts-two:checked) .tube-second { display: flex; }
+.tube-inputs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+.calc-tube-stress .tube-project-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 3px 8px !important; }
+.calc-tube-stress .cap-field { --cap-label-width: 140px !important; }
+.calc-tube-stress .tube-project-fields .cap-field { --cap-label-width: 105px !important; }
+.calc-tube-stress .tube-comment .cap-field { grid-template-columns: 105px minmax(0, 1fr) !important; }
+.calc-tube-stress .tube-comment textarea { height: 44px; min-height: 44px; resize: vertical; }
+.calc-tube-stress .tube-load { margin-left: 111px; }
+.calc-tube-stress .tube-inputs .cap-btn { min-width: 0 !important; padding: 2px 6px; height: 24px; }
+.calc-tube-stress .tube-inputs .cap-row > .cap-control { min-width: 50px; }
+.calc-tube-stress section[aria-labelledby="ts-results"] > div,
+.calc-tube-stress section[aria-labelledby="ts2-results"] > div { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 4px 10px !important; }
+.calc-tube-stress .cap-readonly-list { --cap-label-width: 85% !important; }
+.tube-second-intro { flex: 1; justify-content: flex-end; display: flex; flex-direction: column; }
+.tube-second-intro h2 { text-align: center; margin-bottom: 8px; }
+.tube-toggle { margin-top: 6px; justify-content: center; }
+@media screen and (max-height: 800px) {
+  .calc-tube-stress .cap-dialog__panel { padding: 5px; gap: 2px !important; }
+  .calc-tube-stress .cap-control { height: 20px; }
+  .calc-tube-stress .cap-field__label { min-height: 20px; }
+  .calc-tube-stress .tube-comment textarea { height: 36px; min-height: 36px; }
+}
+@media (max-width: 1100px) {
+  .tube-calculator-body:has(#ts-two:checked) .tube-pair { grid-template-columns: minmax(0, 1fr); }
+}
+.compact-calculator.calc-tube-stress section[aria-labelledby="ts-project"] > .tube-project-fields {
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 3px 8px !important;
+}
+@media screen and (max-height: 800px) {
+  .calc-tube-stress .tube-load .cap-btn { height: 24px; min-height: 24px; }
+  .calc-tube-stress .tube-calculator-body { padding: 4px; }
+  .tube-unit { gap: 4px; }
+}
+@media screen and (max-height: 800px) {
+  .calc-tube-stress .cap-readonly-list { gap: 1px; }
+  .calc-tube-stress .cap-dialog__panel { gap: 1px !important; }
+}

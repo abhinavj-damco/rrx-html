@@ -10,6 +10,7 @@
   <style>html, body { height: 100%; } .dash-scroll { height: 100%; overflow: auto; } .dash-scroll > .cap-app { min-width: 1180px; }</style>
 <link rel="stylesheet" href="assets/project-information.css">
 <link rel="stylesheet" href="assets/bolt-stress-actions.css">
+<link rel="stylesheet" href="assets/compact-calculators.css">
 </head>
 <body>
 <div class="dash-scroll">
@@ -22,7 +23,7 @@
   <span class="cap-header__divider" aria-hidden="true"></span>
   <span class="cap-header__product">HP - Wizard</span>
   <nav class="cap-header__nav" aria-label="Main">
-    <ul><li><a class="cap-header__link" href="dashboard.html">Dashboard</a></li><li><details class="cap-header__menu cap-dropdown"><summary class="cap-header__link" aria-current="page">Utilities <svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 7.5l5 5 5-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><ul class="cap-menu cap-menu--down" aria-label="Utilities"><li><a class="cap-menu__item" href="util-bolt-stress.html" aria-current="true">Bolt Stress Calculations</a></li><li><a class="cap-menu__item" href="util-tube-stress.html">Tube Stress Calculations</a></li><li><a class="cap-menu__item" href="util-hub-stress.html">Hub Stress Calculations</a></li><li><a class="cap-menu__item" href="util-axial-stiffness.html">Axial Stiffness Calculations</a></li></ul></details></li><li><a class="cap-header__link" href="#">Supervisor</a></li><li><a class="cap-header__link" href="#">Help Desk</a></li></ul>
+    <ul><li><a class="cap-header__link" href="dashboard.html">Dashboard</a></li><li><details class="cap-header__menu cap-dropdown"><summary class="cap-header__link" aria-current="page">Utilities <svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 7.5l5 5 5-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><ul class="cap-menu cap-menu--down" aria-label="Utilities"><li><a class="cap-menu__item" href="util-bolt-stress.html" aria-current="true">Bolt Stress Calculations</a></li><li><a class="cap-menu__item" href="util-tube-stress.html">Tube Stress Calculations</a></li><li><a class="cap-menu__item" href="util-hub-stress.html">Hub Stress Calculations</a></li><li><a class="cap-menu__item" href="util-axial-stiffness.html">Axial Stiffness Calculations</a></li><li><a class="cap-menu__item" href="util-ef-floppy.html">EF Floppy</a></li></ul></details></li><li><a class="cap-header__link" href="#">Supervisor</a></li><li><a class="cap-header__link" href="#">Help Desk</a></li></ul>
   </nav>
   <div class="cap-header__end">
     <button class="cap-header__user" type="button" aria-haspopup="menu">
@@ -75,15 +76,11 @@
   </section>
 </aside>
 <main class="cap-app__main">
-<section class="cap-wizard cap-wizard--fit" style="max-width:1000px" aria-labelledby="panel-title">
+<section class="cap-wizard cap-wizard--fit compact-calculator calc-bolt-stress" style="max-width:1000px" aria-labelledby="panel-title">
   <header class="cap-wizard__header">
     <h1 class="cap-wizard__title" id="panel-title">Bolt Stress Calculations</h1>
   </header>
-  <div class="cap-wizard__body">
-<div class="cap-stack" style="gap:8px">
-<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:start">
-<div class="cap-stack" style="gap:8px">
-<section class="cap-dialog__panel cap-stack" style="gap:8px" aria-labelledby="bs-coupling">
+<div class="cap-wizard__body"><div class="calc-overview"><div class="calc-column"><section class="cap-dialog__panel cap-stack" style="gap:8px" aria-labelledby="bs-coupling">
   <h2 class="cap-readonly-title cap-readonly-title--brand" id="bs-coupling">Coupling</h2>
 <div class="cap-field" style="--cap-label-width:150px">
   <label class="cap-field__label" for="bs-quote">Quote # / SO #</label>
@@ -105,8 +102,7 @@
 </div>
 <div class="cap-row" style="gap:8px;justify-content:flex-end;flex-wrap:nowrap"><button class="cap-btn cap-btn--secondary cap-btn--sm" type="button">Load Driving</button><button class="cap-btn cap-btn--secondary cap-btn--sm" type="button">Load Driven</button></div>
 <div class="cap-row" style="gap:16px;justify-content:flex-end;flex-wrap:wrap"><label class="cap-check"><input class="cap-check__input" type="checkbox" id="bs-both"> Both Ends Identical?</label><fieldset class="cap-row" style="gap:16px;margin:0;border:0;padding:0;flex-wrap:nowrap"><legend class="cap-sr-only">End</legend><label class="cap-check"><input class="cap-radio__input" type="radio" name="bs-end" value="0" checked> Driving</label><label class="cap-check"><input class="cap-radio__input" type="radio" name="bs-end" value="1"> Driven</label></fieldset></div>
-</section>
-<section class="cap-dialog__panel cap-stack" style="gap:8px" aria-labelledby="bs-type">
+</section><section class="cap-dialog__panel cap-stack" style="gap:8px" aria-labelledby="bs-type">
   <h2 class="cap-readonly-title cap-readonly-title--brand" id="bs-type">Bolt Type</h2>
 <div class="cap-field" style="--cap-label-width:140px"><label class="cap-field__label" for="bs-bolt-type">Bolt Type</label><div class="cap-field__control"><div class="cap-control cap-control--select"><select class="cap-control__input" id="bs-bolt-type"><option selected>Generic</option><option>Grade 5</option><option>Grade 8</option><option>ASTM A193 B7</option></select></div></div></div>
 <div class="cap-field" style="--cap-label-width:140px">
@@ -127,19 +123,14 @@
     <div class="cap-control "><input class="cap-control__input" id="bs-proof" value="144,000" inputmode="decimal"></div>
   </div>
 </div>
-<div class="cap-row" style="justify-content:flex-end"><button class="cap-btn" type="button">Calculate</button></div>
-</section>
-<section class="cap-dialog__panel cap-stack" style="gap:8px" aria-labelledby="bs-thread-t">
+
+</section><section class="cap-dialog__panel cap-stack" style="gap:8px" aria-labelledby="bs-thread-t">
   <h2 class="cap-readonly-title cap-readonly-title--brand" id="bs-thread-t">Thread Type</h2>
 <div><fieldset class="cap-row" style="gap:16px;margin:0;border:0;padding:0;flex-wrap:nowrap"><legend class="cap-sr-only">Thread type</legend><label class="cap-check"><input class="cap-radio__input" type="radio" name="bs-thread" value="0" checked> Unified Fine</label><label class="cap-check"><input class="cap-radio__input" type="radio" name="bs-thread" value="1"> Unified Coarse</label></fieldset></div>
-</section>
-<section class="cap-dialog__panel cap-stack" style="gap:8px" aria-labelledby="bs-shear-t">
+</section><section class="cap-dialog__panel cap-stack" style="gap:8px" aria-labelledby="bs-shear-t">
   <h2 class="cap-readonly-title cap-readonly-title--brand" id="bs-shear-t">Shear Plane</h2>
 <div><fieldset class="cap-row" style="gap:16px;margin:0;border:0;padding:0;flex-wrap:nowrap"><legend class="cap-sr-only">Shear plane</legend><label class="cap-check"><input class="cap-radio__input" type="radio" name="bs-shear" value="0" checked> Across Body</label><label class="cap-check"><input class="cap-radio__input" type="radio" name="bs-shear" value="1"> Across Threads</label></fieldset></div>
-</section>
-</div>
-<div class="cap-stack" style="gap:8px">
-<section class="cap-dialog__panel cap-stack" style="gap:8px" aria-labelledby="bs-bolt">
+</section></div><div class="calc-column"><section class="cap-dialog__panel cap-stack" style="gap:8px" aria-labelledby="bs-bolt">
   <h2 class="cap-readonly-title cap-readonly-title--brand" id="bs-bolt">Bolt data</h2>
 <div class="cap-field" style="--cap-label-width:150px"><label class="cap-field__label" for="bs-dia">Bolt Diameter (in)</label><div class="cap-field__control"><div class="cap-control cap-control--select"><select class="cap-control__input" id="bs-dia"><option selected>#10</option><option>1/4</option><option>5/16</option><option>3/8</option><option>7/16</option><option>1/2</option></select></div></div></div>
 <div class="cap-field" style="--cap-label-width:150px">
@@ -166,8 +157,7 @@
     <div class="cap-control "><input class="cap-control__input" id="bs-ctorque" inputmode="decimal"></div>
   </div>
 </div>
-</section>
-<section class="cap-dialog__panel cap-stack" style="gap:8px" aria-labelledby="bs-flange">
+</section><section class="cap-dialog__panel cap-stack" style="gap:8px" aria-labelledby="bs-flange">
   <h2 class="cap-readonly-title cap-readonly-title--brand" id="bs-flange">Flange data</h2>
 <div class="cap-field" style="--cap-label-width:150px">
   <label class="cap-field__label" for="bs-bc">Bolt Circle (in)</label>
@@ -199,14 +189,10 @@
     <div class="cap-control "><input class="cap-control__input" id="bs-btc" inputmode="decimal"></div>
   </div>
 </div>
-</section>
-<section class="cap-dialog__panel cap-stack" style="gap:8px" aria-labelledby="bs-help">
+</section><section class="cap-dialog__panel cap-stack" style="gap:8px" aria-labelledby="bs-help">
   <h2 class="cap-readonly-title cap-readonly-title--brand" id="bs-help">Help</h2>
 <p class="cap-text-body cap-muted" style="min-height:96px;padding:8px;border:1px solid var(--cap-color-line);border-radius:4px">Select a field to see what it means and how it is used.</p>
-</section>
-</div>
-</div>
-<section class="cap-dialog__panel cap-stack" style="gap:8px" aria-labelledby="bs-results">
+</section></div><div class="calc-column"><section class="cap-dialog__panel cap-stack" style="gap:8px" aria-labelledby="bs-results">
   <h2 class="cap-readonly-title cap-readonly-title--brand" id="bs-results">Results</h2>
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px 24px">  <dl class="cap-readonly-list" style="--cap-label-width:240px">
     <div class="cap-readonly"><dt>% of Bolt Proof Load</dt><dd>—</dd></div>
@@ -215,35 +201,14 @@
     <div class="cap-readonly"><dt>Tensile Stress @ Flange (psi)</dt><dd>—</dd></div>
     <div class="cap-readonly"><dt>% of Torque Carried By Bolts</dt><dd>—</dd></div>
   </dl></div>
-<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><section class="cap-dialog__panel cap-stack" style="gap:8px" aria-labelledby="bs-with">
-  <h2 class="cap-readonly-title cap-readonly-title--brand" id="bs-with">With Flange Friction</h2>
-  <dl class="cap-readonly-list" style="--cap-label-width:200px">
-    <div class="cap-readonly"><dt>Shear Stress (psi)</dt><dd>—</dd></div>
-    <div class="cap-readonly"><dt>Von Mises Stress (psi)</dt><dd>—</dd></div>
-    <div class="cap-readonly"><dt>Coupling Torque to Yield Bolts (in-lb)</dt><dd>—</dd></div>
-    <div class="cap-readonly"><dt>Service Factor</dt><dd>—</dd></div>
-    <div class="cap-readonly"><dt>Factor of Safety</dt><dd>—</dd></div>
-  </dl>
-</section><section class="cap-dialog__panel cap-stack" style="gap:8px" aria-labelledby="bs-without">
-  <h2 class="cap-readonly-title cap-readonly-title--brand" id="bs-without">Without Flange Friction</h2>
-  <dl class="cap-readonly-list" style="--cap-label-width:200px">
-    <div class="cap-readonly"><dt>Shear Stress (psi)</dt><dd>—</dd></div>
-    <div class="cap-readonly"><dt>Von Mises Stress (psi)</dt><dd>—</dd></div>
-    <div class="cap-readonly"><dt>Coupling Torque to Yield Bolts (in-lb)</dt><dd>—</dd></div>
-    <div class="cap-readonly"><dt>Service Factor</dt><dd>—</dd></div>
-    <div class="cap-readonly"><dt>Factor of Safety</dt><dd>—</dd></div>
-  </dl>
-</section></div>
-</section>
-<section class="cap-dialog__panel cap-stack" style="gap:8px" aria-labelledby="bs-comment-t">
+<div class="cap-table-wrap"><table class="cap-table calc-friction-results"><caption class="cap-sr-only">Results with and without flange friction</caption><thead><tr><th scope="col">Result</th><th scope="col">With Flange Friction</th><th scope="col">Without Flange Friction</th></tr></thead><tbody><tr><th scope="row">Shear Stress (psi)</th><td class="cap-num">—</td><td class="cap-num">—</td></tr><tr><th scope="row">Von Mises Stress (psi)</th><td class="cap-num">—</td><td class="cap-num">—</td></tr><tr><th scope="row">Coupling Torque to Yield Bolts (in-lb)</th><td class="cap-num">—</td><td class="cap-num">—</td></tr><tr><th scope="row">Service Factor</th><td class="cap-num">—</td><td class="cap-num">—</td></tr><tr><th scope="row">Factor of Safety</th><td class="cap-num">—</td><td class="cap-num">—</td></tr></tbody></table></div>
+</section><section class="cap-dialog__panel cap-stack" style="gap:8px" aria-labelledby="bs-comment-t">
   <h2 class="cap-readonly-title cap-readonly-title--brand" id="bs-comment-t">Comment</h2>
 <div class="cap-field" style="--cap-label-width:0px;grid-template-columns:0 1fr;align-items:start"><label class="cap-field__label" for="bs-comment" style="align-self:start;padding-top:6px"><span class="cap-sr-only">Comment</span></label><div class="cap-field__control"><div class="cap-control" style="height:auto"><textarea class="cap-control__input" id="bs-comment" rows="4" placeholder="Up to 4 lines" style="padding:6px 8px;resize:vertical;font:inherit"></textarea></div></div></div>
-</section>
-</div>
-  </div>
+</section></div></div></div>
   <footer class="cap-wizard__footer">
     <div class="bs-file-actions" role="group" aria-label="Bolt stress file actions"><button class="cap-btn cap-btn--secondary" type="button" data-bs-action="new" title="New"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M6 3h8l4 4v14H6z M14 3v5h4"/></svg>New</button><button class="cap-btn cap-btn--secondary" type="button" data-bs-action="open" title="Open"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 7h7l2 3h9l-3 10H3z M3 10V5h7l2 2h7v3"/></svg>Open</button><button class="cap-btn cap-btn--secondary" type="button" data-bs-action="save" title="Save"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 3h14l3 3v15H3V3z M7 3v6h9V3 M7 21v-8h10v8"/></svg>Save</button><button class="cap-btn cap-btn--secondary" type="button" data-bs-action="save-as" title="Save As"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 3h14l3 3v8 M3 21V3 M7 3v6h9V3 M7 21v-8h5 M14 19l6-6 3 3-6 6-4 1z"/></svg>Save As</button><button class="cap-btn cap-btn--secondary" type="button" data-bs-action="print" title="Print"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M7 8V3h10v5 M7 17H3V9h18v8h-4 M7 14h10v8H7z M17 11h1"/></svg>Print</button></div><input type="file" id="bs-open-file" accept=".json,application/json" hidden>
-    <div class="cap-wizard__footer-end">
+    <div class="cap-wizard__footer-end"><button class="cap-btn" type="button">Calculate</button>
       <a class="cap-btn" href="dashboard.html" style="min-width:90px">Close</a>
     </div>
   </footer>

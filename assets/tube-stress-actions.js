@@ -31,6 +31,7 @@
     try {
       const data = JSON.parse(await file.text());
       if (data.format !== 'cap-tube-stress' || data.version !== 1 || !data.fields) throw Error();
+      fields.forEach((field, i) => { if (field.id.startsWith('ts2-') && !Object.hasOwn(data.fields, key(field, i))) data.fields[key(field, i)] = defaults[key(field, i)]; });
       if (!fields.every((field, i) => typeof data.fields[key(field, i)] === typeof defaults[key(field, i)] && (field.tagName !== 'SELECT' || [...field.options].some(option => option.value === data.fields[key(field, i)])))) throw Error();
       apply(data.fields); filename = file.name;
     } catch (_) { window.alert('Please choose a Tube Stress JSON file saved from this screen.'); }

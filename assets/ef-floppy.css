@@ -1,0 +1,23 @@
+.ef-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.ef-column, .ef-panel { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.ef-screen .cap-field { --cap-label-width: 175px; }
+.ef-screen .cap-control { height: 26px; }
+.ef-screen .cap-field__label { min-height: 26px; }
+.ef-screen .cap-dialog__panel { padding: 8px; }
+.ef-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.ef-pair .cap-field { --cap-label-width: 28px; }
+.ef-data-grid { height: 110px; overflow: auto; }
+.ef-data-grid thead th { position: sticky; top: 0; }
+.ef-data-grid td { white-space: pre-wrap; overflow-wrap: anywhere; }
+.ef-data-grid td:first-child { width: 50px; }
+.ef-profile { width: 100%; height: clamp(160px, calc(100dvh - 440px), 340px); object-fit: contain; background: white; }
+.ef-procedure { flex: 1; max-width: 380px; }
+#ef-help-dialog { margin: auto; }
+@media (max-width: 750px) { .ef-layout { grid-template-columns: minmax(0, 1fr); } }
+@media screen and (max-height: 800px) {
+  .ef-column, .ef-panel { gap: 4px; }
+  .ef-screen .cap-control { height: 22px; }
+  .ef-screen .cap-field__label { min-height: 22px; }
+  .ef-data-grid { height: 80px; }
+  .ef-screen .cap-dialog__panel { padding: 6px; }
+}
