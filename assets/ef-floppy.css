@@ -49,3 +49,18 @@
 @media screen and (min-width: 751px) and (max-height: 600px) {
   .ef-screen .ef-data-grid { height: 55px; }
 }
+
+/* File data, compact fields, and a dedicated full-height profile drawing. */
+.cap-app__main > .cap-wizard.ef-screen { max-width: 1200px !important; }
+@media screen and (min-width: 751px) {
+  .ef-layout--three { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr) minmax(0, 1fr); gap: 10px; }
+  .ef-screen .ef-layout--three .cap-field { --cap-label-width: 145px; }
+  .ef-screen .ef-layout--three .ef-pair .cap-field { --cap-label-width: 28px; }
+  .ef-screen .ef-layout--three .cap-control { height: 22px; }
+  .ef-screen .ef-layout--three .cap-field__control { width: 100%; max-width: 140px; justify-self: end; }
+  .ef-layout--three .ef-column { min-height: 0; }
+  .ef-layout--three .ef-column:first-child > section { flex: 1; min-height: 0; }
+  .ef-layout--three .ef-data-grid { flex: 1; min-height: 55px; }
+  .ef-layout--three .ef-drawing-panel { padding: 3px; }
+  .ef-layout--three .ef-drawing-panel .ef-diagram { min-height: 0; }
+}
