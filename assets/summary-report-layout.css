@@ -1,0 +1,19 @@
+/* Preserve CAP's visual grouping without changing report values. */
+section[aria-labelledby="sr-op"] .sr-group-start { margin-top: 14px; }
+section[aria-labelledby="sr-comp"] .cap-table-wrap { border: 0; }
+.sr-components .sr-component-group::before {
+  content: "";
+  display: table-row;
+  height: 32px;
+}
+.sr-components tbody tr > * { background: var(--cap-color-surface, #fff); }
+section[aria-labelledby="sr-comp"] > p { margin-top: 18px; }
+
+/* Alternate whole component groups while preserving the blank separators. */
+.sr-components tbody:nth-of-type(odd) tr > * { background: #eaf1f9; }
+.sr-components tbody:nth-of-type(even) tr > * { background: #f7f9fc; }
+
+/* Keep each operating-condition set visually together, with blank group gaps. */
+section[aria-labelledby="sr-op"] .cap-readonly-list { gap: 0; }
+section[aria-labelledby="sr-op"] .sr-input-tone-a { background: #eaf1f9; }
+section[aria-labelledby="sr-op"] .sr-input-tone-b { background: #f7f9fc; }

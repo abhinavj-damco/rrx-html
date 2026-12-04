@@ -3,7 +3,7 @@
   const label = end === 'driven' ? 'Driven' : 'Driving';
   const mode = new URLSearchParams(location.search).get('mode') === 'modify' ? '&mode=modify' : '';
   const returnPage = `wizard-${end}-bore.html${mode ? '?mode=modify' : ''}`;
-  const popupPages = new Set(['bore-customer-bores.html', 'bore-options.html', 'bore-agma-metric.html', 'bore-metric-shaft.html']);
+  const popupPages = new Set(['bore-customer-bores.html', 'bore-options.html', 'bore-agma-metric.html', 'bore-metric-shaft.html', 'bore-metric-shaft-driving.html', 'bore-save-menu.html']);
 
   // Carry the originating end through chained dialogs and their return links.
   document.querySelectorAll('a[href]').forEach(link => {
@@ -26,7 +26,7 @@
   if (step) step.textContent = end === 'driven' ? 'Step 4 of 6' : 'Step 3 of 6';
   document.title = document.title.replace(/Driving Bore|Driven Bore/g, `${label} Bore`);
   const bothEnds = document.getElementById('bore-both');
-  if (bothEnds && end === 'driven') bothEnds.closest('label').hidden = true;
+  if (bothEnds && end === 'driven') bothEnds.closest('label').remove();
   if (end === 'driven') {
     document.querySelectorAll('.cap-wizard__footer a').forEach(link => {
       if (link.textContent.trim() === 'Back') link.setAttribute('href', 'wizard-driving-bore.html');

@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="dist/css/cap.css">
   <style>html, body { height: 100%; } .dash-scroll { height: 100%; overflow: auto; } .dash-scroll > .cap-app { min-width: 1180px; }</style>
 <link rel="stylesheet" href="assets/project-information.css">
+<link rel="stylesheet" href="assets/summary-report-layout.css">
 </head>
 <body>
 <div class="dash-scroll">
@@ -90,19 +91,19 @@
 <section class="cap-dialog__panel cap-stack" style="gap:10px" aria-labelledby="sr-op">
   <h3 class="cap-readonly-title cap-readonly-title--brand" id="sr-op">Operating conditions</h3>
     <dl class="cap-readonly-list cap-readonly-list--rows" style="--cap-label-width:210px">
-      <div class="cap-readonly"><dt>Size and Type</dt><dd>3004 RMS – 3004 RMS</dd></div>
-      <div class="cap-readonly"><dt>Operating Power (hp)</dt><dd>50</dd></div>
-      <div class="cap-readonly"><dt>Operating Speed (RPM)</dt><dd>500</dd></div>
-      <div class="cap-readonly"><dt>Operating Torque (in-lb)</dt><dd>6303</dd></div>
-      <div class="cap-readonly"><dt>Max. Cont. Power (hp)</dt><dd>0</dd></div>
-      <div class="cap-readonly"><dt>Max. Cont. Speed (RPM)</dt><dd>0</dd></div>
-      <div class="cap-readonly"><dt>Max. Cont. Torque (in-lb)</dt><dd>6303</dd></div>
-      <div class="cap-readonly"><dt>Minimum Speed (RPM)</dt><dd>0</dd></div>
-      <div class="cap-readonly"><dt>Maximum Speed (RPM)</dt><dd>0</dd></div>
-      <div class="cap-readonly"><dt>Trip Speed (RPM)</dt><dd>0</dd></div>
-      <div class="cap-readonly"><dt>Req. Axial Misalignment (in)</dt><dd>0.050</dd></div>
-      <div class="cap-readonly"><dt>Req. Angular Misalignment (deg)</dt><dd>0.200</dd></div>
-      <div class="cap-readonly"><dt>Min. Service Factor Required</dt><dd>1.50</dd></div>
+      <div class="cap-readonly sr-input-tone-a"><dt>Size and Type</dt><dd>3004 RMS – 3004 RMS</dd></div>
+      <div class="cap-readonly sr-group-start sr-input-tone-b"><dt>Operating Power (hp)</dt><dd>50</dd></div>
+      <div class="cap-readonly sr-input-tone-b"><dt>Operating Speed (RPM)</dt><dd>500</dd></div>
+      <div class="cap-readonly sr-input-tone-b"><dt>Operating Torque (in-lb)</dt><dd>6303</dd></div>
+      <div class="cap-readonly sr-group-start sr-input-tone-a"><dt>Max. Cont. Power (hp)</dt><dd>0</dd></div>
+      <div class="cap-readonly sr-input-tone-a"><dt>Max. Cont. Speed (RPM)</dt><dd>0</dd></div>
+      <div class="cap-readonly sr-input-tone-a"><dt>Max. Cont. Torque (in-lb)</dt><dd>6303</dd></div>
+      <div class="cap-readonly sr-group-start sr-input-tone-b"><dt>Minimum Speed (RPM)</dt><dd>0</dd></div>
+      <div class="cap-readonly sr-input-tone-b"><dt>Maximum Speed (RPM)</dt><dd>0</dd></div>
+      <div class="cap-readonly sr-input-tone-b"><dt>Trip Speed (RPM)</dt><dd>0</dd></div>
+      <div class="cap-readonly sr-group-start sr-input-tone-a"><dt>Req. Axial Misalignment (in)</dt><dd>0.050</dd></div>
+      <div class="cap-readonly sr-input-tone-a"><dt>Req. Angular Misalignment (deg)</dt><dd>0.200</dd></div>
+      <div class="cap-readonly sr-input-tone-a"><dt>Min. Service Factor Required</dt><dd>1.50</dd></div>
     </dl>
 </section>
 <section class="cap-dialog__panel cap-stack" style="gap:10px" aria-labelledby="sr-bore">
@@ -132,14 +133,14 @@
 <section class="cap-dialog__panel cap-stack" style="gap:10px" aria-labelledby="sr-comp">
   <h3 class="cap-readonly-title cap-readonly-title--brand" id="sr-comp">Component summary</h3>
     <div class="cap-table-wrap">
-      <table class="cap-table">
+      <table class="cap-table sr-components">
         <caption class="cap-table__caption cap-table__caption--hidden">Weight, inertia, stiffness and centre of gravity for each component</caption>
         <thead><tr><th scope="col">Component</th><th scope="col" class="cap-num">Weight (lb)</th><th scope="col" class="cap-num">WR² (lb-in²)</th><th scope="col" class="cap-num">Torsional K (in-lb/rad)</th><th scope="col" class="cap-num">Component CG* (in)</th><th scope="col" class="cap-num">Assembly CG** (in)</th></tr></thead>
-        <tbody>
+        <tbody aria-label="Driving end">
           <tr><th scope="row">Driving Hub</th><td class="cap-num">2.73</td><td class="cap-num">5.46</td><td class="cap-num">12.40E6</td><td class="cap-num">1.00</td><td class="cap-num">1.38</td></tr>
           <tr><th scope="row">Driving Sleeve</th><td class="cap-num">3.66</td><td class="cap-num">14.95</td><td class="cap-num">2.57E6</td><td class="cap-num">2.20</td><td class="cap-num">1.44</td></tr>
-          <tr><th scope="row">Spacer</th><td class="cap-num">8.00</td><td class="cap-num">17.64</td><td class="cap-num">1.24E6</td><td class="cap-num">10.09</td><td class="cap-num">—</td></tr>
-          <tr><th scope="row">Driven Sleeve</th><td class="cap-num">3.66</td><td class="cap-num">14.95</td><td class="cap-num">2.57E6</td><td class="cap-num">2.20</td><td class="cap-num">26.07</td></tr>
+          </tbody><tbody class="sr-component-group" aria-label="Floating section"><tr><th scope="row">Spacer</th><td class="cap-num">8.00</td><td class="cap-num">17.64</td><td class="cap-num">1.24E6</td><td class="cap-num">10.09</td><td class="cap-num">—</td></tr>
+          </tbody><tbody class="sr-component-group" aria-label="Driven end"><tr><th scope="row">Driven Sleeve</th><td class="cap-num">3.66</td><td class="cap-num">14.95</td><td class="cap-num">2.57E6</td><td class="cap-num">2.20</td><td class="cap-num">26.07</td></tr>
           <tr><th scope="row">Driven Hub</th><td class="cap-num">2.73</td><td class="cap-num">5.46</td><td class="cap-num">12.40E6</td><td class="cap-num">1.00</td><td class="cap-num">1.38</td></tr>
         </tbody>
       </table>

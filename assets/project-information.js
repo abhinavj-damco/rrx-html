@@ -1,12 +1,12 @@
 (() => {
   const fields = [
-    ['account', 'Customer Account No.', false], ['customer', 'Customer Name', true],
-    ['location', 'Location', true], ['project', 'Project Name', false],
+    ['customer', 'Customer Name', false],
+    ['location', 'Location', false], ['project', 'Project Name', false],
     ['order', 'Order Number', false], ['reference', 'Reference Number', false],
-    ['cp', "Kop-Flex’s CP No.", false], ['quote', 'Quote Number', true],
-    ['quantity', 'Order Quantity', true], ['driving', 'Driving Equipment', false],
+    ['cp', "Kop-Flex’s CP No.", false], ['quote', 'Quote Number', false],
+    ['quantity', 'Order Quantity', false], ['driving', 'Driving Equipment', false],
     ['driven', 'Driven Equipment', false], ['drawing', 'Assembly Dwg No.', false],
-    ['attention', 'Attention To', false], ['generator', 'Quote Generator', false]
+    ['generator', 'Quote Generator', false]
   ];
   const storageKey = 'cap-project-information';
   let saved = {};
