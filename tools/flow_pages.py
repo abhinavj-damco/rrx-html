@@ -41,14 +41,14 @@ def toolbar_live() -> str:
 
 
 def rail_design(current: str) -> str:
-    """Rail after Finish: modifications are available; Sleeve doesn't apply to this coupling."""
+    """Rail after Finish: modifications are available."""
     rows = []
     for m in ['Project'] + MODS:
         cur = ' aria-current="page"' if m == current else ''
         if m == 'Project':
             rows.append(f'    <li><a class="cap-rail__item" href="{DESIGN}"{cur}>Project</a></li>')
         elif m == 'Sleeve':
-            rows.append('    <li><button class="cap-rail__item" type="button" disabled title="Not used on this coupling">Sleeve</button></li>')
+            rows.append('    <li><button class="cap-rail__item" type="button">Sleeve</button></li>')
         elif m in MOD_PAGES:
             rows.append(f'    <li><a class="cap-rail__item" href="{MOD_PAGES[m]}"{cur}>{m}</a></li>')
         else:
@@ -407,7 +407,7 @@ def spacer() -> str:
 </fieldset>'''
     body = f'<div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:start">\n{geom}\n{calc}\n</div>\n{tuning}'
     return mod_screen('Spacer Information · HP Wizard', 'Spacer',
-                      panel('Spacer Information', body, link_btn('Close', primary=True), width=900))
+                      panel('Spacer Information', body, link_btn('Cancel') + link_btn('OK', primary=True), width=900))
 
 
 # ---------------------------------------------------------------- 3_12 Hardware Information

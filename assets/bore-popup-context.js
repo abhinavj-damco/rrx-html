@@ -22,8 +22,6 @@
   // The static popup pages include a wizard backdrop; keep its context consistent.
   const heading = document.getElementById('step-title');
   if (heading) heading.textContent = `${label} Bore`;
-  const step = document.querySelector('.cap-wizard__step');
-  if (step) step.textContent = end === 'driven' ? 'Step 4 of 6' : 'Step 3 of 6';
   document.title = document.title.replace(/Driving Bore|Driven Bore/g, `${label} Bore`);
   const bothEnds = document.getElementById('bore-both');
   if (bothEnds && end === 'driven') bothEnds.closest('label').remove();

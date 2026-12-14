@@ -115,7 +115,7 @@ def project_panel(collapsed=False, tone='', id_='project-toggle'):
 def rail(active=None, disabled=False, desc=None):
     items = ['Size', 'DBSE', 'Bore', 'Hub / Rigid', 'Adapter', 'Sleeve', 'Spacer', 'Disc Pack', 'Conn. Flange', 'Shroud', 'Hardware', 'GA Notes', 'BOM']
     lis = '\n'.join(
-        f'    <li><button class="cap-rail__item" type="button"{" aria-current=\"page\"" if i == active else ""}{" disabled" if disabled else ""}>{i}</button></li>'
+        f'    <li><button class="cap-rail__item" type="button"{" aria-current=\"page\"" if i == active else ""}{" disabled" if disabled and i != "Sleeve" else ""}>{i}</button></li>'
         for i in items
     )
     d = f'\n    <p class="cap-rail__desc">{desc}</p>' if desc else ''
@@ -436,7 +436,6 @@ def library() -> str:
         '''<section class="cap-wizard" aria-labelledby="wz-title">
   <header class="cap-wizard__header">
     <h2 class="cap-wizard__title" id="wz-title">Operating Conditions</h2>
-    <span class="cap-wizard__step">Step 1 of 6</span>
   </header>
   <div class="cap-wizard__body">
     <div class="cap-wizard__cols">

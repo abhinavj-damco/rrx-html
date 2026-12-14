@@ -1,0 +1,10 @@
+/* Keep O-ring end labels intact above their respective input columns. */
+dialog[aria-labelledby="bo-title"] section[aria-label="O-rings"] .cap-grid-form {
+  --cap-label-width: 65px !important;
+  column-gap: 8px;
+}
+dialog[aria-labelledby="bo-title"] label:has(> :is(#bo-o1, #bo-o2)) {
+  white-space: nowrap;
+  gap: 3px;
+  font-size: 11px;
+}

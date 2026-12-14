@@ -1,0 +1,15 @@
+/* Match CAP: labels and selected dropdown values start at the left. */
+dialog[aria-labelledby="cb-title"] label:is([for="cb-group"], [for="cb-shaft"]) {
+  justify-content: flex-start;
+  text-align: left;
+}
+#cb-group, #cb-shaft { text-align: left; text-align-last: left; }
+#cb-group option, #cb-shaft option { text-align: left; }
+/* Stretch labels across their field so text starts at the dropdown's left edge. */
+dialog[aria-labelledby="cb-title"] label:is([for="cb-group"], [for="cb-shaft"]) {
+  display: block;
+  width: 100%;
+  align-self: stretch;
+  justify-self: start;
+  margin-inline: 0;
+}

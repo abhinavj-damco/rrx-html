@@ -75,7 +75,6 @@
 <section class="cap-wizard cap-wizard--wide" aria-labelledby="step-title">
   <header class="cap-wizard__header">
     <h1 class="cap-wizard__title" id="step-title">Driving Bore</h1>
-    <span class="cap-wizard__step">Step 3 of 6</span>
   </header>
   <div class="cap-wizard__body">
 <div style="display:grid;grid-template-columns:320px minmax(0,1fr);gap:8px;align-items:start">
@@ -84,7 +83,7 @@
   <legend class="cap-group__title">Bore Type</legend>
   <div class="cap-group__body">
 <div class="cap-radio-group cap-radio-group--inline" style="column-gap:14px;flex-wrap:nowrap;white-space:nowrap">
-  <label class="cap-check"><input class="cap-radio__input" type="radio" name="bore-type" value="straight"> Straight</label>
+  <label class="cap-check"><input class="cap-radio__input" type="radio" name="bore-type" value="straight" checked> Straight</label>
   <label class="cap-check"><input class="cap-radio__input" type="radio" name="bore-type" value="tapered-keyed"> Tapered Keyed</label>
   <label class="cap-check"><input class="cap-radio__input" type="radio" name="bore-type" value="hydraulic"> Hydraulic</label>
 </div>
@@ -98,45 +97,45 @@
 <div class="cap-field" style="--cap-label-width:150px">
   <label class="cap-field__label" for="bore-shaft">Shaft Diameter (in)</label>
   <div class="cap-field__control cap-field__control--row">
-    <div class="cap-control cap-w-short"><input class="cap-control__input" id="bore-shaft" value="0.00" inputmode="decimal"></div>
+    <div class="cap-control cap-w-short"><input class="cap-control__input" id="bore-shaft" value="0.00" inputmode="decimal" data-precision="4"></div>
     <label class="cap-check"><input class="cap-radio__input" type="radio" name="bore-hold" value="bore-shaft"><span class="cap-sr-only">Hold Shaft Diameter (in)</span></label>
   </div>
 </div>
 <div class="cap-field" style="--cap-label-width:150px">
   <label class="cap-field__label" for="bore-large">Large Bore Dia. (in)</label>
   <div class="cap-field__control cap-field__control--row">
-    <div class="cap-control cap-w-short"><input class="cap-control__input" id="bore-large" value="0.00" inputmode="decimal"></div>
+    <div class="cap-control cap-w-short"><input class="cap-control__input" id="bore-large" value="0.00" inputmode="decimal" data-precision="4"></div>
     <label class="cap-check"><input class="cap-radio__input" type="radio" name="bore-hold" value="bore-large"><span class="cap-sr-only">Hold Large Bore Dia. (in)</span></label>
   </div>
 </div>
 <div class="cap-field" style="--cap-label-width:150px">
   <label class="cap-field__label" for="bore-small">Small Bore Dia. (in)</label>
   <div class="cap-field__control">
-    <div class="cap-control cap-w-short"><input class="cap-control__input" id="bore-small" value="0.00" inputmode="decimal"></div>
+    <div class="cap-control cap-w-short"><input class="cap-control__input" id="bore-small" value="0.00" inputmode="decimal" data-precision="4"></div>
   </div>
 </div>
 <div class="cap-field" style="--cap-label-width:150px">
   <label class="cap-field__label" for="bore-taper">Bore Taper (in/ft)</label>
   <div class="cap-field__control">
-    <div class="cap-control cap-w-short"><input class="cap-control__input" id="bore-taper" value="0.00" inputmode="decimal"></div>
+    <div class="cap-control cap-w-short"><input class="cap-control__input" id="bore-taper" value="0.00" inputmode="decimal" data-precision="4"></div>
   </div>
 </div>
 <div class="cap-field" style="--cap-label-width:150px">
   <label class="cap-field__label" for="bore-length">Bore Length (in)</label>
   <div class="cap-field__control">
-    <div class="cap-control cap-w-short"><input class="cap-control__input" id="bore-length" value="0.00" inputmode="decimal"></div>
+    <div class="cap-control cap-w-short"><input class="cap-control__input" id="bore-length" value="0.00" inputmode="decimal" data-precision="3"></div>
   </div>
 </div>
 <div class="cap-field" style="--cap-label-width:150px">
   <label class="cap-field__label" for="bore-nut-w">Nut Width (in)</label>
   <div class="cap-field__control">
-    <div class="cap-control cap-w-short"><input class="cap-control__input" id="bore-nut-w" value="0.00" inputmode="decimal"></div>
+    <div class="cap-control cap-w-short"><input class="cap-control__input" id="bore-nut-w" value="0.00" inputmode="decimal" data-precision="3"></div>
   </div>
 </div>
 <div class="cap-field" style="--cap-label-width:150px">
   <label class="cap-field__label" for="bore-nut-d">Nut Diameter (in)</label>
   <div class="cap-field__control">
-    <div class="cap-control cap-w-short"><input class="cap-control__input" id="bore-nut-d" value="0.00" inputmode="decimal"></div>
+    <div class="cap-control cap-w-short"><input class="cap-control__input" id="bore-nut-d" value="0.00" inputmode="decimal" data-precision="3"></div>
   </div>
 </div>
   </div>
@@ -145,13 +144,13 @@
 <div class="cap-field" style="--cap-label-width:150px">
   <label class="cap-field__label" for="bore-interference">Interference Rate</label>
   <div class="cap-field__control">
-    <div class="cap-control cap-w-short"><input class="cap-control__input" id="bore-interference" value="0.00" inputmode="decimal"></div>
+    <div class="cap-control cap-w-short"><input class="cap-control__input" id="bore-interference" value="0.00" inputmode="decimal" data-precision="4"></div>
   </div>
 </div>
 <div class="cap-field" style="--cap-label-width:150px">
   <label class="cap-field__label" for="bore-tolerance">Bore Tolerance (in)</label>
   <div class="cap-field__control">
-    <div class="cap-control cap-w-short"><input class="cap-control__input" id="bore-tolerance" value="0.00" inputmode="decimal"></div>
+    <div class="cap-control cap-w-short"><input class="cap-control__input" id="bore-tolerance" value="0.00" inputmode="decimal" data-precision="4"></div>
   </div>
 </div>
 </div>
@@ -159,15 +158,15 @@
 <div class="cap-stack">
 <div class="cap-subpanel">
   <div class="cap-row" style="justify-content:space-between">
-    <label class="cap-check"><input class="cap-check__input" type="checkbox" id="bore-keyed" checked> Keyed Shaft?</label>
+    <label class="cap-check"><input class="cap-check__input" type="checkbox" id="bore-keyed"> Keyed Shaft?</label>
     <div class="cap-field" style="--cap-label-width:100px">
   <label class="cap-field__label" for="bore-keys">Number of Keys</label>
   <div class="cap-field__control">
-    <div class="cap-control cap-w-short"><input class="cap-control__input" id="bore-keys" value="0" inputmode="decimal"></div>
+    <div class="cap-control cap-w-short"><input class="cap-control__input" id="bore-keys" value="0" inputmode="decimal" data-keyed-field disabled data-precision="0"></div>
   </div>
 </div>
   </div>
-  <label class="cap-check"><input class="cap-check__input" type="checkbox" id="bore-parallel"> Parallel to Bore?</label>
+  <label class="cap-check"><input class="cap-check__input" type="checkbox" id="bore-parallel" data-keyed-field disabled> Parallel to Bore?</label>
   <div class="cap-field" style="--cap-label-width:160px" aria-hidden="true"><span></span>
     <div class="cap-field__control bore-tolerance-headings"><span class="cap-col-head">Nominal</span><span class="cap-col-head">Tolerances + / −</span></div>
   </div>
@@ -176,35 +175,35 @@
   <label class="cap-field__label" for="bore-key-width">Width (in)</label>
   <div class="cap-field__control">
     <div class="cap-tolerance">
-      <div class="cap-control cap-w-tol"><input class="cap-control__input" id="bore-key-width" value="0.000" inputmode="decimal"></div>
+      <div class="cap-control cap-w-tol"><input class="cap-control__input" id="bore-key-width" value="0.000" inputmode="decimal" data-keyed-field disabled data-precision="4"></div>
       <span class="cap-tolerance__sign" aria-hidden="true">+</span>
-      <div class="cap-control cap-w-tol"><input class="cap-control__input" aria-label="Width (in) plus tolerance" value="0.000" inputmode="decimal"></div>
+      <div class="cap-control cap-w-tol"><input class="cap-control__input" aria-label="Width (in) plus tolerance" value="0.000" inputmode="decimal" data-keyed-field disabled data-precision="4"></div>
       <span class="cap-tolerance__sign" aria-hidden="true">/ −</span>
-      <div class="cap-control cap-w-tol"><input class="cap-control__input" aria-label="Width (in) minus tolerance" value="0.000" inputmode="decimal"></div>
+      <div class="cap-control cap-w-tol"><input class="cap-control__input" aria-label="Width (in) minus tolerance" value="0.000" inputmode="decimal" data-keyed-field disabled data-precision="4"></div>
     </div>
   </div>
 </div>
 <div class="cap-field" style="--cap-label-width:160px">
   <label class="cap-field__label" for="bore-side-depth">Side Depth (in)</label>
   <div class="cap-field__control">
-    <div class="cap-control cap-w-tol"><input class="cap-control__input" id="bore-side-depth" value="-1.744" inputmode="decimal"></div>
+    <div class="cap-control cap-w-tol"><input class="cap-control__input" id="bore-side-depth" value="-1.744" inputmode="decimal" data-keyed-field disabled data-precision="3"></div>
   </div>
 </div>
 <div class="cap-field" style="--cap-label-width:160px">
   <label class="cap-field__label" for="bore-theo-depth">Theoretical Depth (in)</label>
   <div class="cap-field__control">
-    <div class="cap-control cap-w-tol"><input class="cap-control__input" id="bore-theo-depth" value="-1.744" inputmode="decimal"></div>
+    <div class="cap-control cap-w-tol"><input class="cap-control__input" id="bore-theo-depth" value="-1.744" inputmode="decimal" data-keyed-field disabled data-precision="3"></div>
   </div>
 </div>
 <div class="cap-field" style="--cap-label-width:160px">
   <label class="cap-field__label" for="bore-btm-key">Btm Bore to Top of Key (in)</label>
   <div class="cap-field__control">
     <div class="cap-tolerance">
-      <div class="cap-control cap-w-tol"><input class="cap-control__input" id="bore-btm-key" value="0.000" inputmode="decimal"></div>
+      <div class="cap-control cap-w-tol"><input class="cap-control__input" id="bore-btm-key" value="0.000" inputmode="decimal" data-keyed-field disabled data-precision="3"></div>
       <span class="cap-tolerance__sign" aria-hidden="true">+</span>
-      <div class="cap-control cap-w-tol"><input class="cap-control__input" aria-label="Btm Bore to Top of Key (in) plus tolerance" value="0.000" inputmode="decimal"></div>
+      <div class="cap-control cap-w-tol"><input class="cap-control__input" aria-label="Btm Bore to Top of Key (in) plus tolerance" value="0.000" inputmode="decimal" data-keyed-field disabled data-precision="3"></div>
       <span class="cap-tolerance__sign" aria-hidden="true">/ −</span>
-      <div class="cap-control cap-w-tol"><input class="cap-control__input" aria-label="Btm Bore to Top of Key (in) minus tolerance" value="0.000" inputmode="decimal"></div>
+      <div class="cap-control cap-w-tol"><input class="cap-control__input" aria-label="Btm Bore to Top of Key (in) minus tolerance" value="0.000" inputmode="decimal" data-keyed-field disabled data-precision="3"></div>
     </div>
   </div>
 </div>
@@ -212,16 +211,16 @@
   <label class="cap-field__label" for="bore-radius">Radius (in)</label>
   <div class="cap-field__control">
     <div class="cap-tolerance">
-      <div class="cap-control cap-w-tol"><input class="cap-control__input" id="bore-radius" value="0.000" inputmode="decimal"></div>
+      <div class="cap-control cap-w-tol"><input class="cap-control__input" id="bore-radius" value="0.000" inputmode="decimal" data-keyed-field disabled data-precision="3"></div>
       <span class="cap-tolerance__sign" aria-hidden="true">+</span>
-      <div class="cap-control cap-w-tol"><input class="cap-control__input" aria-label="Radius (in) plus tolerance" value="0.000" inputmode="decimal"></div>
+      <div class="cap-control cap-w-tol"><input class="cap-control__input" aria-label="Radius (in) plus tolerance" value="0.000" inputmode="decimal" data-keyed-field disabled data-precision="3"></div>
       <span class="cap-tolerance__sign" aria-hidden="true">/ −</span>
-      <div class="cap-control cap-w-tol"><input class="cap-control__input" aria-label="Radius (in) minus tolerance" value="0.000" inputmode="decimal"></div>
+      <div class="cap-control cap-w-tol"><input class="cap-control__input" aria-label="Radius (in) minus tolerance" value="0.000" inputmode="decimal" data-keyed-field disabled data-precision="3"></div>
     </div>
   </div>
 </div>
 </div>
-  <label class="cap-check"><input class="cap-check__input" type="checkbox" id="bore-balanced" checked> Keyway Depth Tolerance – Balanced Precision Class</label>
+  <label class="cap-check"><input class="cap-check__input" type="checkbox" id="bore-balanced" checked data-keyed-field disabled> Keyway Depth Tolerance Balanced Precision Class</label>
 </div>
 <div class="cap-row" style="gap:8px">
   <a class="cap-btn cap-btn--secondary cap-btn--sm" href="bore-customer-bores.html" aria-haspopup="dialog">Cust. Bores</a>
@@ -235,7 +234,7 @@
 <div class="cap-field" style="--cap-label-width:110px">
   <label class="cap-field__label" for="bore-hub-protrusion">Hub Protrusion (in)</label>
   <div class="cap-field__control">
-    <div class="cap-control cap-w-short"><input class="cap-control__input" id="bore-hub-protrusion" inputmode="decimal" placeholder="Enter value"></div>
+    <div class="cap-control cap-w-short"><input class="cap-control__input" id="bore-hub-protrusion" inputmode="decimal" placeholder="Enter value" data-precision="4"></div>
   </div>
 </div>
 </div>
@@ -266,7 +265,7 @@
     <li><button class="cap-rail__item" type="button" disabled>Bore</button></li>
     <li><button class="cap-rail__item" type="button" disabled>Hub / Rigid</button></li>
     <li><button class="cap-rail__item" type="button" disabled>Adapter</button></li>
-    <li><button class="cap-rail__item" type="button" disabled>Sleeve</button></li>
+    <li><button class="cap-rail__item" type="button">Sleeve</button></li>
     <li><button class="cap-rail__item" type="button" disabled>Spacer</button></li>
     <li><button class="cap-rail__item" type="button" disabled>Disc Pack</button></li>
     <li><button class="cap-rail__item" type="button" disabled>Conn. Flange</button></li>
@@ -285,5 +284,8 @@
 </div>
 <script src="assets/project-information.js"></script>
 <script src="assets/bore-popup-context.js"></script>
+<script src="assets/dropdown-dismiss.js"></script>
+<script src="assets/numeric-precision.js"></script>
+<script src="assets/bore-keyed-state.js"></script>
 </body>
 </html>

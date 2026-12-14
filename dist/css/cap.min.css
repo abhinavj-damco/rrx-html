@@ -52,3 +52,12 @@
   width: calc((100% - 50px) / 3);
   min-width: 0;
 }
+
+/* Keep the complete Hub Protrusion label beside its input on every bore view. */
+.cap-field:has(#bore-hub-protrusion) {
+  grid-template-columns: max-content minmax(0, 95px);
+  align-items: center;
+  column-gap: 8px;
+}
+.cap-field:has(#bore-hub-protrusion) > .cap-field__label { white-space: nowrap; }
+.cap-field:has(#bore-hub-protrusion) .cap-control { width: 100%; min-width: 0; }

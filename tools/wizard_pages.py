@@ -27,7 +27,7 @@ FINISH_PAGE = 'design-ready.html'
 def rail_project() -> str:
     """Right rail while the wizard runs: Project is current, modifications wait for a finished design."""
     items = ['    <li><button class="cap-rail__item" type="button" aria-current="page">Project</button></li>']
-    items += [f'    <li><button class="cap-rail__item" type="button" disabled>{m}</button></li>' for m in MODS]
+    items += [f'    <li><button class="cap-rail__item" type="button"{chr(32) + "disabled" if m != "Sleeve" else ""}>{m}</button></li>' for m in MODS]
     return '<nav class="cap-rail" aria-label="Modifications">\n  <ul>\n' + '\n'.join(items) + '\n  </ul>\n</nav>'
 
 
@@ -77,7 +77,6 @@ def wizard(step: int, body: str, wide=False, save_menu=False, back_href=None) ->
     return f'''<section class="cap-wizard{" cap-wizard--wide" if wide else ""}" aria-labelledby="step-title">
   <header class="cap-wizard__header">
     <h1 class="cap-wizard__title" id="step-title">{title}</h1>
-    <span class="cap-wizard__step">Step {number} of {STEP_COUNT}</span>
   </header>
   <div class="cap-wizard__body">
 {body}
