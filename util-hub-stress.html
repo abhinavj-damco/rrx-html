@@ -12,6 +12,7 @@
 <link rel="stylesheet" href="assets/bolt-stress-actions.css">
 <link rel="stylesheet" href="assets/hub-stress-layout.css">
 <link rel="stylesheet" href="assets/calculator-width.css">
+<link rel="stylesheet" href="assets/hub-sections.css">
 </head>
 <body>
 <div class="dash-scroll">
@@ -126,7 +127,7 @@
 <div class="cap-field" style="--cap-label-width:190px">
   <label class="cap-field__label" for="hs-sections">Number of Hub Sections</label>
   <div class="cap-field__control">
-    <div class="cap-control "><input class="cap-control__input" id="hs-sections" value="1" inputmode="decimal"></div>
+    <div class="cap-control "><input class="cap-control__input" id="hs-sections" type="number" min="1" max="6" step="1" value="1" inputmode="numeric"></div>
   </div>
 </div>
 <div class="cap-field" style="--cap-label-width:190px">
@@ -182,7 +183,7 @@
 </div>
 </section><section class="cap-dialog__panel cap-stack" style="gap:8px" aria-labelledby="hs-sec">
   <h2 class="cap-readonly-title cap-readonly-title--brand" id="hs-sec">Hub sections</h2>
-<div style="display:grid;grid-template-columns:140px 1fr 1fr;gap:6px 8px;align-items:center"><span></span><span class="cap-col-head" id="hs-col-od" style="text-align:right">O.D. (in)</span><span class="cap-col-head" id="hs-col-len" style="text-align:right">Length (in)</span><span class="cap-text-label" id="hs-sec1">Hub Section 1</span><div class="cap-control"><input class="cap-control__input" inputmode="decimal" value="6.980" aria-labelledby="hs-sec1 hs-col-od"></div><div class="cap-control"><input class="cap-control__input" inputmode="decimal" value="4.502" aria-labelledby="hs-sec1 hs-col-len"></div><span class="cap-text-label" style="color:var(--cap-color-ink-disabled)" id="hs-sec2">Hub Section 2</span><div class="cap-control"><input class="cap-control__input" inputmode="decimal" value="0.000" aria-labelledby="hs-sec2 hs-col-od" disabled></div><div class="cap-control"><input class="cap-control__input" inputmode="decimal" value="0.000" aria-labelledby="hs-sec2 hs-col-len" disabled></div><span class="cap-text-label" style="color:var(--cap-color-ink-disabled)" id="hs-sec3">Hub Section 3</span><div class="cap-control"><input class="cap-control__input" inputmode="decimal" value="0.000" aria-labelledby="hs-sec3 hs-col-od" disabled></div><div class="cap-control"><input class="cap-control__input" inputmode="decimal" value="0.000" aria-labelledby="hs-sec3 hs-col-len" disabled></div></div><p class="cap-text-caption cap-muted">Sections 2 and 3 open when Number of Hub Sections is 2 or 3.</p>
+<div class="hs-sections-scroll" tabindex="0" role="region" aria-label="Hub sections 1 to 6"><div class="hs-sections-grid" style="display:grid;grid-template-columns:140px 1fr 1fr;gap:6px 8px;align-items:center"><span></span><span class="cap-col-head" id="hs-col-od" style="text-align:right">O.D. (in)</span><span class="cap-col-head" id="hs-col-len" style="text-align:right">Length (in)</span><span class="cap-text-label" id="hs-sec1">Hub Section 1</span><div class="cap-control"><input class="cap-control__input" inputmode="decimal" value="6.980" aria-labelledby="hs-sec1 hs-col-od"></div><div class="cap-control"><input class="cap-control__input" inputmode="decimal" value="4.502" aria-labelledby="hs-sec1 hs-col-len"></div><span class="cap-text-label" style="color:var(--cap-color-ink-disabled)" id="hs-sec2">Hub Section 2</span><div class="cap-control"><input class="cap-control__input" inputmode="decimal" value="0.000" aria-labelledby="hs-sec2 hs-col-od" disabled></div><div class="cap-control"><input class="cap-control__input" inputmode="decimal" value="0.000" aria-labelledby="hs-sec2 hs-col-len" disabled></div><span class="cap-text-label" style="color:var(--cap-color-ink-disabled)" id="hs-sec3">Hub Section 3</span><div class="cap-control"><input class="cap-control__input" inputmode="decimal" value="0.000" aria-labelledby="hs-sec3 hs-col-od" disabled></div><div class="cap-control"><input class="cap-control__input" inputmode="decimal" value="0.000" aria-labelledby="hs-sec3 hs-col-len" disabled></div><span class="cap-text-label" id="hs-sec4">Hub Section 4</span><div class="cap-control"><input class="cap-control__input" id="hs-section-4-od" inputmode="decimal" value="0.000" aria-labelledby="hs-sec4 hs-col-od" disabled></div><div class="cap-control"><input class="cap-control__input" id="hs-section-4-length" inputmode="decimal" value="0.000" aria-labelledby="hs-sec4 hs-col-len" disabled></div><span class="cap-text-label" id="hs-sec5">Hub Section 5</span><div class="cap-control"><input class="cap-control__input" id="hs-section-5-od" inputmode="decimal" value="0.000" aria-labelledby="hs-sec5 hs-col-od" disabled></div><div class="cap-control"><input class="cap-control__input" id="hs-section-5-length" inputmode="decimal" value="0.000" aria-labelledby="hs-sec5 hs-col-len" disabled></div><span class="cap-text-label" id="hs-sec6">Hub Section 6</span><div class="cap-control"><input class="cap-control__input" id="hs-section-6-od" inputmode="decimal" value="0.000" aria-labelledby="hs-sec6 hs-col-od" disabled></div><div class="cap-control"><input class="cap-control__input" id="hs-section-6-length" inputmode="decimal" value="0.000" aria-labelledby="hs-sec6 hs-col-len" disabled></div></div></div><p class="cap-text-caption cap-muted">Enter 1–6 in Number of Hub Sections to enable the required rows.</p>
 </section><section class="cap-dialog__panel cap-stack" style="gap:8px" aria-labelledby="hs-comment-t">
   <h2 class="cap-readonly-title cap-readonly-title--brand" id="hs-comment-t">Comment</h2>
 <div class="cap-field" style="--cap-label-width:0px;grid-template-columns:0 1fr;align-items:start"><label class="cap-field__label" for="hs-comment" style="align-self:start;padding-top:6px"><span class="cap-sr-only">Comment</span></label><div class="cap-field__control"><div class="cap-control" style="height:auto"><textarea class="cap-control__input" id="hs-comment" rows="4" placeholder="Up to 4 lines" style="padding:6px 8px;resize:vertical;font:inherit"></textarea></div></div></div>
@@ -245,6 +246,7 @@
 </div>
 </div>
 <script src="assets/project-information.js"></script>
+<script src="assets/hub-sections.js"></script>
 <script src="assets/hub-stress-actions.js"></script>
 <script src="assets/dropdown-dismiss.js"></script>
 </body>

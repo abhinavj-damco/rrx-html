@@ -11,6 +11,7 @@
       if (field.type === 'checkbox' || field.type === 'radio') field.checked = value;
       else field.value = value;
     });
+    document.getElementById('hs-sections').dispatchEvent(new Event('change'));
   }
   function save(as) {
     let name = filename;
@@ -31,6 +32,9 @@
     try {
       const data = JSON.parse(await file.text());
       if (data.format !== 'cap-hub-stress' || data.version !== 1 || !data.fields) throw Error();
+      for (const field of fields.filter(field => /^hs-section-[456]-/.test(field.id))) {
+        if (!(field.id in data.fields)) data.fields[field.id] = defaults[field.id];
+      }
       if (!fields.every((field, i) => typeof data.fields[key(field, i)] === typeof defaults[key(field, i)] && (field.tagName !== 'SELECT' || [...field.options].some(option => option.value === data.fields[key(field, i)])))) throw Error();
       apply(data.fields); filename = file.name;
     } catch (_) { window.alert('Please choose a Hub Stress JSON file saved from this screen.'); }

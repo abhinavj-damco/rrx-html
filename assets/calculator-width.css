@@ -372,3 +372,22 @@
   .calc-bolt-stress .cap-wizard__footer { padding-block: 4px; }
   .calc-bolt-stress .calc-column { gap: 4px; }
 }
+
+/* Align Tube Stress labels with their controls and reserve room for real results. */
+.calc-tube-stress .cap-field { align-items:center!important; }
+.calc-tube-stress .cap-field__label { align-self:center!important; padding-block:0!important; display:flex; align-items:center; }
+.calc-tube-stress .cap-field__control { min-width:0; align-self:center; }
+.calc-tube-stress :is(section[aria-labelledby="ts-results"], section[aria-labelledby="ts2-results"]) { padding-inline:12px!important; }
+.calc-tube-stress :is(section[aria-labelledby="ts-results"], section[aria-labelledby="ts2-results"]) .cap-readonly {
+  grid-template-columns:minmax(0,1fr) minmax(65px,max-content); column-gap:8px; padding-right:8px; align-items:center;
+}
+.calc-tube-stress :is(section[aria-labelledby="ts-results"], section[aria-labelledby="ts2-results"]) .cap-readonly dd { min-width:65px; justify-content:flex-start; overflow-wrap:anywhere; }
+
+/* Reserve a single line for the longer Tube Stress labels. */
+.calc-tube-stress .tube-project-fields .cap-field:has(#ts-size),
+.calc-tube-stress .tube-project-fields .cap-field:has(#ts-quote) { --cap-label-width:124px!important; }
+.calc-tube-stress label[for="ts-size"],
+.calc-tube-stress label[for="ts-density"],
+.calc-tube-stress label[for="ts2-density"] { white-space:nowrap; font-size:12px; }
+.calc-tube-stress .tube-inputs section:has(#ts-density) .cap-field,
+.calc-tube-stress .tube-inputs section:has(#ts2-density) .cap-field { --cap-label-width:132px!important; }

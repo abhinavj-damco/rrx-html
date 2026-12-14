@@ -17,3 +17,25 @@ section[aria-labelledby="sr-comp"] > p { margin-top: 18px; }
 section[aria-labelledby="sr-op"] .cap-readonly-list { gap: 0; }
 section[aria-labelledby="sr-op"] .sr-input-tone-a { background: #eaf1f9; }
 section[aria-labelledby="sr-op"] .sr-input-tone-b { background: #f7f9fc; }
+
+/* Inset report text from table borders and shaded group edges. */
+.cap-wizard:has(#sr-tab-input) .cap-table th,
+.cap-wizard:has(#sr-tab-input) .cap-table td { padding:8px 14px; }
+.cap-wizard:has(#sr-tab-input) .cap-readonly { padding:5px 12px; }
+
+/* Compact report chrome while retaining inset text and group separators. */
+.cap-wizard:has(#sr-tab-input) .cap-wizard__header { padding:8px 12px; }
+.cap-wizard:has(#sr-tab-input) .cap-wizard__body { padding:6px 8px; }
+.cap-wizard:has(#sr-tab-input) .cap-wizard__footer { padding:7px 12px; }
+.cap-wizard:has(#sr-tab-input) .cap-wizard__footer .cap-btn { min-height:32px; height:32px; padding:4px 12px; }
+.cap-wizard:has(#sr-tab-input) .cap-tabs__tab { padding:6px 12px; min-height:32px; font-size:13px; }
+.cap-wizard:has(#sr-tab-input) .cap-tabs__panel { padding:6px 0 0; }
+.cap-wizard:has(#sr-tab-input) .cap-dialog__panel { padding:6px 8px; min-width:0; }
+.cap-wizard:has(#sr-tab-input) .cap-stack { gap:5px!important; }
+.cap-wizard:has(#sr-tab-input) .cap-readonly-title { font-size:14px; line-height:18px; margin-bottom:2px; }
+.cap-wizard:has(#sr-tab-input) .cap-table th,
+.cap-wizard:has(#sr-tab-input) .cap-table td { padding:5px 14px; font-size:12px; line-height:16px; }
+.cap-wizard:has(#sr-tab-input) .cap-readonly { padding:4px 12px; gap:8px; }
+.cap-wizard:has(#sr-tab-input) .cap-readonly dt,
+.cap-wizard:has(#sr-tab-input) .cap-readonly dd { font-size:12px; line-height:16px; }
+.cap-wizard:has(#sr-tab-input) .cap-text-caption { font-size:11px; line-height:15px; }

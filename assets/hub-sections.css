@@ -1,0 +1,5 @@
+ .hs-calculator .hs-sections-scroll { height:114px; flex:none; overflow:auto; scrollbar-gutter:stable; }
+.hs-calculator .hs-sections-grid { grid-template-columns:minmax(90px,1fr) minmax(0,1fr) minmax(0,1fr)!important; gap:4px 6px!important; }
+.hs-calculator .hs-sections-grid > .cap-col-head { position:sticky; top:0; z-index:1; background:var(--cap-color-surface,#fff); }
+.hs-calculator .hs-sections-grid > .cap-text-label { font-size:12px; }
+.hs-calculator .hs-sections-grid > .is-disabled { color:var(--cap-color-ink-disabled); }

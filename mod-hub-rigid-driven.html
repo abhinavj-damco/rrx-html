@@ -186,23 +186,23 @@
       <legend class="cap-sr-only">Puller holes</legend>
       <div class="cap-row" style="gap:20px">
         <label class="cap-check"><input class="cap-check__input" type="checkbox" id="hr-puller"> Puller Holes</label>
-        <label class="cap-check"><input class="cap-check__input" type="checkbox" id="hr-fine"> Fine List</label>
+        <label class="cap-check"><input class="cap-check__input" type="checkbox" id="hr-fine" disabled> Fine List</label>
       </div>
       <div class="cap-field" style="--cap-label-width:90px">
         <label class="cap-field__label" for="hr-threads">Threads</label>
-        <div class="cap-field__control"><div class="cap-control cap-control--select"><select class="cap-control__input" id="hr-threads"><option value="" selected disabled>Select</option><option>#10-24</option><option>1/4-20</option><option>5/16-18</option></select></div></div>
+        <div class="cap-field__control"><div class="cap-control cap-control--select"><select class="cap-control__input" id="hr-threads" disabled><option value="" selected disabled>Select</option><option>#10-24</option><option>1/4-20</option><option>5/16-18</option></select></div></div>
       </div>
 <div class="cap-field" style="--cap-label-width:90px">
   <label class="cap-field__label" for="hr-ph-dia">Diameter (in)</label>
   <div class="cap-field__control">
-    <div class="cap-control "><input class="cap-control__input" id="hr-ph-dia" value="0.000" inputmode="decimal"></div>
+    <div class="cap-control "><input class="cap-control__input" id="hr-ph-dia" value="0.000" inputmode="decimal" disabled></div>
   </div>
 </div>
       <div class="cap-field" style="--cap-label-width:90px">
-        <span class="cap-field__label" style="justify-content:flex-start"><button class="cap-icon-btn" type="button" aria-label="Look up puller hole size">
+        <span class="cap-field__label" style="justify-content:flex-start"><button class="cap-icon-btn" type="button" id="hr-puller-info" aria-label="Show Puller Hole Evaluation" aria-haspopup="dialog" aria-controls="hr-puller-dialog">
           <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="9" cy="9" r="5.5" stroke="currentColor" stroke-width="1.6"/><path d="M13 13l4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
           <label for="hr-ph-num" style="margin-left:auto">Number</label></span>
-        <div class="cap-field__control"><div class="cap-control"><input class="cap-control__input" id="hr-ph-num" inputmode="numeric" value="0"></div></div>
+        <div class="cap-field__control"><div class="cap-control"><input class="cap-control__input" id="hr-ph-num" inputmode="numeric" value="0" disabled></div></div>
       </div>
     </fieldset>
   </div>
@@ -255,5 +255,15 @@
 </div>
 <script src="assets/project-information.js"></script>
 <script src="assets/dropdown-dismiss.js"></script>
+<dialog class="cap-dialog cap-dialog--sm" id="hr-puller-dialog" aria-labelledby="hr-puller-title">
+<header class="cap-dialog__header"><h2 class="cap-dialog__title" id="hr-puller-title">Puller Hole Evaluation</h2></header>
+<div class="cap-dialog__body"><dl class="cap-readonly-list cap-readonly-list--rows">
+<div class="cap-readonly"><dt>Pressure Between Hub and Shaft</dt><dd>4662</dd></div>
+<div class="cap-readonly"><dt>Force Required to Remove Hub</dt><dd>125227</dd></div>
+<div class="cap-readonly"><dt>Quantity of Bolts Required</dt><dd>8</dd></div>
+</dl></div>
+<footer class="cap-dialog__footer"><form method="dialog" class="cap-dialog__footer-end"><button class="cap-btn">Close</button></form></footer>
+</dialog>
+<script src="assets/hub-puller.js"></script>
 </body>
 </html>
