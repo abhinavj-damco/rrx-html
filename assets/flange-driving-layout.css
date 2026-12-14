@@ -1,0 +1,32 @@
+/* Driving and Driven Flange: keep parameters visible, with scrolling inside detail grids. */
+.cap-wizard:has(#fc-geom) { --cap-size-control:24px; }
+.cap-wizard:has(#fc-geom) .cap-wizard__body { padding:6px 8px; }
+.cap-wizard:has(#fc-geom) .cap-wizard__header { padding:8px 12px; }
+.cap-wizard:has(#fc-geom) .cap-wizard__footer { padding:7px 12px; }
+.cap-wizard:has(#fc-geom) .cap-btn { min-height:30px; height:30px; padding:4px 10px; }
+.fc-cols .cap-stack { gap:5px!important; }
+.fc-cols .cap-dialog__panel { padding:6px 8px; }
+.fc-cols nav.cap-dialog__panel { padding:5px 8px!important; }
+.fc-cols .cap-control { height:24px; min-height:24px; }
+.fc-cols .cap-control__input { height:22px; min-height:0; padding-block:1px; }
+.fc-cols .cap-field__label { min-height:24px; font-size:13px; line-height:16px; }
+.fc-cols .cap-readonly-title { margin-bottom:4px!important; font-size:14px; line-height:18px; }
+.fc-cols .cap-readonly-list { gap:1px; }
+.fc-cols .cap-readonly dt, .fc-cols .cap-readonly dd { font-size:13px; line-height:17px; }
+.fc-cols .cap-radio__input { width:18px; height:18px; }
+.fc-cols .cap-radio-grid { gap:4px!important; }
+.fc-cols .cap-check { font-size:13px; line-height:18px; }
+.fc-cols .fc-detail-grid { height:116px; }
+.fc-cols .fc-detail-grid tbody tr { height:24px; }
+.fc-cols .cap-table th, .fc-cols .cap-table td { padding:3px 5px; font-size:12px; line-height:16px; }
+.fc-cols #fc-tol-note { font-size:12px; line-height:16px; }
+
+.fc-cols .cap-stack { gap:3px!important; }
+.fc-cols .cap-dialog__panel { padding:4px 6px; }
+.fc-cols .cap-control { height:22px; min-height:22px; }
+.fc-cols .cap-control__input { height:20px; }
+.fc-cols .cap-field__label { min-height:22px; font-size:12px; line-height:14px; }
+.fc-cols .cap-readonly-list { gap:0; }
+.fc-cols .cap-readonly dt, .fc-cols .cap-readonly dd { font-size:12px; line-height:16px; }
+.fc-cols #fc-tol-note { font-size:11px; line-height:14px; }
+.fc-cols .fc-detail-grid { height:106px; }

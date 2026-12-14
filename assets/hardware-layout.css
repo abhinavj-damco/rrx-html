@@ -1,0 +1,15 @@
+/* Shared compact Hardware Information layout. */
+.cap-wizard:has(#hw-washer) .cap-wizard__header { padding:8px 12px; }
+.cap-wizard:has(#hw-washer) .cap-wizard__body { padding:8px; }
+.cap-wizard:has(#hw-washer) .cap-wizard__footer { padding:8px 12px; }
+.cap-wizard:has(#hw-washer) .cap-wizard__footer .cap-btn { min-height:36px; height:36px; }
+.cap-wizard:has(#hw-washer) nav.cap-dialog__panel { padding:5px 8px!important; margin-bottom:8px!important; }
+.cap-wizard:has(#hw-washer) .cap-wizard__body > div.cap-dialog__panel { padding:8px; gap:8px 16px!important; }
+.cap-wizard:has(#hw-washer) .cap-stack { min-width:0; gap:10px!important; }
+.cap-wizard:has(#hw-washer) .cap-readonly-title { font-size:14px; line-height:20px; margin-bottom:4px; }
+.cap-wizard:has(#hw-washer) .cap-readonly { display:grid; grid-template-columns:minmax(0,1fr) max-content; column-gap:6px; padding:3px 0; }
+.cap-wizard:has(#hw-washer) .cap-readonly dt,
+.cap-wizard:has(#hw-washer) .cap-readonly dd { font-size:12px; line-height:17px; }
+.cap-wizard:has(#hw-washer) .cap-readonly dd { white-space:nowrap; }
+.cap-wizard:has(#hw-washer) .cap-radio__input { width:18px; height:18px; }
+.cap-wizard:has(#hw-washer) .cap-check { font-size:13px; line-height:20px; }
