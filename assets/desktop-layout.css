@@ -1,0 +1,161 @@
+/* Desktop workspaces size to the form, with scrolling available when needed. */
+@media screen and (min-width: 1100px) {
+  .cap-app__main > .cap-wizard:not(.compact-calculator,.hs-calculator):not(:has(.ef-layout)) {
+    height:auto; min-height:0; max-height:100%;
+  }
+  .cap-app__main > .cap-wizard:not(.compact-calculator,.hs-calculator):not(:has(.ef-layout)) > .cap-wizard__body {
+    flex:0 1 auto;
+  }
+  .hs-calculator .hs-sections-scroll { height:auto; max-height:none; scrollbar-gutter:auto; }
+  .hs-calculator .hs-sections-grid { row-gap:3px!important; }
+  .hs-calculator .hs-column > section:not([aria-labelledby="hs-comment-t"]) {
+    justify-content:flex-start; flex-grow:0;
+  }
+  .hs-calculator .hs-column > section[aria-labelledby="hs-res"] { flex-grow:1; }
+  .hs-calculator .hs-column [aria-labelledby="hs-res"] .cap-readonly-list {
+    flex:1; justify-content:space-evenly;
+  }
+  .hs-calculator .hs-column .cap-field { align-items:center; }
+  .hs-calculator .hs-column .cap-field__label { align-self:center; padding-block:0; }
+  .cap-wizard .fc-cols section[aria-labelledby="fc-geom"] .cap-field { grid-template-columns:166px minmax(0,1fr); }
+  .fc-cols [aria-labelledby="fc-nut-title"] .fc-detail-grid { height:auto; max-height:156px; }
+  .fc-cols [aria-labelledby="fc-bolt-title"] .fc-detail-grid { height:clamp(130px,calc(100vh - 620px),310px); }
+  .cap-wizard .bom-grid-scroll { height:clamp(160px,calc(100vh - 550px),350px); }
+}
+@media screen and (min-width:1100px) and (min-height:850px) {
+  .cap-app__main > .cap-wizard:has(.fc-cols,#hw-washer,#hr-body-dia,#sp-tube-od,#sr-tab-input) {
+    max-width:1120px!important;
+  }
+  .cap-wizard:has(.fc-cols,#hw-washer,#hr-body-dia,#sp-tube-od,#sr-tab-input) .cap-wizard__body {
+    padding:clamp(10px,1.4vh,18px);
+  }
+  .cap-wizard:has(.fc-cols,#hw-washer,#hr-body-dia,#sp-tube-od,#sr-tab-input) :is(.cap-field__label,.cap-readonly dt,.cap-readonly dd,.cap-table td,.cap-table th,.cap-check) {
+    font-size:13px; line-height:18px;
+  }
+  .cap-wizard:has(.fc-cols,#hr-body-dia,#sp-tube-od) .cap-control {
+    min-height:clamp(26px,calc(4vh - 8px),34px);
+  }
+  .cap-wizard:has(.fc-cols,#hr-body-dia,#sp-tube-od) .cap-field { align-items:center; }
+  .cap-wizard:has(.fc-cols,#hr-body-dia,#sp-tube-od) .cap-stack { gap:clamp(5px,calc(2vh - 12px),10px)!important; }
+  .cap-wizard:has(.fc-cols,#hr-body-dia,#hw-washer,#sp-tube-od) .cap-dialog__panel { padding:10px; }
+  .cap-wizard:has(#hw-washer) .cap-readonly { padding-block:clamp(5px,calc(1.5vh - 7px),9px); }
+  .cap-wizard:has(#hr-body-dia) .cap-diagram { height:clamp(260px,34vh,390px)!important; }
+  .cap-wizard:has(.fc-cols) .cap-readonly-list { gap:clamp(3px,calc(2vh - 14px),8px); }
+  .cap-wizard:has(.fc-cols) .cap-radio-grid { gap:8px!important; }
+  .cap-wizard:has(.fc-cols) .fc-detail-grid tbody tr { height:30px; }
+  .cap-wizard:has(#sr-tab-input) .cap-table :is(th,td) { padding-block:8px; }
+  .cap-wizard:has(#sr-tab-input) .cap-readonly { padding-block:6px; }
+  .hs-calculator .hs-column > section.cap-dialog__panel { gap:clamp(6px,calc(3vh - 19px),14px)!important; padding:12px; }
+  .hs-calculator .hs-column .cap-control:not(:has(textarea)) { height:clamp(26px,3vh,32px); }
+  .hs-calculator .hs-sections-grid { row-gap:8px!important; }
+  .hs-calculator .hs-column :is(.cap-field__label,.cap-text-label,.cap-readonly dt,.cap-readonly dd) { font-size:14px; line-height:19px; }
+  .hs-calculator .hs-column .cap-table :is(th,td) { padding-block:8px; }
+  .cap-app__main > .cap-wizard:is(.hs-calculator,.compact-calculator) { max-height:840px; }
+  .cap-wizard.compact-calculator .cap-dialog__panel { padding:10px; gap:7px!important; }
+  .cap-wizard.compact-calculator .cap-control:not(:has(textarea)) { min-height:28px; }
+  .cap-wizard.compact-calculator .cap-field { align-items:center; }
+}
+
+@media screen and (min-width:1100px) and (max-height:760px) {
+  .cap-app__main > .cap-wizard .cap-wizard__footer { padding-block:4px; }
+  .cap-app__main > .cap-wizard .cap-wizard__header { height:32px; min-height:32px; }
+  .cap-app__main > .cap-wizard .cap-wizard__body { padding-block:4px; }
+  .cap-wizard.calc-tube-stress .tube-unit > section:first-child { min-height:0; }
+  .cap-wizard.calc-tube-stress .tube-unit .cap-dialog__panel { gap:2px!important; padding-block:4px; }
+  .cap-wizard.calc-tube-stress .tube-toggle { margin-top:0; }
+  .hs-calculator .hs-column .cap-dialog__panel { padding-block:4px; }
+}
+
+@media screen and (min-width:1100px) and (min-height:850px) {
+  .hs-calculator .hs-column:first-child .cap-field,
+  .hs-calculator .hs-column:nth-child(2) .cap-field { grid-template-columns:minmax(0,1fr) 39%; }
+  .hs-calculator .hs-column [aria-labelledby="hs-res"] .cap-readonly-list { gap:6px; }
+}
+
+@media screen and (min-width:1100px) and (max-height:760px) {
+  .cap-wizard:has(#bore-keyed) .cap-group { padding-block:5px; }
+  .cap-app__main > .cap-wizard:has(#bore-keyed) .cap-wizard__body { padding-block:2px; }
+  .cap-wizard:has(#bore-keyed) .cap-wizard__footer .cap-btn { min-height:28px; height:28px; padding-block:2px; }
+}
+/* Full-screen label alignment */
+@media screen and (min-width:1100px) {
+  .cap-wizard .cap-field:has(#oc-transient) { grid-template-columns: max-content minmax(0,1fr); }
+  .cap-wizard .cap-field:has(#ef-t1,#ef-width,#ef-radius) { grid-template-columns:175px minmax(0,1fr)!important; }
+  .cap-wizard .cap-field:has(#as-cap), .cap-wizard .cap-field:has(#as-cap) + .cap-field { grid-template-columns:235px minmax(0,1fr)!important; }
+  .cap-wizard:has(#sp-tube-od) .cap-wizard__body .cap-stack:has(#sp-t-shear) { grid-template-columns:minmax(0,1fr) minmax(0,1fr) 240px minmax(0,1.3fr) minmax(0,1fr)!important; }
+  .cap-wizard .hs-column [aria-labelledby="hs-res"] .cap-readonly { grid-template-columns:minmax(max-content,1fr) max-content; gap:6px; }
+  .hs-calculator .hs-overview {
+    grid-template-columns:minmax(0,1fr) minmax(0,.94fr) minmax(350px,1.2fr)!important;
+  }
+  .hs-calculator [aria-labelledby="hs-res"] .cap-readonly dt { text-align:left; }
+  .hs-calculator [aria-labelledby="hs-res"] .cap-readonly dd { justify-content:flex-end; white-space:nowrap; }
+  .hs-calculator .hs-column:first-child .cap-field { grid-template-columns:minmax(0,1fr) 32%; }
+  .calc-tube-stress .tube-inputs { container-type:inline-size; }
+  .calc-tube-stress .tube-unit .cap-readonly-list .cap-readonly { grid-template-columns:minmax(max-content,1fr) minmax(48px,max-content); gap:5px; padding-right:3px; }
+  .calc-tube-stress .tube-unit .cap-readonly-list .cap-readonly dd { min-width:0; }
+  dialog#bo-dialog, dialog[aria-labelledby="bo-title"] { width: min(900px,95vw); max-width:95vw; }
+}
+@media screen and (min-width:1100px) and (max-width:1350px) {
+  .hs-calculator .hs-column:first-child .cap-field { grid-template-columns:minmax(0,1fr) 29%; column-gap:4px; }
+  .hs-calculator .hs-column:first-child .cap-dialog__panel { padding-inline:4px; }
+}
+@media screen and (min-height:850px) and (min-width:1100px) and (max-width:1535px) {
+  .hs-calculator .hs-column:first-child .cap-field { grid-template-columns:minmax(0,1fr) 34%; }
+  .hs-calculator .hs-column > section.cap-dialog__panel { padding-inline:6px; }
+}
+@media screen and (min-height:850px) and (min-width:1100px) and (max-width:1439px) {
+  .hs-calculator .hs-column:is(:first-child,:nth-child(2)) .cap-field { grid-template-columns:max-content minmax(0,1fr); column-gap:4px; }
+  .hs-calculator .hs-column:is(:first-child,:nth-child(2)) .cap-field__control { min-width:0; }
+  .hs-calculator .hs-column .cap-field__label { white-space:nowrap; }
+  .hs-calculator .hs-column:first-child .hs-end-options { flex-wrap:wrap!important; }
+}
+@media screen and (min-height:850px) and (min-width:1100px) and (max-width:1439px) {
+  .hs-calculator .hs-sections-grid > .cap-control { width:100%; min-width:0; }
+  .hs-calculator .hs-sections-grid { grid-template-columns: 94px minmax(0,1fr) 82px!important; }
+}
+
+
+/* Share the input width across both tubes and keep torque in normal flow. */
+.calc-tube-stress .tube-inputs { container-type:inline-size; }
+.calc-tube-stress .tube-unit .tube-inputs > section .cap-field {
+  grid-template-columns:minmax(0,1fr) clamp(52px,calc(50cqi - 191px),140px);
+  column-gap:4px;
+  align-items:center;
+}
+.calc-tube-stress .tube-inputs .cap-control__input { padding-inline:2px; }
+.calc-tube-stress .tube-inputs > section { min-width:0; }
+.calc-tube-stress .tube-inputs { grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr); }
+@container (max-width:500px) {
+  .calc-tube-stress .tube-unit .tube-inputs > section { padding-inline:3px; }
+  .calc-tube-stress .tube-unit .tube-inputs > section .cap-field { grid-template-columns:minmax(0,1fr) clamp(48px,calc(50cqi - 168px),82px); column-gap:2px; }
+}
+@media screen and (max-width:1100px) {
+  .calc-tube-stress .tube-unit .cap-dialog__panel { padding-block:3px; gap:2px!important; }
+  .calc-tube-stress .tube-unit .cap-readonly-list { gap:0; }
+}
+
+@media screen and (max-width:1100px) {
+  .calc-tube-stress .tube-unit .tube-inputs .cap-field__label { white-space:normal; }
+}
+
+@media screen and (min-height:850px) and (min-width:1100px) {
+  .hs-calculator .hs-overview { grid-template-columns:minmax(0,1fr) minmax(0,.94fr) minmax(382px,1.2fr)!important; }
+}
+
+/* Share the width of the longest Coupling label across the three rows. */
+.hs-calculator .hs-coupling-fields {
+  display:grid;
+  grid-template-columns:max-content minmax(0,1fr);
+  row-gap:inherit;
+  column-gap:6px;
+}
+.hs-calculator .hs-column:first-child .hs-coupling-fields > .cap-field {
+  grid-column:1 / -1;
+  grid-template-columns:subgrid;
+  column-gap:inherit;
+}
+.hs-calculator .hs-coupling-fields .cap-field__label {
+  justify-content:flex-start;
+  text-align:left;
+}
+.hs-calculator .hs-coupling-fields .cap-control__input { padding-inline:4px; }
