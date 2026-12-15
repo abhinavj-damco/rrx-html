@@ -6,6 +6,11 @@
   .cap-app__main > .cap-wizard:not(.compact-calculator,.hs-calculator):not(:has(.ef-layout)) > .cap-wizard__body {
     flex:0 1 auto;
   }
+  .hs-calculator .hs-column section[aria-labelledby="hs-res"] > :is(h3, .hs-grid-group) {
+    margin-top:clamp(14px,2vh,24px)!important;
+    border-top:1px solid var(--cap-color-line);
+    padding-top:8px;
+  }
   .hs-calculator .hs-sections-scroll { height:auto; max-height:none; scrollbar-gutter:auto; }
   .hs-calculator .hs-sections-grid { row-gap:3px!important; }
   .hs-calculator .hs-column > section:not([aria-labelledby="hs-comment-t"]) {

@@ -14,7 +14,10 @@
 .calc-tube-stress .tube-inputs .cap-btn { min-width: 0 !important; padding: 2px 6px; height: 24px; }
 .calc-tube-stress .tube-inputs .cap-row > .cap-control { min-width: 50px; }
 .calc-tube-stress section[aria-labelledby="ts-results"] > div,
-.calc-tube-stress section[aria-labelledby="ts2-results"] > div { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 4px 10px !important; }
+.calc-tube-stress section[aria-labelledby="ts2-results"] > div { grid-template-columns: minmax(0, 1fr) 0 minmax(0, 1.25fr) !important;
+  gap: 1px clamp(12px, 2%, 20px) !important;
+  grid-template-rows: repeat(4, auto);
+ }
 .calc-tube-stress .cap-readonly-list { --cap-label-width: 85% !important; }
 .tube-second-intro { flex: 1; justify-content: flex-end; display: flex; flex-direction: column; }
 .tube-second-intro h2 { text-align: center; margin-bottom: 8px; }
@@ -64,4 +67,28 @@
   grid-template-rows:subgrid;
   grid-template-columns:minmax(0,1fr);
   row-gap:inherit;
+}
+
+.calc-tube-stress .tube-unit section[aria-labelledby$="-results"] > div > dl {
+  display:grid;
+  grid-row:1 / span 4;
+  grid-template-rows:subgrid;
+  row-gap:inherit;
+}
+
+@media screen and (max-width:1100px) {
+  .calc-tube-stress .tube-calculator-body .tube-pair { row-gap:2px; }
+  .calc-tube-stress .tube-calculator-body .tube-toggle { margin-top:0; }
+  .calc-tube-stress .cap-wizard__footer { padding-block:4px; }
+}
+
+/* Split the existing gap around a zero-width track for the divider. */
+.calc-tube-stress .tube-unit section[aria-labelledby$="-results"] > div::after {
+  content: "";
+  grid-column: 2;
+  grid-row: 1 / -1;
+  justify-self: center;
+  align-self: stretch;
+  width: 1px;
+  background: var(--cap-color-line);
 }
