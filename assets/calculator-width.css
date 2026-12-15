@@ -314,7 +314,7 @@
 .calc-bolt-stress .bs-main-column > .bs-data-pair { flex-shrink: 0; }
 .calc-bolt-stress .bs-rearranged .calc-column:last-child { grid-column: auto; }
 .calc-bolt-stress .bs-main-column > section[aria-labelledby="bs-results"] {
-  display: grid; grid-template-columns: minmax(0, 1fr) 0 minmax(0, 1.3fr);
+  display: grid; grid-template-columns: minmax(250px, 1fr) 0 minmax(0, 1.3fr);
   align-content: start;
   column-gap: clamp(12px, 2%, 20px) !important;
 }
@@ -398,3 +398,11 @@
 .calc-tube-stress label[for="ts2-density"] { white-space:nowrap; font-size:12px; }
 .calc-tube-stress .tube-inputs section:has(#ts-density) .cap-field,
 .calc-tube-stress .tube-inputs section:has(#ts2-density) .cap-field { --cap-label-width:132px!important; }
+
+/* Give the four Bolt Stress summary values a dedicated column. */
+.calc-bolt-stress .bs-main-column [aria-labelledby="bs-results"] .cap-readonly {
+  grid-template-columns:minmax(0, 174px) minmax(74px, 1fr);
+  column-gap:6px;
+}
+.calc-bolt-stress .bs-main-column [aria-labelledby="bs-results"] dt { text-align:right; }
+.calc-bolt-stress .bs-main-column [aria-labelledby="bs-results"] dd { justify-content:flex-start; }

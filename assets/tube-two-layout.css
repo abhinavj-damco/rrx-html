@@ -92,3 +92,18 @@
   width: 1px;
   background: var(--cap-color-line);
 }
+
+/* Keep both Tube Stress result columns aligned and reserve room for the values. */
+.calc-tube-stress .tube-pair .tube-unit section[aria-labelledby$="-results"] .cap-readonly {
+  grid-template-columns:minmax(0,var(--tube-result-label,165px)) minmax(max-content,1fr);
+  column-gap:5px;
+  padding-right:0;
+}
+.calc-tube-stress .tube-unit section[aria-labelledby$="-results"] .cap-readonly dt { text-align:right; }
+.calc-tube-stress .tube-unit section[aria-labelledby$="-results"] .cap-readonly dd {
+  min-width:0;
+  justify-content:flex-start;
+  font-variant-numeric:tabular-nums;
+}
+
+.calc-tube-stress .tube-unit section[aria-labelledby$="-results"] dl:first-child { --tube-result-label:125px; }

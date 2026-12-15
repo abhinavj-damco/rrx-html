@@ -88,16 +88,20 @@
   .cap-wizard .cap-field:has(#ef-t1,#ef-width,#ef-radius) { grid-template-columns:175px minmax(0,1fr)!important; }
   .cap-wizard .cap-field:has(#as-cap), .cap-wizard .cap-field:has(#as-cap) + .cap-field { grid-template-columns:235px minmax(0,1fr)!important; }
   .cap-wizard:has(#sp-tube-od) .cap-wizard__body .cap-stack:has(#sp-t-shear) { grid-template-columns:minmax(0,1fr) minmax(0,1fr) 240px minmax(0,1.3fr) minmax(0,1fr)!important; }
-  .cap-wizard .hs-column [aria-labelledby="hs-res"] .cap-readonly { grid-template-columns:minmax(max-content,1fr) max-content; gap:6px; }
+  .cap-wizard .hs-column [aria-labelledby="hs-res"] .cap-readonly {
+    grid-template-columns:minmax(max-content, min(65%, 245px)) minmax(max-content,1fr);
+    gap:6px;
+  }
+  .cap-wizard .hs-column [aria-labelledby="hs-res"] dl:last-of-type .cap-readonly {
+    grid-template-columns:minmax(max-content, 190px) minmax(max-content,1fr);
+  }
   .hs-calculator .hs-overview {
     grid-template-columns:minmax(0,1fr) minmax(0,.94fr) minmax(350px,1.2fr)!important;
   }
-  .hs-calculator [aria-labelledby="hs-res"] .cap-readonly dt { text-align:left; }
-  .hs-calculator [aria-labelledby="hs-res"] .cap-readonly dd { justify-content:flex-end; white-space:nowrap; }
+  .hs-calculator [aria-labelledby="hs-res"] .cap-readonly dt { text-align:right; }
+  .hs-calculator [aria-labelledby="hs-res"] .cap-readonly dd { justify-content:flex-start; white-space:nowrap; }
   .hs-calculator .hs-column:first-child .cap-field { grid-template-columns:minmax(0,1fr) 32%; }
   .calc-tube-stress .tube-inputs { container-type:inline-size; }
-  .calc-tube-stress .tube-unit .cap-readonly-list .cap-readonly { grid-template-columns:minmax(max-content,1fr) minmax(48px,max-content); gap:5px; padding-right:3px; }
-  .calc-tube-stress .tube-unit .cap-readonly-list .cap-readonly dd { min-width:0; }
   dialog#bo-dialog, dialog[aria-labelledby="bo-title"] { width: min(900px,95vw); max-width:95vw; }
 }
 @media screen and (min-width:1100px) and (max-width:1350px) {
