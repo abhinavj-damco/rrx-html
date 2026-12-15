@@ -314,7 +314,7 @@
 .calc-bolt-stress .bs-main-column > .bs-data-pair { flex-shrink: 0; }
 .calc-bolt-stress .bs-rearranged .calc-column:last-child { grid-column: auto; }
 .calc-bolt-stress .bs-main-column > section[aria-labelledby="bs-results"] {
-  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); align-content: start; column-gap: 12px !important;
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); align-content: start; column-gap: clamp(24px, 4%, 40px) !important;
 }
 .calc-bolt-stress .bs-main-column > section[aria-labelledby="bs-results"] > h2 { grid-column: 1 / -1; }
 @media (max-width: 1100px) {
@@ -331,25 +331,23 @@
 .calc-bolt-stress section[aria-labelledby="bs-help"] h2,
 .calc-bolt-stress section[aria-labelledby="bs-help"] p { margin: 0; }
 
-/* Allocate spare space to Help, keeping the result grid at its natural height. */
+/* Distribute spare room between input rows and the results table. */
+.calc-bolt-stress .bs-main-column > section[aria-labelledby="bs-help"] { flex:0 0 auto; }
+.calc-bolt-stress #bs-help-text {
+  box-sizing:border-box; width:100%; min-width:0; height:74px; line-height:16px;
+  padding:4px 8px; border:1px solid var(--cap-color-line); border-radius:4px;
+  resize:none; overflow:auto; background:white;
+}
+.calc-bolt-stress .bs-main-column > .bs-data-pair { flex:1 0 auto; }
+.calc-bolt-stress .bs-data-pair > section { justify-content:space-between; }
 .calc-bolt-stress .bs-main-column > section[aria-labelledby="bs-results"] {
-  flex-grow: 0;
-  padding: 7px;
-  row-gap: 4px !important;
+  flex:1 0 auto; grid-template-rows:auto 1fr; row-gap:6px!important;
 }
-.calc-bolt-stress .bs-main-column > section[aria-labelledby="bs-results"] .cap-table th,
-.calc-bolt-stress .bs-main-column > section[aria-labelledby="bs-results"] .cap-table td {
-  padding-block: 2px;
-  line-height: 14px;
+.calc-bolt-stress .bs-main-column .calc-friction-results { height:100%; }
+.calc-bolt-stress .bs-main-column section[aria-labelledby="bs-results"] > div:first-of-type {
+  display:flex!important; flex-direction:column; justify-content:space-evenly;
 }
-.calc-bolt-stress .bs-main-column > section[aria-labelledby="bs-help"] { flex-grow: 1; }
-.calc-bolt-stress .bs-main-column > section[aria-labelledby="bs-help"] p {
-  min-height: 82px !important;
-  line-height: 18px !important;
-  align-self: stretch;
-}
-
-/* Compact fullscreen baseline; spare height still expands the panels and Help. */
+.calc-bolt-stress .bs-main-column .cap-readonly-list { flex:1; justify-content:space-around; }
 @media screen and (min-width: 1101px) {
   .calc-bolt-stress .cap-wizard__header { height: 30px; }
   .calc-bolt-stress .cap-wizard__body { padding: 5px; }
@@ -366,7 +364,6 @@
   .calc-bolt-stress .bs-main-column > section[aria-labelledby="bs-results"] .cap-table th,
   .calc-bolt-stress .bs-main-column > section[aria-labelledby="bs-results"] .cap-table td { padding-block: 1px; line-height: 13px; }
   .calc-bolt-stress .cap-readonly-list { gap: 2px; }
-  .calc-bolt-stress .bs-main-column > section[aria-labelledby="bs-help"] p { min-height: 74px !important; line-height: 16px !important; }
 }
 @media screen and (min-width: 1101px) and (max-height: 700px) {
   .calc-bolt-stress .cap-wizard__footer { padding-block: 4px; }

@@ -1,6 +1,6 @@
 (() => {
   const panel = document.querySelector('.cap-wizard');
-  const fields = [...panel.querySelectorAll('.cap-wizard__body input, .cap-wizard__body select, .cap-wizard__body textarea')];
+  const fields = [...panel.querySelectorAll('.cap-wizard__body input, .cap-wizard__body select, .cap-wizard__body textarea:not(#bs-help-text)')];
   const key = (field, i) => field.id || `${field.name || 'field'}-${i}`;
   const read = () => Object.fromEntries(fields.map((field, i) => [key(field, i), field.type === 'checkbox' || field.type === 'radio' ? field.checked : field.value]));
   const defaults = read();
